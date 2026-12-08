@@ -1,0 +1,64 @@
+<svg viewBox="0 0 820 278" role="img" aria-label="AI 切入光电产业链的两个主战场与两道底层前置门槛" xmlns="http://www.w3.org/2000/svg">
+  <title>AI 切入光电产业链的坐标与前置条件</title><style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
+.svg-small{font-size:12px;fill:#526174}
+.svg-ink-small{font-size:12px;fill:#172437}
+.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
+.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
+.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
+.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
+.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
+.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
+.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
+.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
+  .svg-small{fill:#a4b4c6}
+  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
+  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
+  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
+  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+}
+</style>
+  <!-- Track A: Design / Fabless -->
+  <rect x="14" y="14" width="386" height="148" rx="9" class="fill-panel line-blue"/>
+  <text x="207" y="38" text-anchor="middle" class="svg-title">场景 A：设计侧（Fabless / 标准 PDK）</text>
+  <rect x="30" y="52" width="168" height="94" rx="6" class="fill-blue line-blue"/>
+  <text x="114" y="74" text-anchor="middle" class="svg-ink-bold">核心数据资产</text>
+  <text x="114" y="95" text-anchor="middle" class="svg-small">链路拓扑与网表</text>
+  <text x="114" y="114" text-anchor="middle" class="svg-small">GDS 版图与 PDK 参数</text>
+  <text x="114" y="133" text-anchor="middle" class="svg-small">流片后器件测试曲线</text>
+  <rect x="212" y="52" width="172" height="94" rx="6" class="fill-bg line-blue"/>
+  <text x="298" y="74" text-anchor="middle" class="svg-ink-bold">典型 AI 切入任务</text>
+  <text x="298" y="95" text-anchor="middle" class="svg-small">器件逆向设计与参数寻优</text>
+  <text x="298" y="114" text-anchor="middle" class="svg-small">代理模型加速电磁/物理仿真</text>
+  <text x="298" y="133" text-anchor="middle" class="svg-small">版图辅助生成与规则排错</text>
+
+  <!-- Track B: Manufacturing / IDM -->
+  <rect x="420" y="14" width="386" height="148" rx="9" class="fill-panel line-teal"/>
+  <text x="613" y="38" text-anchor="middle" class="svg-title">场景 B：制造侧（Foundry / IDM 自有线）</text>
+  <rect x="436" y="52" width="168" height="94" rx="6" class="fill-teal line-teal"/>
+  <text x="520" y="74" text-anchor="middle" class="svg-ink-bold">核心数据资产</text>
+  <text x="520" y="95" text-anchor="middle" class="svg-small">MES 批次履历与机台日志</text>
+  <text x="520" y="114" text-anchor="middle" class="svg-small">外延/在线量测与缺陷图像</text>
+  <text x="520" y="133" text-anchor="middle" class="svg-small">晶圆测试图（Wafer Map）</text>
+  <rect x="618" y="52" width="172" height="94" rx="6" class="fill-bg line-teal"/>
+  <text x="704" y="74" text-anchor="middle" class="svg-ink-bold">典型 AI 切入任务</text>
+  <text x="704" y="95" text-anchor="middle" class="svg-small">表面缺陷视觉质检与分类</text>
+  <text x="704" y="114" text-anchor="middle" class="svg-small">工艺配方漂移预警与归因</text>
+  <text x="704" y="133" text-anchor="middle" class="svg-small">虚拟量测与良率爬坡分析</text>
+
+  <!-- Connecting downward/upward supports -->
+  <path d="M207 192 V166 m-5 6 5 -6 5 6 M613 192 V166 m-5 6 5 -6 5 6" class="arrow-amber"/>
+
+  <!-- Foundation Gate -->
+  <rect x="14" y="194" width="792" height="72" rx="9" class="fill-amber line-amber"/>
+  <text x="410" y="218" text-anchor="middle" class="svg-title">共同前置门槛（缺失则自动化只会放大失真）</text>
+  <text x="215" y="246" text-anchor="middle" class="svg-ink-bold">门槛 1：经过本产线实测标定的物理 / 紧凑模型</text>
+  <line x1="410" y1="228" x2="410" y2="256" class="line-amber dashed"/>
+  <text x="605" y="246" text-anchor="middle" class="svg-ink-bold">门槛 2：设计版图、工艺履历与晶圆/裸片测试坐标可关联</text>
+</svg>

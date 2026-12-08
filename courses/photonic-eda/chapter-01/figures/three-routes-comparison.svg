@@ -1,0 +1,121 @@
+<svg viewBox="0 0 860 398" role="img" aria-label="GPU、制冷型红外焦平面与硅光 PIC 在集成路径与仿真工具链跨度上的同轴横向对比" xmlns="http://www.w3.org/2000/svg">
+  <title>三类产品集成路径与仿真工具链跨度同轴对比</title><style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
+.svg-small{font-size:12px;fill:#526174}
+.svg-ink-small{font-size:12px;fill:#172437}
+.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
+.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
+.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
+.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
+.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
+.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
+.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
+.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
+  .svg-small{fill:#a4b4c6}
+  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
+  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
+  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
+  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+}
+</style>
+  <!-- Column Headers -->
+  <rect x="130" y="10" width="226" height="42" rx="7" class="fill-blue line-blue"/>
+  <text x="243" y="36" text-anchor="middle" class="svg-title">GPU（数字电子芯片）</text>
+  <rect x="372" y="10" width="226" height="42" rx="7" class="fill-amber line-amber"/>
+  <text x="485" y="36" text-anchor="middle" class="svg-title">制冷型红外焦平面（FPA）</text>
+  <rect x="614" y="10" width="226" height="42" rx="7" class="fill-teal line-teal"/>
+  <text x="727" y="36" text-anchor="middle" class="svg-title">硅光发射芯片（PIC）</text>
+
+  <!-- Row 1: Integration & Division Path -->
+  <rect x="12" y="64" width="106" height="148" rx="7" class="fill-panel line-gray"/>
+  <text x="65" y="124" text-anchor="middle" class="svg-title">对比轴 A</text>
+  <text x="65" y="146" text-anchor="middle" class="svg-ink-small">物理集成与</text>
+  <text x="65" y="164" text-anchor="middle" class="svg-ink-small">产线分工</text>
+
+  <!-- GPU Path -->
+  <rect x="130" y="64" width="226" height="148" rx="7" class="fill-panel line-blue"/>
+  <rect x="148" y="78" width="190" height="34" rx="5" class="fill-blue line-blue"/>
+  <text x="243" y="99" text-anchor="middle" class="svg-ink-bold">单先进 CMOS 平台（Foundry）</text>
+  <path d="M243 112 V128 m-4 -5 4 5 4 -5" class="arrow-blue"/>
+  <rect x="148" y="130" width="190" height="30" rx="5" class="fill-bg line-blue"/>
+  <text x="243" y="149" text-anchor="middle" class="svg-ink-small">单片集成百亿级晶体管</text>
+  <path d="M243 160 V174 m-4 -5 4 5 4 -5" class="arrow-blue"/>
+  <text x="243" y="196" text-anchor="middle" class="svg-small">2.5D / 3D 先进电封装与高散热</text>
+
+  <!-- FPA Path -->
+  <rect x="372" y="64" width="226" height="148" rx="7" class="fill-panel line-amber"/>
+  <rect x="384" y="76" width="96" height="42" rx="5" class="fill-amber line-amber"/>
+  <text x="432" y="94" text-anchor="middle" class="svg-ink-bold">化合物产线</text>
+  <text x="432" y="110" text-anchor="middle" class="svg-small">HgCdTe 阵列</text>
+  <rect x="490" y="76" width="96" height="42" rx="5" class="fill-blue line-blue"/>
+  <text x="538" y="94" text-anchor="middle" class="svg-ink-bold">CMOS 产线</text>
+  <text x="538" y="110" text-anchor="middle" class="svg-small">硅基 ROIC</text>
+  <path d="M432 118 V130 H538 V118 M485 130 V142 m-4 -5 4 5 4 -5" class="arrow-amber"/>
+  <rect x="390" y="144" width="190" height="28" rx="5" class="fill-bg line-amber"/>
+  <text x="485" y="162" text-anchor="middle" class="svg-ink-small">铟凸点倒装焊混合集成</text>
+  <text x="485" y="196" text-anchor="middle" class="svg-small">深冷真空杜瓦 + 光学窗口</text>
+
+  <!-- SiPh Path -->
+  <rect x="614" y="64" width="226" height="148" rx="7" class="fill-panel line-teal"/>
+  <rect x="626" y="76" width="96" height="42" rx="5" class="fill-teal line-teal"/>
+  <text x="674" y="94" text-anchor="middle" class="svg-ink-bold">硅光代工线</text>
+  <text x="674" y="110" text-anchor="middle" class="svg-small">SOI 波导/MZM</text>
+  <rect x="732" y="76" width="96" height="42" rx="5" class="fill-amber line-amber"/>
+  <text x="780" y="94" text-anchor="middle" class="svg-ink-bold">III-V 激光器</text>
+  <text x="780" y="110" text-anchor="middle" class="svg-small">外置或异质集成</text>
+  <path d="M674 118 V130 H780 V118 M727 130 V142 m-4 -5 4 5 4 -5" class="arrow-teal"/>
+  <rect x="632" y="144" width="190" height="28" rx="5" class="fill-bg line-teal"/>
+  <text x="727" y="162" text-anchor="middle" class="svg-ink-small">光电协同与光纤耦合封装</text>
+  <text x="727" y="196" text-anchor="middle" class="svg-small">亚微米端面/微米光栅对准</text>
+
+  <!-- Row 2: Simulation Toolchain Span -->
+  <rect x="12" y="224" width="106" height="162" rx="7" class="fill-panel line-gray"/>
+  <text x="65" y="292" text-anchor="middle" class="svg-title">对比轴 B</text>
+  <text x="65" y="314" text-anchor="middle" class="svg-ink-small">仿真工具链</text>
+  <text x="65" y="332" text-anchor="middle" class="svg-ink-small">覆盖跨度</text>
+
+  <!-- Simulation layers grid -->
+  <!-- Layer labels on top or inside each box -->
+  <!-- GPU Simulation: focuses on Logic/Circuit/Layout/STA + Package -->
+  <rect x="130" y="224" width="226" height="162" rx="7" class="fill-panel line-blue"/>
+  <rect x="146" y="236" width="194" height="22" rx="4" class="fill-bg line-gray dashed"/>
+  <text x="243" y="251" text-anchor="middle" class="svg-small">材料/器件物理（由代工厂封装）</text>
+  <rect x="146" y="264" width="194" height="44" rx="4" class="fill-blue line-blue"/>
+  <text x="243" y="283" text-anchor="middle" class="svg-ink-bold">逻辑验证 / 综合 / P&amp;R / STA</text>
+  <text x="243" y="300" text-anchor="middle" class="svg-small">高度抽象，直接调用 PDK 标准库</text>
+  <rect x="146" y="314" width="194" height="26" rx="4" class="fill-blue line-blue"/>
+  <text x="243" y="331" text-anchor="middle" class="svg-ink-small">电源/信号完整性与大功率热仿真</text>
+  <rect x="146" y="346" width="194" height="28" rx="4" class="fill-bg line-gray dashed"/>
+  <text x="243" y="364" text-anchor="middle" class="svg-small">无需光学/成像场景仿真</text>
+
+  <!-- FPA Simulation: spans ALL layers -->
+  <rect x="372" y="224" width="226" height="162" rx="7" class="fill-panel line-amber"/>
+  <rect x="388" y="236" width="194" height="26" rx="4" class="fill-amber line-amber"/>
+  <text x="485" y="253" text-anchor="middle" class="svg-ink-bold">外延生长 + 像元光电 TCAD</text>
+  <rect x="388" y="268" width="194" height="26" rx="4" class="fill-blue line-blue"/>
+  <text x="485" y="285" text-anchor="middle" class="svg-ink-bold">ROIC 模拟/混合信号电路 EDA</text>
+  <rect x="388" y="300" width="194" height="36" rx="4" class="fill-amber line-amber"/>
+  <text x="485" y="316" text-anchor="middle" class="svg-ink-bold">深冷热-力应力与凸点可靠性</text>
+  <text x="485" y="331" text-anchor="middle" class="svg-small">跨材料热失配 CAE 仿真</text>
+  <rect x="388" y="342" width="194" height="32" rx="4" class="fill-amber line-amber"/>
+  <text x="485" y="362" text-anchor="middle" class="svg-ink-bold">红外光学镜头 + 整机成像仿真</text>
+
+  <!-- SiPh Simulation: EM + Photonic/Electronic Link + Thermal/Packaging -->
+  <rect x="614" y="224" width="226" height="162" rx="7" class="fill-panel line-teal"/>
+  <rect x="630" y="236" width="194" height="34" rx="4" class="fill-teal line-teal"/>
+  <text x="727" y="251" text-anchor="middle" class="svg-ink-bold">光学电磁求解器（FDTD/FEM）</text>
+  <text x="727" y="266" text-anchor="middle" class="svg-small">波导/耦合器及非标准新器件</text>
+  <rect x="630" y="276" width="194" height="36" rx="4" class="fill-teal line-teal"/>
+  <text x="727" y="292" text-anchor="middle" class="svg-ink-bold">光电联合链路仿真 + 版图验证</text>
+  <text x="727" y="307" text-anchor="middle" class="svg-small">基于紧凑模型评估带宽与眼图</text>
+  <rect x="630" y="318" width="194" height="28" rx="4" class="fill-blue line-blue"/>
+  <text x="727" y="336" text-anchor="middle" class="svg-ink-small">片上热调谐、射频互连与光耦合</text>
+  <rect x="630" y="352" width="194" height="22" rx="4" class="fill-bg line-gray dashed"/>
+  <text x="727" y="367" text-anchor="middle" class="svg-small">光通信系统误码率/链路预算</text>
+</svg>

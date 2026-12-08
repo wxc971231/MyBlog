@@ -1,0 +1,77 @@
+<svg viewBox="0 0 760 210" role="img" aria-label="晶圆制造五类典型微纳操作：沉积、光刻、刻蚀、掺杂、金属化与互连" xmlns="http://www.w3.org/2000/svg">
+  <title>晶圆加工五类典型微纳操作</title><style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
+.svg-small{font-size:12px;fill:#526174}
+.svg-ink-small{font-size:12px;fill:#172437}
+.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
+.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
+.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
+.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
+.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
+.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
+.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
+.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
+  .svg-small{fill:#a4b4c6}
+  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
+  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
+  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
+  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+}
+</style>
+  <g transform="translate(6,8)">
+    <rect x="0" y="0" width="140" height="194" rx="7" class="fill-bg line-gray" stroke-opacity=".5"/>
+    <rect x="14" y="76" width="112" height="28" class="fill-gray line-gray"/>
+    <rect x="14" y="60" width="112" height="16" class="fill-blue line-blue"/>
+    <path d="M36 22V52 m-3 -4 3 4 3 -4 M70 22V52 m-3 -4 3 4 3 -4 M104 22V52 m-3 -4 3 4 3 -4" class="arrow-blue"/>
+    <text x="70" y="132" text-anchor="middle" class="svg-title">1. 沉积</text>
+    <text x="70" y="152" text-anchor="middle" class="svg-small">在表面生长介质、</text>
+    <text x="70" y="170" text-anchor="middle" class="svg-small">金属或半导体薄膜</text>
+  </g>
+  <g transform="translate(158,8)">
+    <rect x="0" y="0" width="140" height="194" rx="7" class="fill-bg line-gray" stroke-opacity=".5"/>
+    <rect x="14" y="76" width="112" height="28" class="fill-gray line-gray"/>
+    <rect x="14" y="60" width="112" height="16" class="fill-amber line-amber"/>
+    <path d="M14 32H126" class="line-gray" stroke-width="3"/>
+    <path d="M34 32H58 M84 32H108" class="line-gray" stroke-width="9"/>
+    <path d="M24 12V58 M70 12V58 M116 12V58" class="line-amber" stroke-width="2"/>
+    <text x="70" y="132" text-anchor="middle" class="svg-title">2. 光刻</text>
+    <text x="70" y="152" text-anchor="middle" class="svg-small">通过掩模曝光将版图</text>
+    <text x="70" y="170" text-anchor="middle" class="svg-small">转移到光刻胶上</text>
+  </g>
+  <g transform="translate(310,8)">
+    <rect x="0" y="0" width="140" height="194" rx="7" class="fill-bg line-gray" stroke-opacity=".5"/>
+    <rect x="14" y="76" width="112" height="28" class="fill-gray line-gray"/>
+    <path d="M14 76V52H40V76H58V52H84V76H102V52H126V76Z" class="fill-blue line-blue"/>
+    <path d="M49 20V68 m-3 -4 3 4 3 -4 M93 20V68 m-3 -4 3 4 3 -4" class="arrow"/>
+    <text x="70" y="132" text-anchor="middle" class="svg-title">3. 刻蚀</text>
+    <text x="70" y="152" text-anchor="middle" class="svg-small">选择性去除材料，</text>
+    <text x="70" y="170" text-anchor="middle" class="svg-small">刻出波导与台面</text>
+  </g>
+  <g transform="translate(462,8)">
+    <rect x="0" y="0" width="140" height="194" rx="7" class="fill-bg line-gray" stroke-opacity=".5"/>
+    <rect x="14" y="76" width="112" height="28" class="fill-gray line-gray"/>
+    <path d="M38 18V86 M60 18V86 M82 18V86 M104 18V86" class="line-teal dashed"/>
+    <g class="solid-teal">
+      <circle cx="38" cy="88" r="3.5"/><circle cx="60" cy="94" r="3.5"/>
+      <circle cx="82" cy="87" r="3.5"/><circle cx="104" cy="93" r="3.5"/>
+    </g>
+    <text x="70" y="132" text-anchor="middle" class="svg-title">4. 掺杂</text>
+    <text x="70" y="152" text-anchor="middle" class="svg-small">离子注入或扩散，</text>
+    <text x="70" y="170" text-anchor="middle" class="svg-small">调控局部载流子</text>
+  </g>
+  <g transform="translate(614,8)">
+    <rect x="0" y="0" width="140" height="194" rx="7" class="fill-bg line-gray" stroke-opacity=".5"/>
+    <rect x="14" y="76" width="112" height="28" class="fill-gray line-gray"/>
+    <rect x="14" y="50" width="112" height="26" class="fill-blue"/>
+    <path d="M26 76V38H70V58H114V76 M70 38V20H124" class="line-amber" fill="none" stroke-width="6"/>
+    <text x="70" y="132" text-anchor="middle" class="svg-title">5. 金属化与互连</text>
+    <text x="70" y="152" text-anchor="middle" class="svg-small">制作欧姆接触电极</text>
+    <text x="70" y="170" text-anchor="middle" class="svg-small">与多层布线互连</text>
+  </g>
+</svg>

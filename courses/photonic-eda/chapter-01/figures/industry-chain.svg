@@ -1,0 +1,68 @@
+<svg viewBox="0 0 760 252" role="img" aria-label="半导体产业链全景：上游支撑、专业化分工与 IDM 两种经营模式及下游应用" xmlns="http://www.w3.org/2000/svg">
+  <title>半导体产业链与两种核心经营模式对照</title><style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
+.svg-small{font-size:12px;fill:#526174}
+.svg-ink-small{font-size:12px;fill:#172437}
+.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
+.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
+.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
+.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
+.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
+.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
+.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
+.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
+  .svg-small{fill:#a4b4c6}
+  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
+  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
+  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
+  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+}
+</style>
+  <rect x="12" y="28" width="144" height="196" rx="8" class="fill-gray line-gray"/>
+  <text x="84" y="56" text-anchor="middle" class="svg-title">上游基础支撑</text>
+  <text x="84" y="88" text-anchor="middle" class="svg-small">衬底 / 外延 / 特气</text>
+  <text x="84" y="114" text-anchor="middle" class="svg-small">光刻 / 刻蚀 / 沉积设备</text>
+  <text x="84" y="140" text-anchor="middle" class="svg-small">EDA 软件与复用 IP</text>
+  <text x="84" y="166" text-anchor="middle" class="svg-small">工艺量测与测试机台</text>
+  <text x="84" y="204" text-anchor="middle" class="svg-badge">决定工艺与制造边界</text>
+  <path d="M156 80 H180 m-5 -4 5 4 -5 4" class="arrow"/>
+  <path d="M156 176 H180 m-5 -4 5 4 -5 4" class="arrow"/>
+  <rect x="182" y="14" width="416" height="104" rx="8" class="fill-panel line-blue dashed"/>
+  <text x="196" y="34" class="svg-badge">模式 A：专业化分工（先进数字芯片、公开硅光/InP 代工）</text>
+  <rect x="194" y="46" width="114" height="58" rx="6" class="fill-blue line-blue"/>
+  <text x="251" y="71" text-anchor="middle" class="svg-title">Fabless</text>
+  <text x="251" y="90" text-anchor="middle" class="svg-small">无晶圆厂设计</text>
+  <path d="M308 75 H330 m-5 -4 5 4 -5 4" class="arrow-blue"/>
+  <rect x="332" y="46" width="116" height="58" rx="6" class="fill-blue line-blue"/>
+  <text x="390" y="71" text-anchor="middle" class="svg-title">Foundry</text>
+  <text x="390" y="90" text-anchor="middle" class="svg-small">晶圆代工与 PDK</text>
+  <path d="M448 75 H470 m-5 -4 5 4 -5 4" class="arrow-blue"/>
+  <rect x="472" y="46" width="114" height="58" rx="6" class="fill-blue line-blue"/>
+  <text x="529" y="71" text-anchor="middle" class="svg-title">OSAT</text>
+  <text x="529" y="90" text-anchor="middle" class="svg-small">独立封装与测试</text>
+  <rect x="182" y="132" width="416" height="106" rx="8" class="fill-panel line-teal dashed"/>
+  <text x="196" y="152" class="svg-badge-teal">模式 B：垂直整合 IDM（模拟、功率及部分专用光电器件常见）</text>
+  <rect x="194" y="164" width="392" height="60" rx="6" class="fill-teal line-teal"/>
+  <line x1="324" y1="164" x2="324" y2="224" class="line-teal dashed"/>
+  <line x1="458" y1="164" x2="458" y2="224" class="line-teal dashed"/>
+  <text x="259" y="189" text-anchor="middle" class="svg-title">材料与器件设计</text>
+  <text x="259" y="208" text-anchor="middle" class="svg-small">与工艺深度联调</text>
+  <text x="391" y="189" text-anchor="middle" class="svg-title">自有产线（Fab）</text>
+  <text x="391" y="208" text-anchor="middle" class="svg-small">定制外延与加工</text>
+  <text x="522" y="189" text-anchor="middle" class="svg-title">封测与产品交付</text>
+  <text x="522" y="208" text-anchor="middle" class="svg-small">自有或委外（含 fab-lite）</text>
+  <path d="M598 80 H622 m-5 -4 5 4 -5 4" class="arrow"/>
+  <path d="M598 176 H622 m-5 -4 5 4 -5 4" class="arrow"/>
+  <rect x="624" y="28" width="124" height="196" rx="8" class="fill-amber line-amber"/>
+  <text x="686" y="56" text-anchor="middle" class="svg-title">下游应用系统</text>
+  <text x="686" y="92" text-anchor="middle" class="svg-small">高速光模块</text>
+  <text x="686" y="118" text-anchor="middle" class="svg-small">激光雷达 / 工业激光</text>
+  <text x="686" y="144" text-anchor="middle" class="svg-small">红外热像仪</text>
+  <text x="686" y="170" text-anchor="middle" class="svg-small">AI 算力与通信整机</text>
+</svg>

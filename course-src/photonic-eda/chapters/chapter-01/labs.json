@@ -10,30 +10,36 @@
         "maxUm": 14,
         "stepUm": 0.05,
         "defaultUm": 10.0,
+        "transitionLabel": "存在电子跃迁",
+        "noTransitionLabel": "未发生带间跃迁",
         "materials": [
           {
             "id": "Si",
             "label": "Si 硅（室温约 1.12 eV）",
-            "egEv": 1.12
+            "egEv": 1.12,
+            "exampleUm": 0.55
           },
           {
             "id": "GaAs",
             "label": "GaAs 砷化镓（室温约 1.42 eV）",
-            "egEv": 1.42
+            "egEv": 1.42,
+            "exampleUm": 0.55
           },
           {
             "id": "InGaAs",
             "label": "InGaAs 铟镓砷（某光通信组分示例约 0.75 eV）",
-            "egEv": 0.75
+            "egEv": 0.75,
+            "exampleUm": 1.55
           },
           {
             "id": "HgCdTe",
             "label": "HgCdTe 碲镉汞（某长波组分与温区示例约 0.12 eV）",
-            "egEv": 0.12
+            "egEv": 0.12,
+            "exampleUm": 10
           }
         ]
       },
-      "assumptions": "E(eV)=1.239841984/λ(μm)，仅比较常规带间吸收的能量门槛，不计算吸收系数或量子效率；InGaAs 与 HgCdTe 的带隙随组分和温度变化。"
+      "assumptions": "E(eV)=1.239841984/λ(μm)，仅比较常规带间吸收的能量门槛，不计算吸收系数或量子效率；满足条件时在跃迁箭头旁明确标注“存在电子跃迁”。"
     }
   ]
 }

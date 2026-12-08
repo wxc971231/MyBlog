@@ -1,0 +1,88 @@
+<svg viewBox="0 0 820 315" role="img" aria-label="产品功能、材料体系与工艺平台三维映射关系示意" xmlns="http://www.w3.org/2000/svg">
+  <title>产品功能、材料体系与工艺平台三维映射</title><style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
+.svg-small{font-size:12px;fill:#526174}
+.svg-ink-small{font-size:12px;fill:#172437}
+.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
+.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
+.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
+.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
+.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
+.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
+.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
+.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
+  .svg-small{fill:#a4b4c6}
+  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
+  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
+  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
+  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+}
+</style>
+  <!-- Column Headers -->
+  <text x="122" y="24" text-anchor="middle" class="svg-title">轴 1 · 产品功能（干什么）</text>
+  <text x="410" y="24" text-anchor="middle" class="svg-title">轴 2 · 材料体系（用什么料）</text>
+  <text x="698" y="24" text-anchor="middle" class="svg-title">轴 3 · 工艺平台（跑哪条线）</text>
+
+  <!-- Col 1: Functions -->
+  <rect x="20" y="42" width="204" height="52" rx="7" class="fill-blue line-blue"/>
+  <text x="122" y="64" text-anchor="middle" class="svg-title">数字算力 / 模拟读出</text>
+  <text x="122" y="83" text-anchor="middle" class="svg-small">CPU / GPU / ROIC</text>
+
+  <rect x="20" y="114" width="204" height="52" rx="7" class="fill-teal line-teal"/>
+  <text x="122" y="136" text-anchor="middle" class="svg-title">高速光通信 / 光互连</text>
+  <text x="122" y="155" text-anchor="middle" class="svg-small">光收发 PIC / 通信激光器</text>
+
+  <rect x="20" y="186" width="204" height="52" rx="7" class="fill-amber line-amber"/>
+  <text x="122" y="208" text-anchor="middle" class="svg-title">中/长波红外成像</text>
+  <text x="122" y="227" text-anchor="middle" class="svg-small">制冷型 FPA / 非制冷热像仪</text>
+
+  <!-- Col 2: Materials -->
+  <rect x="308" y="42" width="204" height="44" rx="7" class="fill-panel line-blue"/>
+  <text x="410" y="69" text-anchor="middle" class="svg-ink-bold">IV 族：Si / Ge（含 SOI）</text>
+
+  <rect x="308" y="96" width="204" height="44" rx="7" class="fill-panel line-teal"/>
+  <text x="410" y="123" text-anchor="middle" class="svg-ink-bold">III-V 族：InP / GaAs / InSb</text>
+
+  <rect x="308" y="150" width="204" height="44" rx="7" class="fill-panel line-amber"/>
+  <text x="410" y="177" text-anchor="middle" class="svg-ink-bold">II-VI 族：HgCdTe 等窄带隙</text>
+
+  <rect x="308" y="204" width="204" height="40" rx="7" class="fill-panel line-gray"/>
+  <text x="410" y="229" text-anchor="middle" class="svg-ink-bold">介质/热敏：SiN / LiNbO₃ / VOx</text>
+
+  <!-- Col 3: Platforms -->
+  <rect x="596" y="42" width="204" height="44" rx="7" class="fill-blue line-blue"/>
+  <text x="698" y="69" text-anchor="middle" class="svg-ink-bold">数字 / 模拟 CMOS 平台</text>
+
+  <rect x="596" y="96" width="204" height="44" rx="7" class="fill-teal line-teal"/>
+  <text x="698" y="123" text-anchor="middle" class="svg-ink-bold">硅光（SiPh）与 InP 代工线</text>
+
+  <rect x="596" y="150" width="204" height="44" rx="7" class="fill-amber line-amber"/>
+  <text x="698" y="177" text-anchor="middle" class="svg-ink-bold">化合物红外 / 激光器专线</text>
+
+  <rect x="596" y="204" width="204" height="40" rx="7" class="fill-gray line-gray"/>
+  <text x="698" y="229" text-anchor="middle" class="svg-ink-bold">MEMS 微机电工艺平台</text>
+
+  <!-- Mapping connectors -->
+  <path d="M224 64 L308 64" class="arrow-blue"/>
+  <path d="M224 134 L308 68 M224 140 L308 118 M224 146 L308 218" class="arrow-teal"/>
+  <path d="M224 206 L308 172 M224 218 L308 224" class="arrow-amber"/>
+
+  <path d="M512 60 L596 60 M512 68 L596 112" class="arrow-blue"/>
+  <path d="M512 118 L596 118 M512 126 L596 164" class="arrow-teal"/>
+  <path d="M512 172 L596 172" class="arrow-amber"/>
+  <path d="M512 220 L596 124 M512 224 L596 224" class="arrow dashed"/>
+
+  <g>
+    <rect x="20" y="258" width="780" height="40" rx="7" class="fill-panel line-gray"/>
+    <path d="M40 278H70" class="arrow"/>
+    <text x="82" y="283"><tspan class="svg-ink-bold">实线</tspan> · 主流半导体材料与工艺平台的对应</text>
+    <path d="M388 278H418" class="arrow dashed"/>
+    <text x="430" y="283"><tspan class="svg-ink-bold">虚线</tspan> · 介质／热敏薄膜与特色工艺平台的延伸结合</text>
+  </g>
+</svg>

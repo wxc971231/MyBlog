@@ -46,11 +46,12 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
   const nodes = DomUtils.findAll(DomUtils.isTag, parseDocument(html).children);
   const ids = new Set(nodes.map(node => node.attribs.id));
   const { terms } = require('../course-src/photonic-eda/chapters/chapter-01/chapter.json');
-  assert.equal(terms.length, 30);
-  assert.equal((page(result, 'glossary/index.html').match(/<dt>/g) || []).length, 30);
+  assert.equal(terms.length, 31);
+  assert.equal((page(result, 'glossary/index.html').match(/<dt>/g) || []).length, 31);
   for (const { id, anchor } of terms) {
     const links = nodes.filter(node => node.attribs['data-ref'] === `term:${id}`);
-    assert(links.length > 0 && links.every(node => node.name === 'a' && node.attribs.href === `#${anchor}`), id);
+    assert(links.length > 0 && links.every(node => node.name === 'a'
+      && node.attribs.href === `../glossary/#term-${id}`), id);
     assert(ids.has(anchor), anchor);
   }
   for (let i = 1; i <= 11; i++) {
@@ -58,12 +59,24 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
     assert(ids.has(anchor), `reference ${i}`);
     assert(nodes.some(node => node.name === 'a' && node.attribs.href === `#${anchor}`), anchor);
   }
-  assert(nodes.some(node => node.name === 'h2' && node.attribs.id === 'summary' && DomUtils.textContent(node) === '本章小结'));
-  assert(nodes.some(node => node.name === 'a' && node.attribs.href === '#summary'));
-  assert(![...ids].some(id => /^(?:s1-\d|ref-[1-9]$|key-terms$)/.test(id)));
+  assert(ids.has('summary'));
+  assert(nodes.some(node => node.name === 'h2' && node.attribs.id === 'h-ai-engineering-coordinates'
+    && DomUtils.textContent(node).includes('本章小结')));
+  assert(nodes.some(node => node.name === 'a' && node.attribs.href === '#h-ai-engineering-coordinates'));
+  assert(![...ids].some(id => /^(?:ref-[1-9]$|key-terms$)/.test(id)));
+  for (const id of ['wafer-vs-node', 'ai-engineering-coordinates', 's1-7', 's1-10']) {
+    assert(ids.has(id), id);
+  }
+  for (const [id, number] of [
+    ['materials-and-devices', '1.1'], ['wafer-die-package', '1.2'], ['module-board-system', '1.3']
+  ]) {
+    const links = nodes.filter(node => node.name === 'a' && node.attribs.href === '#' + id);
+    assert.equal(links.length, 2, id);
+    assert(links.every(link => DomUtils.textContent(link).startsWith(number + ' ')), id);
+  }
   const figures = result.pages.filter(({ path }) => path.endsWith('.svg'));
-  assert.equal(figures.length, 10);
-  assert.equal(new Set(nodes.filter(node => node.name === 'img').map(node => node.attribs.src)).size, 10);
+  assert.equal(figures.length, 14);
+  assert.equal(new Set(nodes.filter(node => node.name === 'img').map(node => node.attribs.src)).size, 14);
   assert.equal((html.match(/<fieldset disabled>/g) || []).length, 7);
   const questionIds = new Set(nodes.filter(node => node.attribs.type === 'radio').map(node => node.attribs.name));
   assert.equal(questionIds.size, 7);
@@ -71,7 +84,7 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
   const future = [
     'term:apc', 'term:cmp', 'term:compact-model', 'term:fdtd', 'term:mems', 'term:mes', 'term:mzi', 'term:mzm',
     'term:pcell', 'term:pdk', 'term:silicon-photonics', 'term:soi', 'term:tcad',
-    'chapter-02', 'chapter-08', 'chapter-10', 'chapter-12', 'chapter-16', 'chapter-18'
+    'chapter-02', 'chapter-03', 'chapter-08', 'chapter-10', 'chapter-12', 'chapter-16', 'chapter-18'
   ];
   const pending = nodes.filter(node => node.attribs.class?.split(/\s+/).includes('ref-pending'));
   assert(pending.every(node => node.name === 'span' && node.attribs.href === undefined));
@@ -82,6 +95,71 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
     && item.text.includes('Webb')));
 });
 
+test('categorized terms appear under their glossary heading with links to chapter anchors', () => {
+  const { pages } = buildCourse(root);
+  const index = pages.find(({ path }) => path === 'glossary/index.html').data;
+  const nodes = DomUtils.findAll(DomUtils.isTag, parseDocument(index).children);
+  const category = nodes.find(node => node.name === 'h2' && DomUtils.textContent(node) === '物理对象与载体');
+  assert.ok(category, 'missing glossary category');
+  const entry = DomUtils.findOne(node => node.attribs.id === 'term-chiplet', category.parent.children);
+  assert.ok(entry, 'missing chiplet under its category');
+  const link = DomUtils.findOne(node => node.name === 'a', entry.children);
+  assert.equal(link.attribs.href, '../chapter-01/#wafer-die-package');
+});
+
+test('the glossary appears as Appendix A and has desktop and mobile category outlines', () => {
+  const result = buildCourse(root);
+  for (const [route, href] of [
+    ['index.html', 'glossary/'], ['chapter-01/index.html', '../glossary/'], ['glossary/index.html', './']
+  ]) {
+    const doc = parseDocument(page(result, route));
+    const sidebar = DomUtils.findOne(node => node.attribs.id === 'sidebar', doc.children);
+    const catalog = DomUtils.findOne(node => node.name === 'nav', sidebar.children);
+    const groups = catalog.children.filter(node => node.name === 'details');
+    const summaries = groups.map(group => DomUtils.textContent(group.children.find(node => node.name === 'summary')));
+    assert.deepEqual(summaries.map(title => title.split('　')[0]),
+      ['第 1 章', '第 2 章', '第 3 章', '第 4 章', '第 5 章', '第 6 章', '附录']);
+    const appendix = groups.at(-1);
+    assert.equal(Object.hasOwn(appendix.attribs, 'open'), route === 'glossary/index.html');
+    const entry = DomUtils.findOne(node => node.name === 'a', appendix.children);
+    assert.match(DomUtils.textContent(entry), /^A\s+术语索引$/);
+    assert.equal(entry.attribs.href, href);
+    assert.equal(entry.attribs['aria-current'], route === 'glossary/index.html' ? 'page' : undefined);
+  }
+  const doc = parseDocument(page(result, 'glossary/index.html'));
+  const headings = DomUtils.findAll(node => node.name === 'h2', doc.children);
+  assert.equal(headings.length, 5);
+  assert(headings.every(node => node.attribs.id), 'category headings need jump targets');
+  for (const outline of [
+    node => node.attribs.id === 'chapter-directory',
+    node => node.attribs.class === 'mobile-toc'
+  ]) {
+    const panel = DomUtils.findOne(outline, doc.children);
+    assert.ok(panel, 'missing glossary outline');
+    const links = DomUtils.findAll(node => node.name === 'a', panel.children);
+    assert.deepEqual(links.map(node => [node.attribs.href, DomUtils.textContent(node)]),
+      headings.map(node => ['#' + node.attribs.id, DomUtils.textContent(node)]));
+  }
+});
+
+test('the energy diagram includes both configured transition labels', () => {
+  const result = buildCourse(root);
+  const doc = parseDocument(page(result, 'chapter-01/index.html'));
+  const label = DomUtils.findOne(node => Object.hasOwn(node.attribs, 'data-transition-label'), doc.children);
+  assert.ok(label, 'missing energy diagram label');
+  assert.equal(label.attribs['data-transition-label'], '存在电子跃迁');
+  assert.equal(label.attribs['data-no-transition-label'], '未发生带间跃迁');
+});
+
+test('the photon experiment exposes a teaching wavelength for each material', () => {
+  const result = buildCourse(root);
+  const doc = parseDocument(page(result, 'chapter-01/index.html'));
+  const material = DomUtils.findOne(node => Object.hasOwn(node.attribs, 'data-material'), doc.children);
+  const options = DomUtils.findAll(node => node.name === 'option', material.children);
+  assert.deepEqual(options.map(node => [node.attribs.value, node.attribs['data-example-um']]),
+    [['Si', '0.55'], ['GaAs', '0.55'], ['InGaAs', '1.55'], ['HgCdTe', '10']]);
+});
+
 test('a later publication turns a pending chapter and term into relative links', t => {
   const copy = fixture(t);
   publish(copy, 'chapter-12', 'pdk-components', [
@@ -90,7 +168,9 @@ test('a later publication turns a pending chapter and term into relative links',
   const result = buildCourse(copy);
   const html = page(result, 'chapter-01/index.html');
   assert.match(html, /data-ref="chapter-12" href="\.\.\/chapter-12\/"/);
-  assert.match(html, /data-ref="term:pdk" href="\.\.\/chapter-12\/#pdk-components"/);
+  const doc = parseDocument(html);
+  const term = DomUtils.findOne(node => node.attribs['data-ref'] === 'term:pdk', doc.children);
+  assert.equal(term.attribs.href, '../glossary/#term-pdk');
   assert(result.notices.some(message => message.endsWith('chapter-02')));
   assert(!result.notices.some(message => message.endsWith('chapter-12') || message.endsWith('term:pdk')));
 });
@@ -121,12 +201,17 @@ test('an invalid quiz answer or an invalid lab range blocks generation', t => {
   fs.copyFileSync(path.join(root, chapter, 'quiz.json'), path.join(copy, chapter, 'quiz.json'));
   editJson(copy, chapter + '/labs.json', config => { config.labs[0].config.defaultUm = 14.5; });
   assert.throws(() => buildCourse(copy), /photon-energy-v1 expects a positive range/);
-  assert.match(page(buildCourse(root), 'chapter-01/index.html'), /data-gap="0.12">HgCdTe[^<]+0.12 eV/);
+  assert.match(page(buildCourse(root), 'chapter-01/index.html'), /data-gap="0.12"[^>]*>HgCdTe[^<]+0.12 eV/);
   editJson(copy, chapter + '/labs.json', config => {
     config.labs[0].config.defaultUm = 10;
     config.labs[0].config.materials[0].egEv = 0;
   });
   assert.throws(() => buildCourse(copy), /positive egEv values/);
+  editJson(copy, chapter + '/labs.json', config => {
+    config.labs[0].config.materials[0].egEv = 1.12;
+    config.labs[0].config.materials[0].exampleUm = 0.53;
+  });
+  assert.throws(() => buildCourse(copy), /example wavelengths on the slider grid/);
   editJson(copy, chapter + '/labs.json', config => { delete config.labs[0].config.materials; });
   assert.match(page(buildCourse(copy), 'chapter-01/index.html'), /data-gap="0.12">HgCdTe（示例组分）/);
 });
@@ -159,6 +244,6 @@ test('publisher rejects missing assets, invalid IDs and remote runtime resources
   const safeSvg = fs.readFileSync(svg, 'utf8');
   fs.writeFileSync(svg, safeSvg.replace('</style>', '@import "https://example.org/remote.css";</style>'));
   assert.throws(() => buildCourse(copy), /Unsupported SVG style rule/);
-  fs.writeFileSync(svg, safeSvg.replace(/style="[^"]+"/, 'style="fill:url(https://example.org/remote.svg)"'));
+  fs.writeFileSync(svg, safeSvg.replace('</style>', 'svg{background:linear-gradient(#fff,#000)}</style>'));
   assert.throws(() => buildCourse(copy), /Unsupported SVG style declaration/);
 });

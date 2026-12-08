@@ -75,6 +75,7 @@ function validateChapter(meta, entry) {
   for (const term of meta.terms) {
     check(matches(term?.id, identifier) && matches(term.anchor, identifier)
       && [term.name, term.definition].every(nonempty) && (term.english === undefined || nonempty(term.english))
+      && (term.category === undefined || nonempty(term.category))
       && (term.aliases === undefined || strings(term.aliases)), `Invalid term ${term?.id}`);
   }
 }
@@ -159,6 +160,7 @@ function validateSvgDeclarations(source) {
     const [, property, value] = match || [];
     let allowed = false;
     if (property?.startsWith('--')) allowed = /^#[a-f0-9]{3,8}$/i.test(value);
+    else if (property === 'background') allowed = /^#[a-f0-9]{6}$/i.test(value);
     else if (property === 'fill' || property === 'stroke') {
       allowed = /^(?:none|currentColor|#[a-f0-9]{3,8}|var\(--[a-z-]+\))$/i.test(value);
     } else if (property === 'color-scheme') allowed = /^(?:light dark|light|dark)$/.test(value);
@@ -172,7 +174,7 @@ function validateSvgDeclarations(source) {
 }
 
 function validateSvgStylesheet(source, allowMedia = true) {
-  const rule = /\s*(?::root|text|\.[a-z][a-z0-9-]*)\s*\{([^{}]*)\}/y;
+  const rule = /\s*(?::root|svg|text|\.[a-z][a-z0-9-]*)(?:\s*,\s*(?:svg|text|\.[a-z][a-z0-9-]*))*\s*\{([^{}]*)\}/y;
   const media = /\s*@media\s*\(\s*prefers-color-scheme\s*:\s*(?:light|dark)\s*\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/y;
   let offset = 0;
   while (source.slice(offset).trim()) {
@@ -294,16 +296,12 @@ function resolveReferences(chapter, catalog, published, terms, notices) {
     const term = /^term:([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$/.exec(ref);
     const target = /^(chapter-\d{2,})(?:#([a-z][a-z0-9]*(?:-[a-z0-9]+)*))?$/.exec(ref);
     check(term || target, `Invalid data-ref ${ref}`);
-    let destination, anchor;
-    if (term) {
-      const item = terms.get(term[1]);
-      destination = item?.chapter;
-      anchor = item?.anchor;
-    } else {
-      check(catalog.has(target[1]), `Unknown chapter in data-ref ${ref}`);
-      destination = published.get(target[1]);
-      anchor = target[2];
+    if (term && terms.has(term[1])) {
+      node.attribs.href = relativeLink(chapter.relativePath, 'glossary/', `term-${term[1]}`);
+      continue;
     }
+    if (target) check(catalog.has(target[1]), `Unknown chapter in data-ref ${ref}`);
+    const destination = target && published.get(target[1]);
     if (!destination) {
       node.name = 'span';
       node.attribs.class = [node.attribs.class, 'ref-pending'].filter(Boolean).join(' ');
@@ -312,6 +310,7 @@ function resolveReferences(chapter, catalog, published, terms, notices) {
       if (!notices.includes(notice)) notices.push(notice);
       continue;
     }
+    const anchor = target[2];
     check(!anchor || destination.anchors.has(anchor), `Missing published target anchor ${ref}`);
     node.attribs.href = relativeLink(chapter.relativePath, destination.relativePath, anchor);
   }

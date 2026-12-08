@@ -6,18 +6,26 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
 const safeJson = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const number = value => String(value).padStart(2, '0');
 const chapterLabel = entry => `${number(entry.number)}　${escapeHtml(entry.title)}`;
+const glossaryPath = 'glossary/';
+const glossaryAppendix = '附录 A';
 
-function catalog(course, published, href, current) {
-  return course.parts.map((part, index) => {
+function catalog(course, published, href, from) {
+  const parts = course.parts.map((part, index) => {
     const entries = course.chapters.filter(entry => entry.part === part.number);
-    return `<details${entries.some(entry => entry.id === current) || index === 0 ? ' open' : ''}>
-      <summary>第${part.number}篇　${escapeHtml(part.title)}</summary>
+    return `<details${entries.some(entry => entry.id + '/' === from) || index === 0 ? ' open' : ''}>
+      <summary>第 ${part.number} 章　${escapeHtml(part.title)}</summary>
       <ol>${entries.map(entry => published.has(entry.id)
-        ? `<li><a href="${href(entry.id + '/')}"${entry.id === current
+        ? `<li><a href="${href(entry.id + '/')}"${entry.id + '/' === from
           ? ' aria-current="page"' : ''}>${chapterLabel(entry)}</a></li>`
         : `<li class="planned">${chapterLabel(entry)}<small>${entry.status === 'draft' ? '编写中' : '待更新'}</small></li>`).join('\n')}</ol>
     </details>`;
   }).join('\n');
+  const appendixOpen = from === glossaryPath;
+  return `${parts}
+    <details${appendixOpen ? ' open' : ''}>
+      <summary>附录</summary>
+      <ol><li><a href="${href(glossaryPath)}"${appendixOpen ? ' aria-current="page"' : ''}>A　术语索引</a></li></ol>
+    </details>`;
 }
 
 function chapterNavigation(chapter, course, published, href) {
@@ -32,15 +40,34 @@ function chapterNavigation(chapter, course, published, href) {
     : `<span>${label}　${chapterLabel(entry)}（${entry.status === 'draft' ? '编写中' : '待更新'}）</span>`).join('\n')}</nav>`;
 }
 
-function glossary(terms, href) {
-  const sorted = [...terms.values()].sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
-  if (!sorted.length) return '<p>当前版本暂无已登记术语。</p>';
-  return `<dl class="glossary">${sorted.map(term => {
+function glossaryGroups(terms) {
+  const groups = new Map();
+  for (const term of terms.values()) {
+    if (!groups.has(term.category)) groups.set(term.category, []);
+    groups.get(term.category).push(term);
+  }
+  const uncategorized = groups.get(undefined);
+  if (uncategorized) {
+    groups.delete(undefined);
+    groups.set(undefined, uncategorized);
+  }
+  return Array.from(groups, ([category, entries], index) => ({
+    id: `glossary-category-${index + 1}`,
+    title: category ?? '未分类',
+    entries: entries.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'))
+  }));
+}
+
+function glossary(groups, href) {
+  if (!groups.length) return '<p>当前版本暂无已登记术语。</p>';
+  const list = entries => `<dl class="glossary">${entries.map(term => {
     const synonyms = [term.english, ...(term.aliases || [])].filter(Boolean).map(escapeHtml);
     return `<div id="term-${term.id}"><dt><a href="${href(term.chapter.relativePath, term.anchor)}">${
       escapeHtml(term.name)}</a>${synonyms.length ? `<span class="muted">　${synonyms.join(' · ')}</span>` : ''}</dt>
     <dd>${escapeHtml(term.definition)}</dd></div>`;
   }).join('\n')}</dl>`;
+  return groups.map(({ id, title, entries }) =>
+    `<section aria-labelledby="${id}"><h2 id="${id}">${escapeHtml(title)}</h2>${list(entries)}</section>`).join('\n');
 }
 
 function renderQuiz(quiz) {
@@ -59,16 +86,11 @@ function renderQuiz(quiz) {
   </form><noscript><p>启用 JavaScript 后可自动评分和查看解析。</p></noscript>`;
 }
 
-function chapterOutline(headings, chapterNumber) {
-  const prefix = `${chapterNumber}.`;
-  return `<ol>${headings.map(({ id, title, children }) => {
-    // Display numbering relative to this chapter while leaving the author headings intact.
-    const stripped = title.startsWith(prefix) ? title.slice(prefix.length) : title;
-    const label = /^\d+(?:\.\d+)*\s/.test(stripped) && stripped !== title
-      ? stripped.replace(/^(\d+)\s/, '$1. ') : title;
-    const link = `<a href="#${id}">${escapeHtml(label)}</a>`;
+function chapterOutline(headings) {
+  return `<ol>${headings.map(({ id, title, children = [] }) => {
+    const link = `<a href="#${id}">${escapeHtml(title)}</a>`;
     return children.length
-      ? `<li><details class="toc-branch"><summary>${link}</summary>${chapterOutline(children, chapterNumber)}</details></li>`
+      ? `<li><details class="toc-branch"><summary>${link}</summary>${chapterOutline(children)}</details></li>`
       : `<li>${link}</li>`;
   }).join('\n')}</ol>`;
 }
@@ -87,11 +109,15 @@ function directory(side, id, title, content) {
 function renderPage({ course, published, chapter, from, terms, html, hasMath, relativeLink }) {
   const href = (to, fragment) => relativeLink(from, to, fragment);
   const base = href('');
-  const title = chapter?.meta.title || ({ 'glossary/': '术语索引', 'search/': '书内搜索' })[from] || course.title;
+  const isGlossary = from === glossaryPath;
+  const title = chapter?.meta.title || ({ [glossaryPath]: '术语索引', 'search/': '书内搜索' })[from] || course.title;
   const heading = escapeHtml(title);
   const part = chapter && course.parts.find(item => item.number === chapter.entry.part);
-  const toc = chapter && `<nav class="chapter-toc" aria-label="本章目录">${chapterOutline(chapter.headings, chapter.entry.number)}</nav>`;
-  const bookDirectory = `<nav aria-label="全书目录">${catalog(course, published, href, chapter?.entry.id)}</nav>
+  const groups = isGlossary ? glossaryGroups(terms) : [];
+  const sections = chapter?.headings ?? groups;
+  const toc = sections.length ? `<nav class="chapter-toc" aria-label="本章目录">${chapterOutline(sections)}</nav>` : '';
+  const mobileToc = toc ? `<details class="mobile-toc"><summary>本章目录</summary>${toc}</details>` : '';
+  const bookDirectory = `<nav aria-label="全书目录">${catalog(course, published, href, from)}</nav>
       <p class="published-count">已发布 ${published.size} / ${course.chapters.length} 章</p>`;
   const chapterConfig = chapter && safeJson({
     id: chapter.meta.id, contentVersion: chapter.meta.contentVersion,
@@ -103,11 +129,14 @@ function renderPage({ course, published, chapter, from, terms, html, hasMath, re
   if (chapter) {
     main = `<p class="breadcrumb">${escapeHtml(part.title)} <span> / 第${chapter.entry.number}章</span></p>
       <h1>${heading}</h1>
-      <details class="mobile-toc"><summary>本章目录</summary>${toc}</details>
+      ${mobileToc}
       <article>${html}</article>
       ${chapterNavigation(chapter, course, published, href)}`;
-  } else if (from === 'glossary/') {
-    main = `<h1>${heading}</h1>${glossary(terms, href)}`;
+  } else if (isGlossary) {
+    main = `<p class="breadcrumb">${glossaryAppendix}</p>
+      <h1>${heading}</h1>
+      ${mobileToc}
+      <article>${glossary(groups, href)}</article>`;
   } else if (from === 'search/') {
     main = `<h1>${heading}</h1>
       <form id="book-search" data-index="${base}search.json" hidden>
@@ -146,12 +175,12 @@ function renderPage({ course, published, chapter, from, terms, html, hasMath, re
     <a href="${base}" class="brand">${escapeHtml(course.title)}</a>
     <nav aria-label="阅读工具">
       <a href="${href('search/')}"${from === 'search/' ? ' aria-current="page"' : ''}>搜索</a>
-      <a href="${href('glossary/')}"${from === 'glossary/' ? ' aria-current="page"' : ''}>术语</a>
+      <a href="${href(glossaryPath)}"${isGlossary ? ' aria-current="page"' : ''}>术语</a>
       <a href="${base}../../">博客</a>
       <button id="theme-control" type="button" hidden>主题：自动</button>
     </nav>
   </header>
-  <div class="layout${chapter ? ' reading' : ''}">
+  <div class="layout${toc ? ' reading' : ''}">
     ${directory('left', 'sidebar', '全书目录', bookDirectory)}
     <main id="main">${main}</main>
     ${toc ? directory('right', 'chapter-directory', '本章目录', toc) : ''}

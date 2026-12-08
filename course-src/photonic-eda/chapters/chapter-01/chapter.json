@@ -4,12 +4,13 @@
   "number": 1,
   "part": 1,
   "title": "半导体产业全景",
-  "summary": "从材料、器件、工艺平台、产业链分工、设计制造闭环与三类典型产品路线出发，为 AI 从业者建立理解光电行业的基础坐标系。",
-  "contentVersion": 3,
-  "updatedAt": "2026-12-06",
+  "summary": "建立从材料到整机的 6 级物理层级、功能/材料/工艺平台三维分类、产业链分工、设计制造闭环与三类产品同轴对比，落脚到 AI 工程切入前提与对接清单。",
+  "contentVersion": 4,
+  "updatedAt": "2026-12-05",
   "keywords": [
     "半导体产业",
     "光电行业",
+    "物理层级",
     "工艺平台",
     "Fabless",
     "Foundry",
@@ -21,30 +22,34 @@
   "terms": [
     {
       "id": "semiconductor",
+      "category": "物理对象与载体",
       "name": "半导体",
       "english": "Semiconductor",
       "definition": "电学与光学性质可通过组分、掺杂、电场、温度和光照精准调控的材料类别。",
-      "anchor": "semiconductor-objects"
+      "anchor": "materials-and-devices"
     },
     {
       "id": "device",
+      "category": "物理对象与载体",
       "name": "器件",
       "english": "Device",
       "definition": "将半导体或光子材料加工成特定微纳结构并实现单一物理功能的实体单元。",
-      "anchor": "semiconductor-objects"
+      "anchor": "materials-and-devices"
     },
     {
       "id": "ic",
+      "category": "物理对象与载体",
       "name": "集成电路",
       "english": "Integrated Circuit",
       "aliases": [
         "IC"
       ],
       "definition": "将大量电子器件与金属互连制造在同一半导体基片上的电路载体。",
-      "anchor": "semiconductor-objects"
+      "anchor": "wafer-die-package"
     },
     {
       "id": "pic",
+      "category": "物理对象与载体",
       "name": "光子集成电路",
       "english": "Photonic Integrated Circuit",
       "aliases": [
@@ -52,48 +57,62 @@
         "光子集成芯片"
       ],
       "definition": "将波导、调制器、耦合器、探测器等光子器件通过单片或异质/混合集成组合起来的光子芯片。",
-      "anchor": "semiconductor-objects"
+      "anchor": "wafer-die-package"
     },
     {
       "id": "chip",
+      "category": "物理对象与载体",
       "name": "芯片",
       "english": "Chip",
       "definition": "承载单个分立器件或大规模集成电路的物理载体。",
-      "anchor": "semiconductor-objects"
+      "anchor": "wafer-die-package"
     },
     {
       "id": "wafer",
+      "category": "物理对象与载体",
       "name": "晶圆",
       "english": "Wafer",
       "definition": "用于批量微纳加工的精密抛光圆片基片。",
-      "anchor": "semiconductor-objects"
+      "anchor": "wafer-die-package"
     },
     {
       "id": "die",
+      "category": "物理对象与载体",
       "name": "裸芯片",
       "english": "Die",
       "aliases": [
         "裸片"
       ],
       "definition": "从加工完成的晶圆上划片切割得到的独立未封装芯片单元。",
-      "anchor": "semiconductor-objects"
+      "anchor": "wafer-die-package"
+    },
+    {
+      "id": "chiplet",
+      "category": "物理对象与载体",
+      "name": "芯粒",
+      "english": "Chiplet",
+      "definition": "面向多芯片异构封装、按功能模块化拆分制造的裸芯片单元。",
+      "anchor": "wafer-die-package"
     },
     {
       "id": "package",
+      "category": "物理对象与载体",
       "name": "封装",
       "english": "Package",
       "definition": "为裸芯片提供机械保护、电/光互连、散热及气密或低温环境控制的外壳与接口结构。",
-      "anchor": "semiconductor-objects"
+      "anchor": "wafer-die-package"
     },
     {
       "id": "yield",
+      "category": "物理对象与载体",
       "name": "良率",
       "english": "Yield",
       "definition": "通过规定测试要求的合格芯片数占总制造芯片数的比例。",
-      "anchor": "semiconductor-objects"
+      "anchor": "wafer-die-package"
     },
     {
       "id": "valence-band",
+      "category": "物理基础与材料",
       "name": "价带",
       "english": "Valence Band",
       "definition": "半导体中被束缚电子占据、不直接参与自由导电的最高能量带。",
@@ -101,6 +120,7 @@
     },
     {
       "id": "conduction-band",
+      "category": "物理基础与材料",
       "name": "导带",
       "english": "Conduction Band",
       "definition": "高于价带、电子进入后可自由移动导电的最低能量带。",
@@ -108,6 +128,7 @@
     },
     {
       "id": "band-gap",
+      "category": "物理基础与材料",
       "name": "带隙",
       "english": "Band Gap",
       "aliases": [
@@ -119,6 +140,7 @@
     },
     {
       "id": "technology-platform",
+      "category": "工艺与产业分工",
       "name": "工艺平台",
       "english": "Technology Platform",
       "definition": "围绕材料衬底、器件结构、工艺流程、设备窗口、设计规则和标定模型建立的完整制造技术体系。",
@@ -126,77 +148,86 @@
     },
     {
       "id": "process-node",
+      "category": "工艺与产业分工",
       "name": "制程节点",
       "english": "Process Node",
       "definition": "标识电子 CMOS 工艺技术代际的名称，现代节点名称不再直接等同于某条晶体管几何尺寸。",
-      "anchor": "wafer-vs-node"
+      "anchor": "technology-platforms"
     },
     {
       "id": "fabless",
+      "category": "工艺与产业分工",
       "name": "无晶圆厂设计模式",
       "english": "Fabless",
       "definition": "专注芯片架构与电路设计、将晶圆制造与封测委外给代工厂和封测厂的经营模式。",
-      "anchor": "industry-value-chain"
+      "anchor": "upstream-and-roles"
     },
     {
       "id": "foundry",
+      "category": "工艺与产业分工",
       "name": "晶圆代工",
       "english": "Foundry",
       "aliases": [
         "晶圆代工厂"
       ],
       "definition": "对外提供晶圆制造服务、工艺平台与 PDK 的企业或业务模式。",
-      "anchor": "industry-value-chain"
+      "anchor": "upstream-and-roles"
     },
     {
       "id": "fab",
+      "category": "工艺与产业分工",
       "name": "晶圆制造工厂",
       "english": "Fab",
       "aliases": [
         "Fabrication Facility"
       ],
       "definition": "物理层面的晶圆制造设施，既可归属 Foundry，也可归属自产自销的 IDM。",
-      "anchor": "industry-value-chain"
+      "anchor": "upstream-and-roles"
     },
     {
       "id": "osat",
+      "category": "工艺与产业分工",
       "name": "独立封测服务商",
       "english": "OSAT",
       "aliases": [
         "Outsourced Semiconductor Assembly and Test"
       ],
       "definition": "专门承接晶圆切割、芯片互连、封装与成品测试的外部服务企业。",
-      "anchor": "industry-value-chain"
+      "anchor": "upstream-and-roles"
     },
     {
       "id": "idm",
+      "category": "工艺与产业分工",
       "name": "垂直整合器件制造商",
       "english": "IDM",
       "aliases": [
         "Integrated Device Manufacturer"
       ],
       "definition": "同时承担芯片设计与自有晶圆制造并销售自有产品的半导体企业。",
-      "anchor": "industry-value-chain"
+      "anchor": "upstream-and-roles"
     },
     {
       "id": "fab-lite",
+      "category": "工艺与产业分工",
       "name": "轻晶圆厂模式",
       "english": "Fab-lite",
       "definition": "IDM 保留核心特色制造线、将部分非核心晶圆制造或封测环节外包的混合经营策略。",
-      "anchor": "industry-value-chain"
+      "anchor": "upstream-and-roles"
     },
     {
       "id": "mpw",
+      "category": "工艺与产业分工",
       "name": "多项目晶圆",
       "english": "Multi-Project Wafer",
       "aliases": [
         "MPW"
       ],
       "definition": "将多家设计方的不同芯片版图拼在同一片晶圆上流片以分摊掩模与制造成本的服务。",
-      "anchor": "industry-value-chain"
+      "anchor": "division-watershed"
     },
     {
       "id": "tape-out",
+      "category": "设计制造与 EDA",
       "name": "流片交付",
       "english": "Tape-out",
       "aliases": [
@@ -207,6 +238,7 @@
     },
     {
       "id": "process-recipe",
+      "category": "设计制造与 EDA",
       "name": "工艺配方",
       "english": "Recipe",
       "definition": "机台执行单道加工动作时输入的温度、气体流量、腔室压力与时间等参数集合。",
@@ -214,6 +246,7 @@
     },
     {
       "id": "process-flow",
+      "category": "设计制造与 EDA",
       "name": "工艺流程",
       "english": "Process Flow",
       "definition": "按顺序串联起整颗芯片制造所需的全部工艺步骤与条件。",
@@ -221,6 +254,7 @@
     },
     {
       "id": "process-model",
+      "category": "设计制造与 EDA",
       "name": "工艺模型",
       "english": "Process Model",
       "definition": "用数学方程预测给定工艺配方下所形成几何形貌、掺杂分布等物理结果的仿真模型。",
@@ -228,6 +262,7 @@
     },
     {
       "id": "eda",
+      "category": "设计制造与 EDA",
       "name": "电子设计自动化",
       "english": "Electronic Design Automation",
       "aliases": [
@@ -239,6 +274,7 @@
     },
     {
       "id": "drc",
+      "category": "设计制造与 EDA",
       "name": "设计规则检查",
       "english": "Design Rule Check",
       "aliases": [
@@ -249,6 +285,7 @@
     },
     {
       "id": "lvs",
+      "category": "设计制造与 EDA",
       "name": "版图与原理图一致性检查",
       "english": "Layout Versus Schematic",
       "aliases": [
@@ -259,6 +296,7 @@
     },
     {
       "id": "fpa",
+      "category": "典型光电组件",
       "name": "红外焦平面阵列",
       "english": "Focal Plane Array",
       "aliases": [
@@ -269,6 +307,7 @@
     },
     {
       "id": "roic",
+      "category": "典型光电组件",
       "name": "读出集成电路",
       "english": "Readout Integrated Circuit",
       "aliases": [

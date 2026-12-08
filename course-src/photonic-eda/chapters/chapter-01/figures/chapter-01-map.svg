@@ -1,0 +1,173 @@
+<svg viewBox="0 0 1040 609" role="img" aria-label="第 01 章半导体产业全景思维导图，自左向右展开六个一级标题、十四个二级标题及各小节概括" xmlns="http://www.w3.org/2000/svg">
+  <title>第 01 章：半导体产业全景</title>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.root,.blue{fill:#eaf1fb;stroke:#1f5ca8;stroke-width:1.5}
+.teal{fill:#e4f2ef;stroke:#0b7469;stroke-width:1.5}
+.amber{fill:#f8edd9;stroke:#97611c;stroke-width:1.5}
+.sub-blue{fill:#f4f8fe;stroke:#6e9bce;stroke-width:1}
+.sub-teal{fill:#f1f8f6;stroke:#57a095;stroke-width:1}
+.sub-amber{fill:#fdf8f0;stroke:#b68d54;stroke-width:1}
+.summary-card{fill:#f6f8fb;stroke:#b7c2d0;stroke-width:1}
+.connector{stroke:#8393a8;stroke-width:1.35;fill:none}
+.kicker,.column-label{fill:#526174;font-size:12px;font-weight:650}
+.root-title{font-size:16px;font-weight:700}
+.heading{font-size:14px;font-weight:700}
+.item{font-size:13.5px;font-weight:650}
+.summary{font-size:13.5px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .root,.blue{fill:#22364f;stroke:#8bbcff}
+  .teal{fill:#1e3c3a;stroke:#7cd7c8}
+  .amber{fill:#3e3320;stroke:#edc27b}
+  .sub-blue{fill:#1a2a40;stroke:#759ed1}
+  .sub-teal{fill:#192f2e;stroke:#66a99f}
+  .sub-amber{fill:#332a21;stroke:#c19a67}
+  .summary-card{fill:#1a2431;stroke:#66778c}
+  .connector{stroke:#aebbc9}
+  .kicker,.column-label{fill:#a4b4c6}
+}
+  </style>
+
+
+  <path class="connector" d="M154 332H180 M180 85V579"/>
+  <rect class="root" x="16" y="299" width="138" height="66" rx="10"/>
+  <text class="kicker" x="85" y="324" text-anchor="middle">第 01 章</text>
+  <text class="root-title" x="85" y="350" text-anchor="middle">半导体产业全景</text>
+
+  <g>
+    <path class="connector" d="M180 85H202 M380 85H396 M396 48V122 M396 48H415 M396 85H415 M396 122H415"/>
+    <rect class="blue" x="202" y="67" width="178" height="36" rx="7"/>
+    <text class="heading" x="291" y="90" text-anchor="middle">1. 从材料到系统</text>
+    <g>
+      <path class="connector" d="M665 48H698"/>
+      <rect class="sub-blue" x="415" y="33" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="53">1.1 材料与三类基本器件</text>
+      <rect class="summary-card" x="698" y="33" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="53">材料特性与器件结构共同决定器件功能。</text>
+    </g>
+    <g>
+      <path class="connector" d="M665 85H698"/>
+      <rect class="sub-blue" x="415" y="70" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="90">1.2 晶圆、裸片与封装芯片</text>
+      <rect class="summary-card" x="698" y="70" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="90">晶圆批量加工后切成裸片，再完成封装。</text>
+    </g>
+    <g>
+      <path class="connector" d="M665 122H698"/>
+      <rect class="sub-blue" x="415" y="107" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="127">1.3 模组、板级与整机系统</text>
+      <rect class="summary-card" x="698" y="107" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="127">封装芯片经板级与模组集成为整机。</text>
+    </g>
+  </g>
+
+  <g>
+    <path class="connector" d="M180 206H202 M380 206H396 M396 169V243 M396 169H415 M396 206H415 M396 243H415"/>
+    <rect class="blue" x="202" y="188" width="178" height="36" rx="7"/>
+    <text class="heading" x="291" y="211" text-anchor="middle">2. 产业技术分类</text>
+    <g>
+      <path class="connector" d="M665 169H698"/>
+      <rect class="sub-blue" x="415" y="154" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="174">2.1 产品功能</text>
+      <rect class="summary-card" x="698" y="154" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="174">按用途区分算力、通信、感知等方向。</text>
+    </g>
+    <g>
+      <path class="connector" d="M665 206H698"/>
+      <rect class="sub-blue" x="415" y="191" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="211">2.2 材料体系</text>
+      <rect class="summary-card" x="698" y="191" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="211">材料按组成分类，带隙限定带间吸收波段。</text>
+    </g>
+    <g>
+      <path class="connector" d="M665 243H698"/>
+      <rect class="sub-blue" x="415" y="228" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="248">2.3 工艺平台与制造指标</text>
+      <rect class="summary-card" x="698" y="228" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="248">工艺平台决定制程能力与可实现的器件指标。</text>
+    </g>
+  </g>
+
+  <g>
+    <path class="connector" d="M180 308.5H202 M380 308.5H396 M396 290V327 M396 290H415 M396 327H415"/>
+    <rect class="teal" x="202" y="290.5" width="178" height="36" rx="7"/>
+    <text class="heading" x="291" y="313.5" text-anchor="middle">3. 产业链与分工模式</text>
+    <g>
+      <path class="connector" d="M665 290H698"/>
+      <rect class="sub-teal" x="415" y="275" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="295">3.1 上游支撑与核心角色</text>
+      <rect class="summary-card" x="698" y="275" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="295">材料、设备与工具支撑设计、制造和封测。</text>
+    </g>
+    <g>
+      <path class="connector" d="M665 327H698"/>
+      <rect class="sub-teal" x="415" y="312" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="332">3.2 分工的工程分水岭</text>
+      <rect class="summary-card" x="698" y="312" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="332">接口越标准，设计与制造越容易分工。</text>
+    </g>
+  </g>
+
+  <g>
+    <path class="connector" d="M180 392.5H202 M380 392.5H396 M396 374V411 M396 374H415 M396 411H415"/>
+    <rect class="teal" x="202" y="374.5" width="178" height="36" rx="7"/>
+    <text class="heading" x="291" y="397.5" text-anchor="middle">4. 设计制造闭环与 PDK</text>
+    <g>
+      <path class="connector" d="M665 374H698"/>
+      <rect class="sub-teal" x="415" y="359" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="379">4.1 设计侧：分层仿真与 PDK</text>
+      <rect class="summary-card" x="698" y="359" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="379">PDK 把工艺规则与模型交给设计团队。</text>
+    </g>
+    <g>
+      <path class="connector" d="M665 411H698"/>
+      <rect class="sub-teal" x="415" y="396" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="416">4.2 制造侧：晶圆加工与 MES</text>
+      <rect class="summary-card" x="698" y="396" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="416">晶圆加工实现设计，MES 记录生产过程。</text>
+    </g>
+  </g>
+
+  <g>
+    <path class="connector" d="M180 495H202 M380 495H396 M396 458V532 M396 458H415 M396 495H415 M396 532H415"/>
+    <rect class="amber" x="202" y="477" width="178" height="36" rx="7"/>
+    <text class="heading" x="291" y="500" text-anchor="middle">5. 三类产品路线对比</text>
+    <g>
+      <path class="connector" d="M665 458H698"/>
+      <rect class="sub-amber" x="415" y="443" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="463">5.1 数字电子芯片：GPU</text>
+      <rect class="summary-card" x="698" y="443" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="463">GPU 借助标准 CMOS 平台实现规模化分工。</text>
+    </g>
+    <g>
+      <path class="connector" d="M665 495H698"/>
+      <rect class="sub-amber" x="415" y="480" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="500">5.2 混合集成：制冷型红外焦平面</text>
+      <rect class="summary-card" x="698" y="480" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="500">探测阵列与硅读出芯片分别制造，再混合集成。</text>
+    </g>
+    <g>
+      <path class="connector" d="M665 532H698"/>
+      <rect class="sub-amber" x="415" y="517" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="537">5.3 代工化光电平台：硅光 PIC</text>
+      <rect class="summary-card" x="698" y="517" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="537">硅光 PIC 集成光路，并与 III-V 光源配合。</text>
+    </g>
+  </g>
+
+  <g>
+    <path class="connector" d="M180 579H202 M380 579H396 M396 579V579 M396 579H415"/>
+    <rect class="amber" x="202" y="561" width="178" height="36" rx="7"/>
+    <text class="heading" x="291" y="584" text-anchor="middle">6. 小结与 AI 切入坐标</text>
+    <g>
+      <path class="connector" d="M665 579H698"/>
+      <rect class="sub-amber" x="415" y="564" width="250" height="30" rx="6"/>
+      <text class="item" x="426" y="584">6.1 跨专业对接五个核心问题</text>
+      <rect class="summary-card" x="698" y="564" width="326" height="30" rx="6"/>
+      <text class="summary" x="710" y="584">对齐产品、分工、数据、模型与闭环。</text>
+    </g>
+  </g>
+</svg>

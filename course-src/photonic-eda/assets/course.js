@@ -63,11 +63,9 @@
 
   initDirectories();
 
+  if (document.querySelector('.chapter-toc')) highlightOutline();
   const chapterData = get('chapter-data');
-  if (chapterData) {
-    highlightOutline();
-    initChapterQuiz(JSON.parse(chapterData.textContent));
-  }
+  if (chapterData) initChapterQuiz(JSON.parse(chapterData.textContent));
   if (get('book-search')) initSearch(get('book-search'));
 
   function initDirectories() {
@@ -172,12 +170,12 @@
   function initChapterQuiz({ id, contentVersion, quiz }) {
     if (!quiz) return;
     const previous = state.chapters[id];
-    const data = previous?.contentVersion === contentVersion && previous.quiz?.version === quiz.version
+    const data = previous?.quiz?.version === quiz.version
       && object(previous.quiz.answers) ? previous.quiz : blankQuiz(quiz);
     const save = quizState => update(saved => {
       saved.chapters[id] = { contentVersion, quiz: quizState };
     });
-    if (previous?.quiz && data !== previous.quiz) save(data);
+    if (previous?.quiz && (data !== previous.quiz || previous.contentVersion !== contentVersion)) save(data);
     initQuiz(quiz, data, save);
   }
 

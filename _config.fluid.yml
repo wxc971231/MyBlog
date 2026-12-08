@@ -5,6 +5,13 @@
 navbar:
   # 导航栏左上角的标题，为空则按 hexo config.title 显示
   blog_title: "云端FFF的博客"
+  menu:
+    - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
+    - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill" }
+    - { key: "category", link: "/categories/", icon: "iconfont icon-category-fill" }
+    - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill" }
+    - { key: "about", link: "/about/", icon: "iconfont icon-user-fill" }
+    - { key: "ebook", name: "光电电子书", link: "/courses/photonic-eda/" }
 
 # 首页配置
 index:

@@ -11,17 +11,19 @@ CSdn文章转换器 - 将CSDN文章转换为Hexo博客格式
 5. 输出转换后的文章到source/_posts目录
 """
 
+import argparse
 import os
 import re
-import requests
-from urllib.parse import urlparse, urljoin
-from bs4 import BeautifulSoup
-import time
 from datetime import datetime
-import hashlib
+from pathlib import Path
+from urllib.parse import urlparse
+
+import requests
 
 class CSDNConverter:
-    def __init__(self, base_dir="d:\\Programmer\\Hexo"):
+    def __init__(self, base_dir=None):
+        if base_dir is None:
+            base_dir = Path(__file__).resolve().parents[1]
         self.base_dir = base_dir
         self.source_dir = os.path.join(base_dir, "source")
         self.posts_dir = os.path.join(self.source_dir, "_posts")
@@ -515,22 +517,14 @@ description:
         return output_path
 
 def main():
-    # 配置文件路径和URL
-    markdown_file = r"D:\Programmer\Hexo\_convert\raw\LLM专题\现代 AI Agent 编排技术全景（1）—— 分类体系与四大技术维度.md"
-    article_url = "https://blog.csdn.net/wxc971231/article/details/168005647"
-    
-    # 创建转换器
-    converter = CSDNConverter()
-    
-    # 执行转换
-    try:
-        output_path = converter.convert_article(markdown_file, article_url)
-        print(f"\n转换成功完成!")
-        print(f"输出文件: {output_path}")
-    except Exception as e:
-        print(f"转换失败: {e}")
-        import traceback
-        traceback.print_exc()
+    parser = argparse.ArgumentParser(description="将本地 CSDN Markdown 转换为 Hexo 文章")
+    parser.add_argument("markdown_file", type=Path, help="本地 Markdown 文件")
+    parser.add_argument("article_url", help="原文链接")
+    parser.add_argument("--base-dir", type=Path, help="Hexo 仓库根目录，默认使用本脚本所在仓库")
+    args = parser.parse_args()
+    if not args.markdown_file.is_file():
+        parser.error(f"找不到 Markdown 文件：{args.markdown_file}")
+    CSDNConverter(base_dir=args.base_dir).convert_article(args.markdown_file, args.article_url)
 
 if __name__ == "__main__":
     main()

@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "build": "hexo generate",
+    "check:ebook": "node test/check-ebook.cjs",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
-    "server": "hexo server"
+    "server": "hexo server",
+    "test": "node --test test/code-collapse.test.js test/photonic-eda.test.js"
   },
   "hexo": {
     "version": "7.3.0"
@@ -23,7 +25,7 @@
     "hexo-renderer-markdown-it-plus": "^1.0.6",
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-server": "^3.0.0",
-    "hexo-theme-fluid": "^1.9.8",
+    "htmlparser2": "^9.1.0",
     "katex": "^0.16.22"
   }
 }

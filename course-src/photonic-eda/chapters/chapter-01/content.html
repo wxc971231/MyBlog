@@ -1,0 +1,305 @@
+<p class="chapter-lead">AI 工程师接触硬件时，最熟悉的对象是作为算力黑盒的 GPU；但走进光电行业后，真正决定研发路径和成本的，是背后的材料体系、工艺平台、产业分工与设计制造接口。本章先建立这套基础坐标系，让你在讨论具体器件、EDA 工具或智能化方案之前，能够准确判断一个问题落在产业链的哪一层。</p>
+
+<section id="semiconductor-objects" aria-labelledby="h-semiconductor-objects">
+  <h2 id="h-semiconductor-objects">1.1 从材料到封装芯片：统一最容易混淆的物理对象</h2>
+
+  <p>在跨专业会议里，大家经常把“<a data-ref="term:semiconductor">半导体</a>”“<a data-ref="term:device">器件</a>”“<a data-ref="term:chip">芯片</a>”“<a data-ref="term:ic">集成电路</a>”混着说。软件工程师听起来像同义词，在制造和研发端却指向完全不同的实体和成本账单。要看懂光电行业，第一步是把这些物理对象的边界对齐。</p>
+
+  <p>导体（如铜、铝）容易导电，绝缘体（如玻璃、二氧化硅）难以导电，而<a data-ref="term:semiconductor">半导体</a>（如硅、砷化镓）的价值不在于导电能力“居中”，而在于它的电学和光学行为可以被精准调控。通过改变材料组分可以调节它对不同波长光的吸收能力；通过掺杂可以控制载流子类型与浓度；施加电场可以把电流做成高速开关；注入载流子或在特定结构中吸收光子，则能完成电与光的相互转换。</p>
+
+  <p>把具备这种特性的材料加工成特定微纳结构，并实现单一物理功能，就得到了<strong><a data-ref="term:device">器件（Device）</a></strong>。整个电子与光电子世界的核心功能，可以归结为三类基本器件：晶体管用栅极电压控制沟道通断，实现“电控制电”；光电二极管通常在反向偏置下的耗尽区吸收光子并分离载流子，实现“光转电”；半导体激光器把注入的载流子限制在有源区与光学谐振腔内形成受激辐射，实现“电转光”。</p>
+
+  <figure id="fig-three-devices">
+    <img src="figures/three-devices.svg" alt="三类基本功能器件原理剖面：晶体管、光电探测器与半导体激光器">
+    <figcaption>图1-1 三类基本功能器件的剖面原理示意（非实际几何比例，省略电极接触、衬底与钝化层）。</figcaption>
+  </figure>
+
+  <p>顺带厘清一个常见误解：光子芯片上并不是所有单元都用到半导体电学特性。光波导靠芯层与包层的折射率差约束光场，分束器、耦合器和滤波器则利用电磁耦合、干涉或微环谐振原理工作，不依赖半导体载流子导电，因此常用氮化硅（SiN）等介质材料，或铌酸锂（LiNbO₃）这类电光晶体来实现。光子芯片产业与半导体产业共享微纳加工设备，但在材料边界上并不完全等同。</p>
+
+  <p>当大量晶体管与金属互连被制造在同一块半导体基片上时，构成<strong><a data-ref="term:ic">集成电路（IC，Integrated Circuit）</a></strong>；将波导、调制器、耦合器、探测器等光子器件通过单片或异质/混合集成方式组合起来，则构成<strong><a data-ref="term:pic">光子集成电路（PIC，Photonic Integrated Circuit）</a></strong>。而日常所说的<strong><a data-ref="term:chip">芯片（Chip）</a></strong>指代物理载体——它不一定是集成电路，比如一颗只包含单个发光腔的激光器裸片同样是一颗芯片。</p>
+
+  <p>在制造端，芯片不会一颗一颗单独加工，而是在一整片精密抛光的圆片——<strong><a data-ref="term:wafer">晶圆（Wafer）</a></strong>——上批量完成全部微纳结构，再划片切割成独立的<strong><a data-ref="term:die">裸芯片（Die）</a></strong>，最后进入<strong><a data-ref="term:package">封装（Package）</a></strong>环节。</p>
+
+  <figure id="fig-wafer-die-package">
+    <img src="figures/wafer-die-package.svg" alt="从晶圆批量加工到切割裸片与最终封装的过程">
+    <figcaption>图1-2 从晶圆批量制造到裸片切割与封装（示意非等比例）。</figcaption>
+  </figure>
+
+  <p>现代电子芯片封装需要兼顾机械保护、电互连、高速信号与电源完整性以及散热；光电封装在此基础上还要叠加光学与环境接口：高效率端面耦合要求光纤与波导的对准容差达到亚微米量级（采用光栅耦合时容差可放宽至微米级<a href="#ref-11">[11]</a>），部分器件还要求封装壳开设特定波段的光学窗口、保持气密性，或为制冷型红外探测器提供真空杜瓦与低温控温。这些额外物理接口会显著抬高光电产品的封装复杂度与成本。</p>
+
+  <aside class="note">
+    <p><strong><a data-ref="term:yield">良率（Yield）</a>为什么是半导体最直接的经济杠杆？</strong>假设一片晶圆制造了 1000 颗相同芯片，测试合格 900 颗，裸片良率就是 90%。在只计入晶圆加工费、且每片潜在裸片数固定的简化口径下，良率从 60% 提升到 90%，单颗合格裸片的晶圆制造成本直接下降三分之一。良率与产能周期、测试效率一起，构成了制造优化的核心经济指标。</p>
+  </aside>
+</section>
+
+<section id="why-not-silicon-only" aria-labelledby="h-why-not-silicon-only">
+  <h2 id="h-why-not-silicon-only">1.2 为什么硅不能包打天下：功能方向、材料与工艺平台</h2>
+
+  <p>行业讨论中最容易陷入混乱的原因，是把三个独立维度混成一锅粥：<strong>产品功能</strong>（芯片用来干什么）、<strong>材料体系</strong>（用什么化学材料）、<strong><a data-ref="term:technology-platform">工艺平台</a></strong>（在哪条具备特定规则和模型的产线上加工）。把这三个维度拆开，光电行业的版图立刻就清晰了。</p>
+
+  <h3 id="product-functions">1.2.1 产品功能：数字计算只是半导体产业的一块</h3>
+
+  <p>CPU、GPU 和存储器占据了媒体头条，但它们只是集成电路里的数字分支。整个半导体产业同时覆盖连续信号处理、大功率电能转换、射频通信、光电转换以及物理量传感。不同方向的优化目标完全不同，套用数字芯片的评判习惯去评估光电器件，很容易得出南辕北辙的结论。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">产品功能方向</th><th scope="col">核心任务</th><th scope="col">首要工程指标</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>数字芯片（CPU/GPU/存储）</td><td>逻辑计算、数据存储</td><td>算力密度、功耗、面积、时序</td></tr>
+        <tr><td>模拟与混合信号芯片</td><td>连续电信号放大、模数/数模转换</td><td>噪声、增益、线性度、转换精度</td></tr>
+        <tr><td>功率半导体</td><td>高电压大电流的电能转换与控制</td><td>耐压、导通损耗、散热与可靠性</td></tr>
+        <tr><td>射频芯片</td><td>高频无线电磁信号收发与放大</td><td>工作频段、增益、带宽、噪声系数</td></tr>
+        <tr><td>光电子分立/阵列器件</td><td>光与电的直接转换（激光器、探测器）</td><td>工作波长、电光效率、暗电流、灵敏度</td></tr>
+        <tr><td><a data-ref="term:pic">光子集成芯片（PIC）</a></td><td>片上光信号传输、调制、复用与路由</td><td>波导损耗、调制带宽、相位控制、耦合效率</td></tr>
+        <tr><td>传感器与 <a data-ref="term:mems">MEMS</a></td><td>感知热、力、声、惯性等外部物理量</td><td>灵敏度、漂移、封装应力、环境可靠性</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="material-systems">1.2.2 材料体系与带隙约束</h3>
+
+  <p>在半导体晶体中，被束缚电子占据、不直接参与自由导电的最高能量带称为<strong><a data-ref="term:valence-band">价带（Valence Band）</a></strong>，高于价带、电子进入后可自由移动导电的最低能量带称为<strong><a data-ref="term:conduction-band">导带（Conduction Band）</a></strong>；导带底与价带顶之间的能量差就是<strong><a data-ref="term:band-gap">带隙（Band Gap，E<sub>g</sub>）</a></strong>。电子必须获得不小于带隙的能量，才能从价带跃迁到导带形成可导电的自由载流子。</p>
+
+  <p>硅的提纯和微纳加工生态已经发展到极致，但在光电领域，硅有两个绕不开的物理短板：第一，硅是间接带隙半导体，电致发光效率极低，难以直接做成高效激光器；第二，晶体硅在室温（约 300 K）下的间接带隙约为 1.12 eV（带隙随温度变化），对波长超过约 1.1 μm 的红外光基本透明，无法完成常规带间光吸收。</p>
+
+  <p>理解这个物理硬约束，只需记住一条公式——真空波长为 λ 的单个光子所携带的能量：</p>
+
+  <div class="equation">E<sub>photon</sub> = hc / λ &nbsp;≈&nbsp; 1.23984 / λ(μm)&nbsp; eV</div>
+
+  <p>式中 h 为普朗克常数，c 为真空光速。在常规带间吸收中，入射光子能量必须达到材料带隙 E<sub>g</sub>，才能把价带电子激发到导带产生光电流；不过，满足能量条件只是必要门槛，不等于具备高吸收效率——硅作为间接带隙材料，带边吸收还需声子参与动量匹配，近带边吸收系数远低于直接带隙半导体。以 10 μm 长波红外为例，单个光子能量只有约 0.124 eV，远远跨不过硅约 1.12 eV 的室温带隙。因此，长波红外光子探测需要换用可通过组分裁剪有效带隙的碲镉汞（HgCdTe）<a href="#ref-06">[6]</a>，或采用二类超晶格（如 InAs/GaSb）这类人工周期结构<a href="#ref-07">[7]</a>；而锑化铟（InSb）的典型截止波长约 5.3–5.5 μm，主要用于中波红外探测<a href="#ref-06">[6]</a>。</p>
+
+  <div data-lab="photon-energy">
+    <p><strong>交互示意：波长、光子能量与材料带隙。</strong>静态示例：10 μm 长波红外光子能量约 0.124 eV，低于硅约 1.12 eV 的室温带隙，但高于长波 HgCdTe 示例带隙（0.12 eV）；1.55 μm 光通信波长对应约 0.800 eV，低于硅带隙，可被典型组分 InGaAs（约 0.75 eV）吸收。</p>
+  </div>
+
+  <p>正因为不同波段、发光机制和电学需求对带隙与折射率的要求截然不同，光电行业按材料化学类别分化出了几条并行主线：</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">材料类别</th><th scope="col">代表材料</th><th scope="col">主要工程用途</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IV 族元素半导体</td><td>Si、Ge</td><td>数字/模拟电子芯片、可见光图像传感器、硅光波导与锗探测器</td></tr>
+        <tr><td>III-V 族化合物半导体</td><td>GaAs、InP、GaN、InSb</td><td>半导体激光器、高速光通信有源器件、射频器件、中波红外探测（InSb）、氮化镓功率与发光器件</td></tr>
+        <tr><td>II-VI 族化合物半导体</td><td>HgCdTe、CdTe</td><td>中波与长波高性能红外焦平面探测器（组分连续可调）</td></tr>
+        <tr><td>IV-IV 族化合物半导体</td><td>SiC</td><td>高压高温功率半导体（与 GaN 并称主流宽禁带半导体）</td></tr>
+        <tr><td>非半导体光子介质与电光材料</td><td>SiN、SiO₂、LiNbO₃</td><td>低损耗光波导、光包层、高速电光调制器</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>部分材料在工程属性上有交叉——例如 GaN 既是 III-V 族化合物，也是宽禁带半导体；InAs/GaSb 超晶格则是在 III-V 族基础上通过纳米级周期叠层构造的人工异质结构，用来裁剪中/长波红外有效带隙。按化学体系归类材料，再单独讨论器件结构与工作波段，才能避免把不同维度的概念混在一起。</p>
+
+  <h3 id="technology-platforms">1.2.3 工艺平台：同一材料下的不同工程体系</h3>
+
+  <p>在实际项目中，工程师很少只问“用什么材料”，更常问“跑哪条<strong><a data-ref="term:technology-platform">工艺平台（Technology Platform）</a></strong>”。工艺平台比材料具体得多，它把材料衬底、标准器件结构、设备流程、工艺窗口、设计规则和验证过的数字模型打包成一个可复用的制造体系。</p>
+
+  <p>同一种硅材料可以支撑完全不同的工艺平台：数字 CMOS 平台追求晶体管密度与开关速度，<a data-ref="term:silicon-photonics">硅光（SiPh）</a>平台围绕<a data-ref="term:soi">绝缘体上硅（SOI）</a>晶圆优化波导损耗与高速调制，<a data-ref="term:mems">MEMS</a> 平台则侧重悬空微结构释放。反过来，一款光电产品也常跨平台协作——比如硅光芯片负责片上光路，发光部分则通过 III-V 族平台提供激光器再异质集成或耦合进来。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">工艺平台</th><th scope="col">代表产品</th><th scope="col">核心工艺特征</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>数字/模拟 CMOS</td><td>CPU、GPU、红外读出电路（<a data-ref="term:roic">ROIC</a>）</td><td>高度标准化的硅基晶体管与多层金属互连</td></tr>
+        <tr><td><a data-ref="term:silicon-photonics">硅光（SiPh）</a></td><td>高速光收发芯片、片上光互联 PIC</td><td>基于 <a data-ref="term:soi">SOI</a> 的微纳波导、电光调制器与锗光电探测器</td></tr>
+        <tr><td>InP 光子集成</td><td>电信级激光器、有源集成 PIC</td><td>可直接单片集成光源、放大器与探测器的 III-V 平台</td></tr>
+        <tr><td>GaAs 工艺</td><td>VCSEL、边缘发射激光器、射频功放</td><td>成熟的外延与化合物微纳加工，广泛用于消费与通信光源</td></tr>
+        <tr><td>HgCdTe 红外工艺</td><td>制冷型中/长波红外焦平面探测器</td><td>窄带隙材料外延、低损伤台面/离子注入与微米级互连</td></tr>
+        <tr><td><a data-ref="term:mems">MEMS</a> 工艺</td><td>非制冷微测辐射热计、微振镜</td><td>体硅/表面微加工与悬空隔热微结构释放</td></tr>
+        <tr><td>SiC / GaN 功率工艺</td><td>高压逆变器、快充与射频功率器件</td><td>高击穿场强衬底加工、高温注入与耐高压终端结构</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="wafer-vs-node">1.2.4 晶圆尺寸与制程节点：两个最常被混用的指标</h3>
+
+  <p>跨界进入硬件时，有两个关于制造水平的常见误解：一是把晶圆尺寸当成先进制程，二是把电子芯片的“纳米节点越小越好”直接套到光电芯片上。</p>
+
+  <figure id="fig-wafer-sizes">
+    <img src="figures/wafer-sizes.svg" alt="6 英寸、8 英寸与 12 英寸晶圆直径比例对比">
+    <figcaption>图1-3 晶圆直径按 150 : 200 : 300 mm 等比例示意。直径反映单片产出与产线规格，不等同于制程节点。</figcaption>
+  </figure>
+
+  <p>6 英寸（150 mm）、8 英寸（200 mm）和 12 英寸（300 mm）描述的是晶圆直径，主要影响单片可切割的芯片数量与规模成本；180 nm、28 nm、7 nm 等则描述电子 CMOS 工艺的<strong><a data-ref="term:process-node">制程节点</a></strong>，而且现代先进节点名称早已不再直接等于晶体管的某一条几何尺寸。300 mm 只是晶圆尺寸规格，采用 300 mm 晶圆的工厂可以分别布局先进逻辑产线或 90 nm 特色模拟、硅光产线，但它们的设备配置、工艺流程和设计规则截然不同。而在化合物半导体领域，受单晶生长难度、衬底供应和工艺均匀性制约，晶圆尺寸通常明显小于硅基 300 mm 平台且因材料而异——例如商用 GaAs 常见 2–6 英寸，传统 InP 衬底以 2–4 英寸为主、6 英寸正在扩展，HgCdTe 还会用到 CdZnTe 或硅等不同外延衬底路线。</p>
+
+  <p>同样，光电芯片也有纳米级加工精度要求，但关键尺寸由光学模式与器件物理决定，并不沿用数字 CMOS 的节点评价方式。例如在典型的 220 nm SOI 硅光平台上，1.55 μm 通信波段的单模条形硅波导宽度常见约 400–500 nm<a href="#ref-09">[9]</a>。评价光电工艺水平时，工程师盯紧的是外延晶体缺陷密度、像元暗电流、波导侧壁粗糙度引起的传输损耗、调制带宽和工艺一致性。</p>
+</section>
+
+<section id="industry-value-chain" aria-labelledby="h-industry-value-chain">
+  <h2 id="h-industry-value-chain">1.3 产业链分工：专业化代工与 IDM 如何并存？</h2>
+
+  <p>理解一家半导体或光电企业在产业链里的位置，就能迅速判断它手握哪些数据和软件，以及它的研发瓶颈卡在哪里。从宏观上看，整个产业围绕“设计—晶圆制造—封装测试”三个核心环节展开，上游由材料、设备、<a data-ref="term:eda">EDA</a>、IP 和量测/测试设备支撑，下游通向模组与整机系统<a href="#ref-01">[1]</a>。</p>
+
+  <figure id="fig-industry-chain">
+    <img src="figures/industry-chain.svg" alt="半导体产业链全景：上游支撑、专业化分工与 IDM 两种经营模式及下游应用">
+    <figcaption>图1-4 半导体产业链结构与两种核心企业组织模式对照（示意）。</figcaption>
+  </figure>
+
+  <p>上游支撑企业并不直接向终端用户卖芯片，但它们决定了相关环节的工艺能力和制造边界：材料厂（如信越化学、SUMCO 及各类化合物衬底/外延厂）提供衬底、外延片、光刻胶和特种气体；设备厂（如 ASML、应用材料、Lam Research）提供光刻、刻蚀与沉积机台；量测与测试设备厂（如 KLA、Advantest、Teradyne）负责缺陷检测和电光参数测试；EDA 厂商（如 Synopsys、Cadence、Siemens EDA）与 IP 供应商（如 Arm）提供规模化设计不可或缺的软件与复用模块。</p>
+
+  <p>在核心生产环节，行业演化出两种主导经营模式。第一种是<strong>专业化分工</strong>：<strong><a data-ref="term:fabless">Fabless（无晶圆厂设计公司）</a></strong>专注产品架构与电路设计（如 NVIDIA、AMD、Qualcomm），把晶圆加工交给 <strong><a data-ref="term:foundry">Foundry（晶圆代工厂，如 TSMC、UMC）</a></strong>，把切割封装测试交给 <strong><a data-ref="term:osat">OSAT（独立封测厂，如日月光、长电科技、Amkor）</a></strong>。第二种是<strong><a data-ref="term:idm">垂直整合器件制造（IDM，Integrated Device Manufacturer）</a></strong>，核心特征是企业同时承担芯片设计和自有晶圆制造并销售自有产品（如电子领域的 Intel、TI，以及众多化合物激光器和红外探测器厂商）。部分 IDM 也自建封测线，但现实中同样大量存在<strong><a data-ref="term:fab-lite">轻晶圆厂（fab-lite）</a></strong>策略，把非核心晶圆制造或封测环节外包<a href="#ref-01">[1]</a>。</p>
+
+  <aside class="note">
+    <p><strong>厘清一对高频混淆词：<a data-ref="term:fab">Fab</a> 与 <a data-ref="term:foundry">Foundry</a>。</strong>Fab（Fabrication Facility）指物理层面的晶圆制造工厂；Foundry 指对外提供晶圆代工服务的企业或商业模式。一家 IDM 拥有自己的 Fab，但不对外接代工单就不是 Foundry；而一家大型 Foundry 往往运营着十几座不同规格的 Fab。</p>
+  </aside>
+
+  <p>对 AI 工程师而言，更关键的是看懂<strong>两种模式背后的工程分水岭：设计与制造能否通过标准化接口彻底解耦</strong>。先进数字 CMOS 经过数十年收敛，基本单元高度统一为标准晶体管，代工厂可以把复杂的制造物理封装成稳定的工艺平台和数字模型交给设计公司，设计公司不改动代工厂的工艺配方，从而换取极致的规模经济。而在模拟、功率以及高性能红外探测器、专用半导体激光器等强工艺耦合的产品中，器件性能与材料外延结构、掺杂剖面和微纳工艺配方紧密绑定——为了压低暗电流或调准激射波长，器件工程师常需要与产线联合调整外延条件和刻蚀配方。在这类需要跨层联合攻关的产品里，IDM 自有产线或紧密绑定的制造合作具备明显优势。</p>
+
+  <p>但这绝非整个光电行业的唯一形态。在标准化程度更高的<a data-ref="term:silicon-photonics">硅光（SiPh）</a>和磷化铟（InP）光子集成领域，公开的专业代工生态已经成型<a href="#ref-05">[5]</a><a href="#ref-08">[8]</a>：代工厂维护经过流片验证的标准器件库，并通过<strong><a data-ref="term:mpw">多项目晶圆（MPW，Multi-Project Wafer）</a></strong>把多家客户的设计拼在同一片晶圆上分摊流片成本，让光电 Fabless 公司和研究团队也能按代工模式快速迭代。</p>
+</section>
+
+<section id="design-manufacturing-loop" aria-labelledby="h-design-manufacturing-loop">
+  <h2 id="h-design-manufacturing-loop">1.4 芯片是如何造出来的：设计制造闭环与 PDK 接口</h2>
+
+  <p>产业链回答的是“谁来干”，研发流程回答的是“一颗芯片怎么从需求变成实物”。对习惯了“写代码—编译—部署”的软件工程师而言，芯片研发最直观的冲击在于：<strong>物理制造周期长、流片成本高、无法像软件一样发完版本随时热修复</strong>。整个过程必须按严格时序推进，并在设计侧与制造侧之间建立实测反馈闭环。</p>
+
+  <figure id="fig-design-mfg-loop">
+    <img src="figures/design-mfg-loop.svg" alt="芯片设计与制造双泳道闭环流程：设计侧经流片交付进入制造侧，成品实测数据回流修正模型与 PDK">
+    <figcaption>图1-5 芯片设计与制造双泳道闭环示意：设计侧完成签核后经 <a data-ref="term:tape-out">Tape-out</a> 进入物理制造，实测数据回流修正模型与 <a data-ref="term:pdk">PDK</a>。</figcaption>
+  </figure>
+
+  <h3 id="wafer-fabrication-basics">1.4.1 晶圆制造到底在做哪些操作？</h3>
+
+  <p>走进晶圆厂，芯片制造的本质是在微纳尺度上反复执行四类物理动作：增加材料、去除材料、改变局部材料性质，以及建立导电连接。现代工艺通常围绕五类典型操作循环往复数百步，中间穿插大量清洗、热退火、<a data-ref="term:cmp">化学机械抛光（CMP）</a>和在线量测<a href="#ref-02">[2]</a>（详细工艺见<a data-ref="chapter-08">第 8 章</a>）。</p>
+
+  <figure id="fig-five-processes">
+    <img src="figures/five-processes.svg" alt="晶圆制造五类典型微纳操作：沉积、光刻、刻蚀、掺杂、金属化与互连">
+    <figcaption>图1-6 晶圆微纳加工的五类典型操作示意（非固定单一顺序，细节将在第 8 章展开）。</figcaption>
+  </figure>
+
+  <p>与产线团队沟通时，有六个听起来很像的“工艺词”必须分清层级：单个加工动作叫<strong>工艺（Process）</strong>，例如干法刻蚀；机台执行该动作时输入的温度、气体流量、腔室压力和时间叫<strong><a data-ref="term:process-recipe">工艺配方（Recipe）</a></strong>；按顺序把上百步工艺串起来叫<strong><a data-ref="term:process-flow">工艺流程（Process Flow）</a></strong>；承载这套流程的实体机台和人员组织叫<strong>工艺线（Production Line）</strong>；围绕材料衬底、标准器件结构、工艺流程、设备窗口、设计规则和标定模型建立的完整制造技术体系，则是前文讲的<strong><a data-ref="term:technology-platform">工艺平台（Technology Platform）</a></strong>（面向设计端暴露接口的打包文件是下节的 <a data-ref="term:pdk">PDK</a>）；而能够用数学方程预测“给定这套配方参数后，最终刻蚀深度和掺杂剖面会变成什么样”的，才叫<strong><a data-ref="term:process-model">工艺模型（Process Model）</a></strong>。</p>
+
+  <aside class="caution">
+    <p><strong>数字化项目里最常见的一个认知错位：</strong><a data-ref="term:mes">制造执行系统（MES）</a>负责工单、晶圆批次追溯与工艺路线执行，设备配方和过程参数则往往由 MES 与设备自动化（EAP）、配方管理及<a data-ref="term:apc">先进过程控制（APC）</a>系统协同管理。但即便生产记录保存得非常完整，也不等于产线具备了预测刻蚀形貌或器件性能的工艺模型。<strong>记录“做了什么”与预测“做完之后器件会怎样”，是两种完全不同的数字资产。</strong></p>
+  </aside>
+
+  <h3 id="eda-and-pdk">1.4.2 为什么必须分层仿真？EDA 与 PDK 的工程角色</h3>
+
+  <p>面对一颗包含上百亿晶体管的数字芯片，或者一条包含几十个调制器、分束器和探测器的硅光链路，对整颗芯片直接开展三维全物理场求解在工程上不可行。半导体与光电 <a data-ref="term:eda">EDA</a>（电子与光子设计自动化）管理复杂度的核心手段，是软件工程师熟悉的<strong>分层抽象</strong>。</p>
+
+  <p>在最底层，半导体工艺与器件物理仿真工具（如 Sentaurus <a data-ref="term:tcad">TCAD</a><a href="#ref-03">[3]</a>）侧重模拟掺杂、结构形成与载流子电光输运，波导、耦合器等光子结构的电磁场传播则通常交由 <a data-ref="term:fdtd">FDTD</a>、FEM、EME 等光学电磁求解器计算。底层物理仿真能够保留内部场分布和物理细节，但计算成本高，且准确性依赖材料参数、边界条件与实验校准。为了支撑大规模电路或光电链路仿真，工程师会结合物理仿真和流片实测数据提炼出<strong><a data-ref="term:compact-model">紧凑模型（Compact Model）</a></strong>，以较低计算开销近似描述单个器件的外部端口行为（如损耗、相移、带宽、电流-电压曲线）。上层电路或链路仿真器调用紧凑模型，即可高效评估整条链路的信噪比、眼图与带宽，前提是器件工作点落在模型标定过的有效范围内。</p>
+
+  <figure id="fig-model-pdk-bridge">
+    <img src="figures/model-pdk-bridge.svg" alt="工艺平台方通过 PDK 将物理工艺能力封装给芯片设计方开展分层仿真">
+    <figcaption>图1-7 PDK 是工艺平台面向设计端的技术接口（而非工艺平台本身），它将模型、版图单元与验证规则打包给上层 EDA 流程。</figcaption>
+  </figure>
+
+  <p>把平台方和设计方咬合在一起的核心数字资产，就是<strong><a data-ref="term:pdk">PDK（Process Design Kit，工艺设计套件）</a></strong>。软件工程师可以把它类比为硬件版的 SDK，但它封装的不是纯代码接口，而是面向某条具体工艺线的工艺层定义、标准器件库、紧凑模型、<a data-ref="term:pcell">参数化版图单元（PCell）</a>、统计工艺角以及两类核心物理验证规则：<strong><a data-ref="term:drc">DRC（设计规则检查）</a></strong>用于核对版图几何尺寸是否满足最小线宽、波导间距、弯曲半径等制造约束；<strong><a data-ref="term:lvs">LVS（版图与原理图一致性检查）</a></strong>用于核对从版图提取出的器件及连接网表是否与设计原理图完全一致。</p>
+
+  <p>需要明确一点：<strong>PDK 不是晶圆厂的完整机密工艺配方。</strong>它把设计端必须遵守的接口和模型开放出来，但通常不会公开工厂内部全部设备配方和工艺诀窍。成熟的电子和硅光平台之所以能跑通专业化分工，靠的正是这套清晰的数字契约（<a data-ref="chapter-10">第 10 章</a>至<a data-ref="chapter-12">第 12 章</a>将系统拆解多尺度仿真软件与 PDK 构建流程）。</p>
+</section>
+
+<section id="three-product-archetypes" aria-labelledby="h-three-product-archetypes">
+  <h2 id="h-three-product-archetypes">1.5 三条真实产品路线：GPU、红外焦平面与硅光芯片</h2>
+
+  <p>把三类真实产品并排拆开，就能看到同样叫“芯片”，电子芯片、专用光电器件和光子集成芯片在物理集成、工艺依赖和仿真软件链上的本质差别。</p>
+
+  <h3 id="case-gpu">1.5.1 参照系：传统数字电子芯片 GPU</h3>
+
+  <p>GPU 代表了高度抽象化的数字芯片路线。设计团队依托先进 CMOS 平台的标准单元库、复用 IP 和完备 PDK，沿着“架构设计 → Verilog/SystemVerilog 逻辑编写与验证 → 逻辑综合为门级电路 → 布局布线（P&amp;R）→ <a data-ref="term:drc">DRC</a>/<a data-ref="term:lvs">LVS</a> 与静态时序分析（STA）签核 → <a data-ref="term:tape-out">流片</a>”推进。绝大多数设计工程师无需接触单个晶体管的刻蚀和掺杂细节，核心战场集中在计算架构、PPA（性能、功耗、面积）以及先进封装电互连。</p>
+
+  <h3 id="case-ir-fpa">1.5.2 跨材料混合集成：制冷型红外焦平面探测器</h3>
+
+  <p>进入高端红外成像领域，研发流程与工艺依赖随之发生明显变化。以典型的混合型碲镉汞（HgCdTe）<strong><a data-ref="term:fpa">红外焦平面阵列（FPA，Focal Plane Array）</a></strong>为例<a href="#ref-04">[4]</a>：由于硅无法直接响应中/长波红外光子，光敏探测阵列需在化合物半导体工艺平台上制造；而逐像元积分、放大并读出微弱光电流的<strong><a data-ref="term:roic">读出集成电路（ROIC，Readout Integrated Circuit）</a></strong>，则交由成熟的硅基 CMOS 工艺生产。</p>
+
+  <p>因此，一颗混合型红外焦平面芯片由<strong>两套独立的材料与工艺平台合流而成</strong>：探测器阵列裸片与 ROIC 裸片各自加工并测试筛选后，通过数万乃至数百万颗微米级铟凸点（Indium Bump）倒装对准压焊，实现探测器像元与读出电路单元的逐点电互连，最后装入带光学窗口和制冷机构的真空杜瓦封装。</p>
+
+  <figure id="fig-fpa-cross-section">
+    <img src="figures/fpa-cross-section.svg" alt="混合型 HgCdTe 红外焦平面探测器剖面结构示意">
+    <figcaption>图1-8 典型混合型 HgCdTe 红外焦平面结构剖面示意（仅展示混合型光子探测路线，省略钝化层、抗反射膜及底部填充胶，非真实几何比例）。</figcaption>
+  </figure>
+
+  <figure id="fig-fpa-hybrid-flow">
+    <img src="figures/fpa-hybrid-flow.svg" alt="红外探测器阵列与硅基 ROIC 分别制造后混合集成的流程">
+    <figcaption>图1-9 混合型红外焦平面的双工艺平台并行制造与合流路径。</figcaption>
+  </figure>
+
+  <p>这条路线决定了它的软件链跨度极大：研发团队既要管材料外延和像元光电物理仿真，又要跑模拟芯片 EDA 设计 ROIC，还要处理低温热失配引起的热-力应力仿真——制冷型红外探测器需在远低于室温的深冷条件工作（具体温区取决于材料与波段），探测器基片与硅基 ROIC 的热膨胀系数不同，反复热循环会在铟凸点上产生剪切应力，工程上需借助凸点结构设计与底部填充胶（underfill）来保障互连可靠性<a href="#ref-10">[10]</a>，最后还要对接红外光学镜头与整机成像仿真。而消费级和工业测温常见的非制冷热像仪则走另一条路线：用氧化钒等热敏薄膜配合 <a data-ref="term:mems">MEMS</a> 悬空微桥，通过辐射温升改变电阻，避开了昂贵的窄带隙外延和低温制冷，在体积和成本上占优；但在高灵敏度和快速响应指标上，制冷型光子探测器通常仍具优势。</p>
+
+  <h3 id="case-siph">1.5.3 新兴代工化光电平台：硅光 PIC 发射链路</h3>
+
+  <p>硅光芯片的研发路径介于上述两者之间。以数据中心光模块里的发射链路为例：高速电驱动信号加载到<strong><a data-ref="term:mzm">马赫-曾德尔调制器（MZM）</a></strong>上——MZM 以<a data-ref="term:mzi">马赫-曾德尔干涉仪（MZI）</a>为基本结构，通过改变两臂光波的相位差，把电数据调制为输出光强变化；需要多波长并行传输时，可在链路中串联微环谐振器完成滤波或波分复用；最后由光栅或端面耦合器把调制光导出到外部光纤。</p>
+
+  <figure id="fig-siph-tx-link">
+    <img src="figures/siph-tx-link.svg" alt="硅光发射链路结构示意：明确区分外部或异质集成的 III-V 激光光源与硅光 PIC 芯片内部功能单元">
+    <figcaption>图1-10 典型硅光发射链路的功能组成示意（标出 III-V 光源的外部/异质集成边界；微环为可选波分复用单元）。</figcaption>
+  </figure>
+
+  <p>由于硅自身难以高效发光，光源集成与光纤耦合是硅光封装中成本与良率攻坚的重点环节。在片上光路部分，公开硅光代工平台（例如 imec 提供的硅光代工服务<a href="#ref-05">[5]</a>）已支持经流片标定的 PDK、<a data-ref="term:mpw">MPW</a> 渠道以及逐步扩展的 III-V 光源集成选项：设计团队做标准光链路时可直接调用 PDK 仿真出图，只有开发非标准新器件时才需要退回光学电磁求解器精雕细琢。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th scope="col">对比维度</th><th scope="col">GPU（数字电子芯片）</th><th scope="col">混合型红外焦平面（FPA）</th><th scope="col">硅光发射芯片（PIC）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>核心材料</td><td>硅（Si）</td><td>HgCdTe 等化合物 + 硅基 ROIC</td><td>SOI 硅、Ge、SiN + III-V 光源</td></tr>
+        <tr><td>基本功能单元</td><td>数十亿级晶体管与逻辑门</td><td>红外探测像元阵列 + 读出电路</td><td>光波导、MZM 调制器、耦合器</td></tr>
+        <tr><td>常见组织模式</td><td>成熟 Fabless + Foundry</td><td>探测器端多为 IDM，ROIC 可代工</td><td>逐步走向 Foundry + MPW 代工生态</td></tr>
+        <tr><td>工艺定制深度</td><td>设计方基本不改底层工艺</td><td>材料外延与器件工艺深度定制</td><td>标准器件用平台 PDK；新器件需定制</td></tr>
+        <tr><td>核心仿真类型</td><td>逻辑、时序、功耗、电源完整性</td><td>材料外延、器件光电、热-力应力、成像</td><td>光学电磁场、器件物理、光电联合链路</td></tr>
+        <tr><td>封装核心难题</td><td>高密度电互连与大功率散热</td><td>低温热失配、微米级铟凸点与真空杜瓦</td><td>高精度光耦合对准、光源集成与热调谐</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="ai-engineering-coordinates" aria-labelledby="h-ai-engineering-coordinates">
+  <h2 id="h-ai-engineering-coordinates">1.6 给 AI 工程师的落地坐标与跨专业对接清单</h2>
+
+  <p>启动 AI 赋能光电研发或制造项目前，需要先确认两个工程前提（完整的数字化底座、数字孪生与 AI 智能体方案将在<a data-ref="chapter-16">第 16 章</a>至<a data-ref="chapter-18">第 18 章</a>展开）：</p>
+
+  <p><strong>第一，先看对方站在产业链的哪一格，再谈数据和算法。</strong>一家跑标准硅光 PDK 的 Fabless 公司，数据集中在链路拓扑、版图参数和流片测试结果上，适合做参数优化、版图辅助生成或代理模型加速仿真；而一家自建外延和加工线的 IDM 红外厂商，核心痛点往往在材料缺陷归因、工艺配方漂移和良率爬坡，数据分散在机台日志、在线量测和失效表征里。把前一种模式的数据假设套到后一种产线上，往往一开始就行不通。</p>
+
+  <p><strong>第二，AI 能把软件跑通，不等于仿真结论可信。</strong>让大模型写脚本调用 TCAD、电磁场或电路仿真器已经不难，但如果底层的材料光学常数缺失、紧凑模型没有经过本产线的流片实测标定，或者优化算法把器件参数推到了紧凑模型标定范围之外，自动跑完一万次仿真只会高效产出错误答案。可信的物理模型与实测闭环，始终是光电领域 AI 落地的前置条件。</p>
+
+  <h3 id="cross-team-checklist">首次对接光电业务或研发团队的五个坐标问题</h3>
+
+  <p>下次作为 AI 或软件团队代表进入光电项目讨论时，用这五个具体问题就能快速把业务边界和数据条件摸清：</p>
+  <ol>
+    <li><strong>产品层级：</strong>我们要优化的目标对象是什么——单个分立器件、裸片、集成芯片（IC/PIC）、跨平台混合集成组件，还是整机系统？</li>
+    <li><strong>产业模式：</strong>研发与制造主体属于 Fabless、Foundry、IDM、fab-lite、整机厂还是科研平台？当前是否已有可用的 PDK？</li>
+    <li><strong>数据归属：</strong>设计网表、GDS 版图、PDK、工艺履历（MES）、机台日志、在线量测、晶圆测试图（Wafer Map）和封装测试数据，分别掌握在哪些部门或外部合作方手里？</li>
+    <li><strong>模型状态：</strong>现有仿真用的是物理模型、紧凑模型、经验模型还是代理模型？有没有经过目标工艺平台的流片实测校准，误差大概在什么量级？</li>
+    <li><strong>闭环关联：</strong>设计版本、PDK 版本、晶圆批次/裸片坐标、工艺履历和最终光电测试结果，目前在数据结构上能否一一关联起来？</li>
+  </ol>
+
+</section>
+
+<section aria-labelledby="summary">
+  <h2 id="summary">本章小结</h2>
+  <ul>
+    <li>区分产品功能、材料类别、工艺平台和集成层级。硅光平台可以和 III-V 族光源协同工作。晶圆直径与制程节点是不同的指标。</li>
+    <li>产业分工取决于设计与制造能否通过稳定的工艺接口协作。GPU、红外焦平面探测器和硅光 PIC 对工艺、集成与测试有不同要求。</li>
+    <li>评估 AI 项目时，先明确产品层级、数据归属及工艺约束，核对模型是否经过实测校准，并确认设计、制造和测试数据能否关联。</li>
+  </ul>
+  <p>下一章将进入<a data-ref="chapter-02">第 2 章《光电技术体系及分类》</a>，系统梳理硅光、化合物光电子、红外与微光探测、半导体激光等细分技术方向之间的边界与应用场景。</p>
+</section>
+
+<section id="quiz-section" aria-labelledby="h-quiz">
+  <h2 id="h-quiz">知识自测</h2>
+  <p>以下 7 道单选题检验对产业分工、分类维度和工程约束的判断，不考缩写背诵。</p>
+  <div data-quiz="chapter-01"></div>
+</section>
+
+<section id="references" aria-labelledby="h-references">
+  <h2 id="h-references">参考与拓展阅读</h2>
+  <ol class="references">
+    <li id="ref-01">OECD (2025), <em>Mapping the semiconductor value chain</em>. <a href="https://www.oecd.org/en/publications/mapping-the-semiconductor-value-chain_4154cdbf-en.html" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：系统了解全球半导体产业链分工、Fabless/Foundry/IDM/OSAT 及 fab-lite 演进。</li>
+    <li id="ref-02">ASML, <em>How microchips are made</em>. <a href="https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：直观补充晶圆沉积、光刻、刻蚀等基础微纳加工步骤。</li>
+    <li id="ref-03">Synopsys, <em>Sentaurus TCAD</em>. <a href="https://www.synopsys.com/zh-cn/manufacturing/tcad.html" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：了解主流半导体工艺与器件物理仿真工具在芯片研发链条中的定位。</li>
+    <li id="ref-04">NASA, <em>James Webb Space Telescope: Infrared Detectors</em>. <a href="https://science.nasa.gov/mission/webb/infrared-detectors/" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：结合真实航天级案例理解探测吸收层、铟凸点与硅基 ROIC 混合键合结构（注：Webb 的 HgCdTe 探测器覆盖 0.6–5 μm，5–28 μm 的 MIRI 采用 Si:As 探测器）。</li>
+    <li id="ref-05">imec, <em>Silicon photonics foundry services</em>. <a href="https://www.imec-int.com/en/what-we-offer/development/photonics" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：了解公开硅光代工平台的 PDK、MPW 流片及 III-V 异质集成服务形态。</li>
+    <li id="ref-06">Ting et al. (2020), <em>InAs/InAsSb Type-II Strained-Layer Superlattice Infrared Photodetectors</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7692601/" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：核对 InSb 中波截止波长（约 5.3 μm）与 HgCdTe 及超晶格波段覆盖差异。</li>
+    <li id="ref-07">InAs/GaSb 二类超晶格中/长波红外探测器综述（2014）. <a href="https://onlinelibrary.wiley.com/doi/10.1155/2014/246769" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：补充超晶格异质结构裁剪 MWIR/LWIR 有效带隙的原理与应用。</li>
+    <li id="ref-08">Fraunhofer HHI, <em>Foundry Services for InP-based Photonic Integrated Circuits</em>. <a href="https://www.hhi.fraunhofer.de/en/departments/inp-and-rf/technologies-and-solutions/photonic-inp-foundry/foundry-services-for-inp-based-photonic-integrated-circuits.html" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：了解 InP 光子集成领域的公开 Foundry、PDK 与 MPW 生态。</li>
+    <li id="ref-09">CORNERSTONE Silicon Photonics Platform (2020), <em>Applied Sciences</em> 10(22), 8201. <a href="https://www.mdpi.com/2076-3417/10/22/8201" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：核对 220 nm SOI 硅光平台典型单模波导宽度（约 400–500 nm）与标准工艺参数。</li>
+    <li id="ref-10"><em>Infrared Physics &amp; Technology</em> (2004), 混合型红外焦平面铟凸点热循环应力与底部填充可靠性研究（DOI: 10.1016/j.infrared.2003.08.002）. <a href="https://www.sciencedirect.com/science/article/abs/pii/S1350449503001889" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：补充深冷热失配对铟凸点剪切应力及 underfill 工艺的影响。</li>
+    <li id="ref-11">Photonic Packaging Review (2016), <em>Applied Sciences</em> 6(12), 426. <a href="https://www.mdpi.com/2076-3417/6/12/426" rel="noopener noreferrer" target="_blank">原始资料</a>。阅读用途：核对端面耦合（亚微米级）与光栅耦合（微米级）的典型 1 dB 对准容差。</li>
+  </ol>
+</section>

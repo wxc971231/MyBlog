@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "labs": [
+    {
+      "id": "photon-energy",
+      "component": "photon-energy-v1",
+      "title": "波长、光子能量与材料带隙",
+      "config": {
+        "minUm": 0.4,
+        "maxUm": 14,
+        "stepUm": 0.05,
+        "defaultUm": 10.0,
+        "materials": [
+          {
+            "id": "Si",
+            "label": "Si 硅（室温约 1.12 eV）",
+            "egEv": 1.12
+          },
+          {
+            "id": "GaAs",
+            "label": "GaAs 砷化镓（室温约 1.42 eV）",
+            "egEv": 1.42
+          },
+          {
+            "id": "InGaAs",
+            "label": "InGaAs 铟镓砷（某光通信组分示例约 0.75 eV）",
+            "egEv": 0.75
+          },
+          {
+            "id": "HgCdTe",
+            "label": "HgCdTe 碲镉汞（某长波组分与温区示例约 0.12 eV）",
+            "egEv": 0.12
+          }
+        ]
+      },
+      "assumptions": "E(eV)=1.239841984/λ(μm)，仅比较常规带间吸收的能量门槛，不计算吸收系数或量子效率；InGaAs 与 HgCdTe 的带隙随组分和温度变化。"
+    }
+  ]
+}

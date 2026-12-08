@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "photonic-eda",
+  "title": "AI 从业者的光电行业技术指南",
+  "englishTitle": "An AI Practitioner's Guide to the Optoelectronics Industry",
+  "summary": "面向 AI、计算机和软件工程从业者的光电行业入门读物。从产业分工、技术路线和产品出发，理解设计制造流程、工程约束，以及数字化和 AI 能介入的环节。",
+  "parts": [
+    {
+      "number": 1,
+      "title": "产业与技术全景"
+    },
+    {
+      "number": 2,
+      "title": "材料与光电器件原理"
+    },
+    {
+      "number": 3,
+      "title": "制造工艺与异质集成"
+    },
+    {
+      "number": 4,
+      "title": "EDA 与数字模型体系"
+    },
+    {
+      "number": 5,
+      "title": "典型产品全流程解析"
+    },
+    {
+      "number": 6,
+      "title": "数字化与智能化建设"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "number": 1,
+      "part": 1,
+      "title": "半导体产业全景",
+      "status": "published"
+    },
+    {
+      "id": "chapter-02",
+      "number": 2,
+      "part": 1,
+      "title": "光电技术体系及分类",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-03",
+      "number": 3,
+      "part": 1,
+      "title": "产品与集成层级",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-04",
+      "number": 4,
+      "part": 2,
+      "title": "半导体物理基础",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-05",
+      "number": 5,
+      "part": 2,
+      "title": "光电材料体系",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-06",
+      "number": 6,
+      "part": 2,
+      "title": "典型光电器件原理",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-07",
+      "number": 7,
+      "part": 3,
+      "title": "材料制备与生长工艺",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-08",
+      "number": 8,
+      "part": 3,
+      "title": "晶圆制造与工艺集成",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-09",
+      "number": 9,
+      "part": 3,
+      "title": "封装、测试与异质集成",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-10",
+      "number": 10,
+      "part": 4,
+      "title": "EDA 软件及仿真技术体系",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-11",
+      "number": 11,
+      "part": 4,
+      "title": "数字模型与多尺度仿真",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-12",
+      "number": 12,
+      "part": 4,
+      "title": "PDK 与芯片设计流程",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-13",
+      "number": 13,
+      "part": 5,
+      "title": "红外探测器与热像仪设计全流程",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-14",
+      "number": 14,
+      "part": 5,
+      "title": "半导体激光器设计全流程",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-15",
+      "number": 15,
+      "part": 5,
+      "title": "光子集成芯片设计全流程",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-16",
+      "number": 16,
+      "part": 6,
+      "title": "光电设计制造数字化基础",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-17",
+      "number": 17,
+      "part": 6,
+      "title": "数字孪生与设计制造闭环",
+      "status": "planned"
+    },
+    {
+      "id": "chapter-18",
+      "number": 18,
+      "part": 6,
+      "title": "AI 与 EDA 智能化",
+      "status": "planned"
+    }
+  ]
+}

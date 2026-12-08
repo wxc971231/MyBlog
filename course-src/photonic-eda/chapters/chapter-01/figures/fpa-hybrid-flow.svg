@@ -1,0 +1,28 @@
+<svg viewBox="0 0 760 184" role="img" aria-label="红外探测器阵列与硅基 ROIC 分别制造后混合集成的流程" xmlns="http://www.w3.org/2000/svg">
+  <title>跨工艺平台并行制造与混合集成</title><style>
+:root{color-scheme:light dark;--bg:#ffffff;--panel:#f6f8fb;--ink:#172437;--muted:#526174;--border:#d8e1eb;--blue:#1f5ca8;--teal:#0b7469;--amber:#97611c;--gray:#5e6d80;--blue-bg:#eaf1fb;--teal-bg:#e4f2ef;--amber-bg:#f8edd9;--gray-bg:#e9edf3}
+@media(prefers-color-scheme:dark){:root{--bg:#131a23;--panel:#1a2431;--ink:#e2eaf4;--muted:#a4b4c6;--border:#344457;--blue:#8bbcff;--teal:#7cd7c8;--amber:#edc27b;--gray:#aebbc9;--blue-bg:#22364f;--teal-bg:#1e3c3a;--amber-bg:#3e3320;--gray-bg:#2b3746}}
+text{fill:var(--ink);font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650}.svg-small{font-size:12px;fill:var(--muted)}.svg-badge{font-size:11.5px;font-weight:650;fill:var(--blue)}
+.fill-blue{fill:var(--blue-bg)}.fill-teal{fill:var(--teal-bg)}.fill-amber{fill:var(--amber-bg)}.fill-gray{fill:var(--gray-bg)}.fill-panel{fill:var(--panel)}.fill-bg{fill:var(--bg)}
+.line-blue{stroke:var(--blue)}.line-teal{stroke:var(--teal)}.line-amber{stroke:var(--amber)}.line-gray{stroke:var(--gray)}
+.solid-teal{fill:var(--teal)}.solid-blue{fill:var(--blue)}.solid-gray{fill:var(--gray)}.solid-amber{fill:var(--amber)}
+.arrow{stroke:var(--gray);fill:none;stroke-width:1.6}.arrow-blue{stroke:var(--blue);fill:none;stroke-width:1.8}.arrow-teal{stroke:var(--teal);fill:none;stroke-width:1.8}.arrow-amber{stroke:var(--amber);fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+</style>
+  <rect x="14" y="16" width="224" height="62" rx="6" class="fill-blue line-blue"/>
+  <text x="126" y="41" text-anchor="middle" class="svg-title">红外探测器阵列工艺平台</text>
+  <text x="126" y="60" text-anchor="middle" class="svg-small">HgCdTe 外延生长与像元阵列</text>
+  <rect x="14" y="106" width="224" height="62" rx="6" class="fill-teal line-teal"/>
+  <text x="126" y="131" text-anchor="middle" class="svg-title">独立硅基 CMOS 工艺平台</text>
+  <text x="126" y="150" text-anchor="middle" class="svg-small">ROIC 模拟/混合信号芯片制造</text>
+  <path d="M238 47 H264 V92 H286 m-6 -5 6 5 -6 5" class="arrow"/>
+  <path d="M238 137 H264 V92" class="arrow"/>
+  <rect x="288" y="60" width="194" height="64" rx="6" class="fill-amber line-amber"/>
+  <text x="385" y="86" text-anchor="middle" class="svg-title">倒装焊混合集成</text>
+  <text x="385" y="105" text-anchor="middle" class="svg-small">微米级对准、铟凸点互连与筛选</text>
+  <path d="M482 92 H524 m-6 -5 6 5 -6 5" class="arrow"/>
+  <rect x="526" y="60" width="220" height="64" rx="6" class="fill-gray line-gray"/>
+  <text x="636" y="86" text-anchor="middle" class="svg-title">杜瓦封装与热像仪集成</text>
+  <text x="636" y="105" text-anchor="middle" class="svg-small">光学窗口、制冷控温、镜头与算法</text>
+</svg>

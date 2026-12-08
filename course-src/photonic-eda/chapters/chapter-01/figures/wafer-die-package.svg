@@ -1,0 +1,40 @@
+<svg viewBox="0 0 720 202" role="img" aria-label="从晶圆批量加工到切割裸片与最终封装的过程" xmlns="http://www.w3.org/2000/svg">
+  <title>晶圆、裸芯片与封装芯片</title><style>
+:root{color-scheme:light dark;--bg:#ffffff;--panel:#f6f8fb;--ink:#172437;--muted:#526174;--border:#d8e1eb;--blue:#1f5ca8;--teal:#0b7469;--amber:#97611c;--gray:#5e6d80;--blue-bg:#eaf1fb;--teal-bg:#e4f2ef;--amber-bg:#f8edd9;--gray-bg:#e9edf3}
+@media(prefers-color-scheme:dark){:root{--bg:#131a23;--panel:#1a2431;--ink:#e2eaf4;--muted:#a4b4c6;--border:#344457;--blue:#8bbcff;--teal:#7cd7c8;--amber:#edc27b;--gray:#aebbc9;--blue-bg:#22364f;--teal-bg:#1e3c3a;--amber-bg:#3e3320;--gray-bg:#2b3746}}
+text{fill:var(--ink);font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650}.svg-small{font-size:12px;fill:var(--muted)}.svg-badge{font-size:11.5px;font-weight:650;fill:var(--blue)}
+.fill-blue{fill:var(--blue-bg)}.fill-teal{fill:var(--teal-bg)}.fill-amber{fill:var(--amber-bg)}.fill-gray{fill:var(--gray-bg)}.fill-panel{fill:var(--panel)}.fill-bg{fill:var(--bg)}
+.line-blue{stroke:var(--blue)}.line-teal{stroke:var(--teal)}.line-amber{stroke:var(--amber)}.line-gray{stroke:var(--gray)}
+.solid-teal{fill:var(--teal)}.solid-blue{fill:var(--blue)}.solid-gray{fill:var(--gray)}.solid-amber{fill:var(--amber)}
+.arrow{stroke:var(--gray);fill:none;stroke-width:1.6}.arrow-blue{stroke:var(--blue);fill:none;stroke-width:1.8}.arrow-teal{stroke:var(--teal);fill:none;stroke-width:1.8}.arrow-amber{stroke:var(--amber);fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+</style>
+  <defs><clipPath id="wafer-clip-1"><circle cx="115" cy="84" r="66"/></clipPath></defs>
+  <circle cx="115" cy="84" r="66" class="fill-blue line-blue"/>
+  <g clip-path="url(#wafer-clip-1)">
+    <path d="M51 18V150 M67 18V150 M83 18V150 M99 18V150 M115 18V150 M131 18V150 M147 18V150 M163 18V150 M179 18V150" class="line-blue" stroke-width=".65"/>
+    <path d="M49 20H181 M49 36H181 M49 52H181 M49 68H181 M49 84H181 M49 100H181 M49 116H181 M49 132H181 M49 148H181" class="line-blue" stroke-width=".65"/>
+  </g>
+  <rect x="115" y="68" width="16" height="16" class="solid-teal"/>
+  <path d="M196 84H268 m-8 -6 8 6 -8 6" class="arrow"/>
+  <text x="232" y="72" text-anchor="middle" class="svg-small">切割划片</text>
+  <rect x="288" y="42" width="84" height="84" class="fill-teal line-teal"/>
+  <g class="solid-teal" opacity=".55">
+    <rect x="300" y="54" width="10" height="10"/><rect x="315" y="54" width="10" height="10"/><rect x="330" y="54" width="10" height="10"/><rect x="345" y="54" width="10" height="10"/><rect x="358" y="54" width="6" height="10"/>
+    <rect x="300" y="69" width="10" height="10"/><rect x="315" y="69" width="10" height="10"/><rect x="330" y="69" width="10" height="10"/><rect x="345" y="69" width="10" height="10"/><rect x="358" y="69" width="6" height="10"/>
+    <rect x="300" y="84" width="10" height="10"/><rect x="315" y="84" width="10" height="10"/><rect x="330" y="84" width="10" height="10"/><rect x="345" y="84" width="10" height="10"/><rect x="358" y="84" width="6" height="10"/>
+    <rect x="300" y="99" width="10" height="10"/><rect x="315" y="99" width="10" height="10"/><rect x="330" y="99" width="10" height="10"/><rect x="345" y="99" width="10" height="10"/><rect x="358" y="99" width="6" height="10"/>
+  </g>
+  <path d="M390 84H470 m-8 -6 8 6 -8 6" class="arrow"/>
+  <text x="430" y="72" text-anchor="middle" class="svg-small">互连与保护</text>
+  <rect x="494" y="38" width="166" height="92" rx="8" class="fill-gray line-gray"/>
+  <rect x="539" y="58" width="76" height="52" class="fill-teal line-teal dashed"/>
+  <path d="M512 24V38 M512 130V144 M538 24V38 M538 130V144 M564 24V38 M564 130V144 M590 24V38 M590 130V144 M616 24V38 M616 130V144 M642 24V38 M642 130V144" class="line-gray" stroke-width="5.5"/>
+  <text x="115" y="174" text-anchor="middle" class="svg-title">晶圆 Wafer</text>
+  <text x="115" y="192" text-anchor="middle" class="svg-small">整片批量加工</text>
+  <text x="330" y="174" text-anchor="middle" class="svg-title">裸芯片 Die</text>
+  <text x="330" y="192" text-anchor="middle" class="svg-small">独立功能单元</text>
+  <text x="577" y="174" text-anchor="middle" class="svg-title">封装芯片 Package</text>
+  <text x="577" y="192" text-anchor="middle" class="svg-small">保护、散热、电/光接口</text>
+</svg>

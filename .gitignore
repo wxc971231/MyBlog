@@ -8,3 +8,6 @@ public/
 _multiconfig.yml
 __pycache__/
 *.pyc
+_handoff
+_tmp
+/course-src/photonic-eda/chapters/*/NOTES.md

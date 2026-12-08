@@ -1,0 +1,39 @@
+<svg viewBox="0 0 720 356" role="img" aria-label="混合型 HgCdTe 红外焦平面探测器剖面结构示意" xmlns="http://www.w3.org/2000/svg">
+  <title>混合型红外焦平面探测器剖面示意</title><style>
+:root{color-scheme:light dark;--bg:#ffffff;--panel:#f6f8fb;--ink:#172437;--muted:#526174;--border:#d8e1eb;--blue:#1f5ca8;--teal:#0b7469;--amber:#97611c;--gray:#5e6d80;--blue-bg:#eaf1fb;--teal-bg:#e4f2ef;--amber-bg:#f8edd9;--gray-bg:#e9edf3}
+@media(prefers-color-scheme:dark){:root{--bg:#131a23;--panel:#1a2431;--ink:#e2eaf4;--muted:#a4b4c6;--border:#344457;--blue:#8bbcff;--teal:#7cd7c8;--amber:#edc27b;--gray:#aebbc9;--blue-bg:#22364f;--teal-bg:#1e3c3a;--amber-bg:#3e3320;--gray-bg:#2b3746}}
+text{fill:var(--ink);font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650}.svg-small{font-size:12px;fill:var(--muted)}.svg-badge{font-size:11.5px;font-weight:650;fill:var(--blue)}
+.fill-blue{fill:var(--blue-bg)}.fill-teal{fill:var(--teal-bg)}.fill-amber{fill:var(--amber-bg)}.fill-gray{fill:var(--gray-bg)}.fill-panel{fill:var(--panel)}.fill-bg{fill:var(--bg)}
+.line-blue{stroke:var(--blue)}.line-teal{stroke:var(--teal)}.line-amber{stroke:var(--amber)}.line-gray{stroke:var(--gray)}
+.solid-teal{fill:var(--teal)}.solid-blue{fill:var(--blue)}.solid-gray{fill:var(--gray)}.solid-amber{fill:var(--amber)}
+.arrow{stroke:var(--gray);fill:none;stroke-width:1.6}.arrow-blue{stroke:var(--blue);fill:none;stroke-width:1.8}.arrow-teal{stroke:var(--teal);fill:none;stroke-width:1.8}.arrow-amber{stroke:var(--amber);fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+</style>
+  <text x="238" y="20" text-anchor="middle" class="svg-title">入射中/长波红外辐射</text>
+  <path d="M58 30V66 m-5 -6 5 6 5 -6 M148 30V66 m-5 -6 5 6 5 -6 M238 30V66 m-5 -6 5 6 5 -6 M328 30V66 m-5 -6 5 6 5 -6 M418 30V66 m-5 -6 5 6 5 -6" class="line-amber" fill="none" stroke-width="2.2"/>
+  <rect x="20" y="72" width="436" height="24" class="fill-gray line-gray"/>
+  <path d="M456 84H482" class="arrow"/>
+  <text x="490" y="88" class="svg-small">生长衬底（视工艺保留、减薄或去除）</text>
+  <rect x="20" y="96" width="436" height="48" class="fill-blue line-blue"/>
+  <path d="M456 120H482" class="arrow"/>
+  <text x="490" y="124" class="svg-small">HgCdTe 窄带隙红外吸收层</text>
+  <g>
+    <rect x="28" y="122" width="68" height="22" class="solid-blue" opacity=".65"/><path d="M62 144V158 M62 180V194" class="arrow"/><circle cx="62" cy="169" r="10.5" class="fill-amber line-amber"/><rect x="28" y="194" width="68" height="24" class="fill-teal line-teal"/>
+    <rect x="114" y="122" width="68" height="22" class="solid-blue" opacity=".65"/><path d="M148 144V158 M148 180V194" class="arrow"/><circle cx="148" cy="169" r="10.5" class="fill-amber line-amber"/><rect x="114" y="194" width="68" height="24" class="fill-teal line-teal"/>
+    <rect x="200" y="122" width="68" height="22" class="solid-blue" opacity=".65"/><path d="M234 144V158 M234 180V194" class="arrow"/><circle cx="234" cy="169" r="10.5" class="fill-amber line-amber"/><rect x="200" y="194" width="68" height="24" class="fill-teal line-teal"/>
+    <rect x="286" y="122" width="68" height="22" class="solid-blue" opacity=".65"/><path d="M320 144V158 M320 180V194" class="arrow"/><circle cx="320" cy="169" r="10.5" class="fill-amber line-amber"/><rect x="286" y="194" width="68" height="24" class="fill-teal line-teal"/>
+    <rect x="372" y="122" width="68" height="22" class="solid-blue" opacity=".65"/><path d="M406 144V158 M406 180V194" class="arrow"/><circle cx="406" cy="169" r="10.5" class="fill-amber line-amber"/><rect x="372" y="194" width="68" height="24" class="fill-teal line-teal"/>
+  </g>
+  <path d="M440 169H482 M456 206H482" class="arrow"/>
+  <text x="490" y="173" class="svg-small">微米级铟凸点（逐像元倒装互连）</text>
+  <text x="490" y="210" class="svg-small">ROIC 像元读出单元</text>
+  <rect x="20" y="218" width="436" height="52" class="fill-teal line-teal"/>
+  <path d="M456 244H482" class="arrow"/>
+  <text x="490" y="248" class="svg-small">硅基 ROIC 模拟与混合信号电路</text>
+  <rect x="20" y="270" width="436" height="24" class="fill-gray line-gray"/>
+  <path d="M456 282H482" class="arrow"/>
+  <text x="490" y="286" class="svg-small">硅衬底</text>
+  <path d="M238 294V322 m-5 -6 5 6 5 -6" class="arrow"/>
+  <text x="238" y="344" text-anchor="middle" class="svg-title">输出数字化/模拟电信号至成像处理系统</text>
+</svg>

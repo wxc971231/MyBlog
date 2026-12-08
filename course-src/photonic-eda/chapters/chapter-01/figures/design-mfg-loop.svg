@@ -1,0 +1,65 @@
+<svg viewBox="0 0 820 356" role="img" aria-label="芯片设计与制造双泳道闭环流程：设计侧经流片交付进入制造侧，成品实测数据回流修正模型与 PDK" xmlns="http://www.w3.org/2000/svg">
+  <title>芯片设计与制造双泳道闭环流程</title><style>
+:root{color-scheme:light dark;--bg:#ffffff;--panel:#f6f8fb;--ink:#172437;--muted:#526174;--border:#d8e1eb;--blue:#1f5ca8;--teal:#0b7469;--amber:#97611c;--gray:#5e6d80;--blue-bg:#eaf1fb;--teal-bg:#e4f2ef;--amber-bg:#f8edd9;--gray-bg:#e9edf3}
+@media(prefers-color-scheme:dark){:root{--bg:#131a23;--panel:#1a2431;--ink:#e2eaf4;--muted:#a4b4c6;--border:#344457;--blue:#8bbcff;--teal:#7cd7c8;--amber:#edc27b;--gray:#aebbc9;--blue-bg:#22364f;--teal-bg:#1e3c3a;--amber-bg:#3e3320;--gray-bg:#2b3746}}
+text{fill:var(--ink);font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650}.svg-small{font-size:12px;fill:var(--muted)}.svg-badge{font-size:11.5px;font-weight:650;fill:var(--blue)}
+.fill-blue{fill:var(--blue-bg)}.fill-teal{fill:var(--teal-bg)}.fill-amber{fill:var(--amber-bg)}.fill-gray{fill:var(--gray-bg)}.fill-panel{fill:var(--panel)}.fill-bg{fill:var(--bg)}
+.line-blue{stroke:var(--blue)}.line-teal{stroke:var(--teal)}.line-amber{stroke:var(--amber)}.line-gray{stroke:var(--gray)}
+.solid-teal{fill:var(--teal)}.solid-blue{fill:var(--blue)}.solid-gray{fill:var(--gray)}.solid-amber{fill:var(--amber)}
+.arrow{stroke:var(--gray);fill:none;stroke-width:1.6}.arrow-blue{stroke:var(--blue);fill:none;stroke-width:1.8}.arrow-teal{stroke:var(--teal);fill:none;stroke-width:1.8}.arrow-amber{stroke:var(--amber);fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+</style>
+  <rect x="10" y="14" width="800" height="122" rx="10" class="fill-panel line-blue dashed"/>
+  <text x="24" y="36" class="svg-badge">数字设计侧（正向设计与验证 · 步骤 1 → 6）</text>
+  <rect x="22" y="50" width="116" height="68" rx="6" class="fill-blue line-blue"/>
+  <text x="80" y="75" text-anchor="middle" class="svg-title">1. 需求与规格</text>
+  <text x="80" y="96" text-anchor="middle" class="svg-small">功能、性能与功耗</text>
+  <path d="M138 84 H152 m-5 -4 5 4 -5 4" class="arrow-blue"/>
+  <rect x="154" y="50" width="116" height="68" rx="6" class="fill-blue line-blue"/>
+  <text x="212" y="75" text-anchor="middle" class="svg-title">2. 平台与 PDK</text>
+  <text x="212" y="96" text-anchor="middle" class="svg-small">工艺约束与器件库</text>
+  <path d="M270 84 H284 m-5 -4 5 4 -5 4" class="arrow-blue"/>
+  <rect x="286" y="50" width="116" height="68" rx="6" class="fill-blue line-blue"/>
+  <text x="344" y="75" text-anchor="middle" class="svg-title">3. 器件与链路</text>
+  <text x="344" y="96" text-anchor="middle" class="svg-small">结构选型与拓扑</text>
+  <path d="M402 84 H416 m-5 -4 5 4 -5 4" class="arrow-blue"/>
+  <rect x="418" y="50" width="116" height="68" rx="6" class="fill-blue line-blue"/>
+  <text x="476" y="75" text-anchor="middle" class="svg-title">4. 仿真与优化</text>
+  <text x="476" y="96" text-anchor="middle" class="svg-small">物理场与链路验证</text>
+  <path d="M534 84 H548 m-5 -4 5 4 -5 4" class="arrow-blue"/>
+  <rect x="550" y="50" width="116" height="68" rx="6" class="fill-blue line-blue"/>
+  <text x="608" y="75" text-anchor="middle" class="svg-title">5. 版图与签核</text>
+  <text x="608" y="96" text-anchor="middle" class="svg-small">几何实现 / DRC / LVS</text>
+  <path d="M666 84 H680 m-5 -4 5 4 -5 4" class="arrow-blue"/>
+  <rect x="682" y="50" width="116" height="68" rx="6" class="fill-amber line-amber"/>
+  <text x="740" y="75" text-anchor="middle" class="svg-title">6. Tape-out</text>
+  <text x="740" y="96" text-anchor="middle" class="svg-small">版图数据正式流片</text>
+  <path d="M740 118 V192 m-5 -7 5 7 5 -7" class="arrow-amber"/>
+  <text x="728" y="162" text-anchor="end" class="svg-small" style="fill:var(--amber);font-weight:650">交付制造数据（版图）</text>
+  <path d="M92 194 V156 H476 V122 m-5 7 5 -7 5 7" class="arrow-teal"/>
+  <path d="M212 156 V122 m-5 7 5 -7 5 7" class="arrow-teal"/>
+  <text x="344" y="150" text-anchor="middle" class="svg-small" style="fill:var(--teal);font-weight:650">实测与良率反馈：校准器件/紧凑模型、修正 PDK 与设计规则</text>
+  <rect x="10" y="176" width="800" height="122" rx="10" class="fill-panel line-teal dashed"/>
+  <text x="24" y="288" class="svg-badge" style="fill:var(--teal)">物理制造与测试侧（流片后按顺序执行 · 步骤 7 → 11，右向左推进）</text>
+  <rect x="658" y="194" width="140" height="68" rx="6" class="fill-teal line-teal"/>
+  <text x="728" y="219" text-anchor="middle" class="svg-title">7. 掩模与准备</text>
+  <text x="728" y="240" text-anchor="middle" class="svg-small">掩模制作与工艺排程</text>
+  <path d="M658 228 H641 m5 -4 -5 4 5 4" class="arrow-teal"/>
+  <rect x="499" y="194" width="140" height="68" rx="6" class="fill-teal line-teal"/>
+  <text x="569" y="219" text-anchor="middle" class="svg-title">8. 晶圆微纳加工</text>
+  <text x="569" y="240" text-anchor="middle" class="svg-small">沉积/光刻/刻蚀与量测</text>
+  <path d="M499 228 H482 m5 -4 -5 4 5 4" class="arrow-teal"/>
+  <rect x="340" y="194" width="140" height="68" rx="6" class="fill-teal line-teal"/>
+  <text x="410" y="219" text-anchor="middle" class="svg-title">9. 晶圆级测试</text>
+  <text x="410" y="240" text-anchor="middle" class="svg-small">裸片电光筛选与良率图</text>
+  <path d="M340 228 H323 m5 -4 -5 4 5 4" class="arrow-teal"/>
+  <rect x="181" y="194" width="140" height="68" rx="6" class="fill-teal line-teal"/>
+  <text x="251" y="219" text-anchor="middle" class="svg-title">10. 切割封装集成</text>
+  <text x="251" y="240" text-anchor="middle" class="svg-small">电互连、光耦合与气密</text>
+  <path d="M181 228 H164 m5 -4 -5 4 5 4" class="arrow-teal"/>
+  <rect x="22" y="194" width="140" height="68" rx="6" class="fill-teal line-teal"/>
+  <text x="92" y="219" text-anchor="middle" class="svg-title">11. 成品测试归因</text>
+  <text x="92" y="240" text-anchor="middle" class="svg-small">光电指标验证与失效分析</text>
+  <text x="410" y="330" text-anchor="middle" class="svg-small">注：真实研发中步骤 3–5 往往包含多轮局部迭代；定制光电项目中工艺平台本身也会与器件设计并行演化。</text>
+</svg>

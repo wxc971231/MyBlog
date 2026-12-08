@@ -1,0 +1,56 @@
+<svg viewBox="0 0 760 218" role="img" aria-label="三类基本功能器件原理剖面：晶体管、光电探测器与半导体激光器" xmlns="http://www.w3.org/2000/svg">
+  <title>三类基本功能器件原理剖面</title><style>
+:root{color-scheme:light dark;--bg:#ffffff;--panel:#f6f8fb;--ink:#172437;--muted:#526174;--border:#d8e1eb;--blue:#1f5ca8;--teal:#0b7469;--amber:#97611c;--gray:#5e6d80;--blue-bg:#eaf1fb;--teal-bg:#e4f2ef;--amber-bg:#f8edd9;--gray-bg:#e9edf3}
+@media(prefers-color-scheme:dark){:root{--bg:#131a23;--panel:#1a2431;--ink:#e2eaf4;--muted:#a4b4c6;--border:#344457;--blue:#8bbcff;--teal:#7cd7c8;--amber:#edc27b;--gray:#aebbc9;--blue-bg:#22364f;--teal-bg:#1e3c3a;--amber-bg:#3e3320;--gray-bg:#2b3746}}
+text{fill:var(--ink);font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650}.svg-small{font-size:12px;fill:var(--muted)}.svg-badge{font-size:11.5px;font-weight:650;fill:var(--blue)}
+.fill-blue{fill:var(--blue-bg)}.fill-teal{fill:var(--teal-bg)}.fill-amber{fill:var(--amber-bg)}.fill-gray{fill:var(--gray-bg)}.fill-panel{fill:var(--panel)}.fill-bg{fill:var(--bg)}
+.line-blue{stroke:var(--blue)}.line-teal{stroke:var(--teal)}.line-amber{stroke:var(--amber)}.line-gray{stroke:var(--gray)}
+.solid-teal{fill:var(--teal)}.solid-blue{fill:var(--blue)}.solid-gray{fill:var(--gray)}.solid-amber{fill:var(--amber)}
+.arrow{stroke:var(--gray);fill:none;stroke-width:1.6}.arrow-blue{stroke:var(--blue);fill:none;stroke-width:1.8}.arrow-teal{stroke:var(--teal);fill:none;stroke-width:1.8}.arrow-amber{stroke:var(--amber);fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+</style>
+  <g transform="translate(8,0)">
+    <rect x="18" y="104" width="200" height="54" class="fill-gray line-gray"/>
+    <rect x="28" y="104" width="44" height="22" class="fill-blue line-blue"/>
+    <rect x="164" y="104" width="44" height="22" class="fill-blue line-blue"/>
+    <rect x="78" y="92" width="80" height="12" class="fill-amber line-amber"/>
+    <rect x="78" y="72" width="80" height="20" class="fill-gray line-gray"/>
+    <path d="M50 104V48 M118 72V38 M186 104V48" class="arrow"/>
+    <text x="50" y="40" text-anchor="middle" class="svg-title">S</text>
+    <text x="118" y="30" text-anchor="middle" class="svg-title">G</text>
+    <text x="186" y="40" text-anchor="middle" class="svg-title">D</text>
+    <path d="M72 115H164" class="line-blue dashed" fill="none" stroke-width="3"/>
+    <text x="118" y="136" text-anchor="middle" class="svg-small">导电沟道</text>
+    <text x="118" y="185" text-anchor="middle" class="svg-title">晶体管：电控制电</text>
+    <text x="118" y="204" text-anchor="middle" class="svg-small">栅压调控沟道电流</text>
+  </g>
+  <g transform="translate(260,0)">
+    <rect x="36" y="80" width="146" height="32" class="fill-blue line-blue"/>
+    <rect x="36" y="112" width="146" height="16" class="fill-panel line-gray dashed"/>
+    <rect x="36" y="128" width="146" height="30" class="fill-teal line-teal"/>
+    <text x="109" y="101" text-anchor="middle" class="svg-title">N 区</text>
+    <text x="109" y="124" text-anchor="middle" class="svg-small">耗尽区（反偏）</text>
+    <text x="109" y="148" text-anchor="middle" class="svg-title">P 区</text>
+    <path d="M54 30 l26 42 m-9 -4 9 4 -1 -10 M90 30 l26 42 m-9 -4 9 4 -1 -10" class="line-amber" fill="none" stroke-width="2.6"/>
+    <text x="72" y="22" text-anchor="middle" class="svg-small">入射光子</text>
+    <path d="M182 96h24v46h-24" class="arrow"/>
+    <text x="212" y="123" class="svg-small">光电流</text>
+    <text x="118" y="185" text-anchor="middle" class="svg-title">光电探测器：光转电</text>
+    <text x="118" y="204" text-anchor="middle" class="svg-small">光子激发载流子输出电信号</text>
+  </g>
+  <g transform="translate(520,0)">
+    <rect x="18" y="74" width="124" height="28" class="fill-gray line-gray"/>
+    <rect x="18" y="102" width="124" height="22" class="fill-amber line-amber"/>
+    <rect x="18" y="124" width="124" height="28" class="fill-gray line-gray"/>
+    <text x="80" y="117" text-anchor="middle" class="svg-small">有源区</text>
+    <path d="M18 74V152 M142 74V152" class="line-blue" stroke-width="3"/>
+    <text x="80" y="64" text-anchor="middle" class="svg-small">两侧为谐振腔端面</text>
+    <path d="M80 28V48 m-4 -5 4 5 4 -5" class="arrow"/>
+    <text x="114" y="38" class="svg-small">电流注入</text>
+    <path d="M142 113H220 M142 113l76 -16 M142 113l76 16" class="line-amber" stroke-width="2.8" fill="none"/>
+    <text x="190" y="88" text-anchor="middle" class="svg-small">激光输出</text>
+    <text x="118" y="185" text-anchor="middle" class="svg-title">半导体激光器：电转光</text>
+    <text x="118" y="204" text-anchor="middle" class="svg-small">载流子注入与光学增益</text>
+  </g>
+</svg>

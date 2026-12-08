@@ -1,0 +1,391 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const { createServer } = require('node:http');
+const { createReadStream } = require('node:fs');
+const { mkdir, stat } = require('node:fs/promises');
+const { resolve, sep, extname, join } = require('node:path');
+const { chromium } = require(process.env.PHOTONIC_PLAYWRIGHT || 'playwright');
+const quiz = require('../course-src/photonic-eda/chapters/chapter-01/quiz.json');
+const chapterMeta = require('../course-src/photonic-eda/chapters/chapter-01/chapter.json');
+
+const publicDir = resolve(process.argv[2] || 'public');
+const mount = process.argv[3] || '/MyBlog/';
+const screenshots = process.argv[4];
+const channel = process.env.PHOTONIC_BROWSER || 'chrome';
+const key = 'photonic-eda:v1';
+const course = mount + 'courses/photonic-eda/';
+const chapter = course + 'chapter-01/';
+const mime = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml',
+  '.xml': 'application/xml', '.woff2': 'font/woff2'
+};
+
+function serverForFiles() {
+  return createServer(async (request, response) => {
+    try {
+      const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+      if (!pathname.startsWith(mount)) throw new Error('Outside the test mount');
+      let file = resolve(publicDir, pathname.slice(mount.length));
+      if (file !== publicDir && !file.startsWith(publicDir + sep)) throw new Error('Outside public_dir');
+      if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+      const info = await stat(file);
+      response.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream', 'Content-Length': info.size });
+      createReadStream(file).pipe(response);
+    } catch {
+      response.writeHead(404).end('Not found');
+    }
+  });
+}
+
+async function main() {
+  const server = serverForFiles();
+  await new Promise((done, fail) => {
+    server.once('error', fail);
+    server.listen(0, '127.0.0.1', done);
+  });
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  let browser;
+  try {
+    browser = await chromium.launch({ channel, headless: true });
+    console.log(`${channel} ${browser.version()}, real HTTP ${mount}`);
+    const go = async (page, path) => {
+      const response = await page.goto(origin + path);
+      if (response) assert.equal(response.status(), 200, path);
+      assert.equal(page.url(), origin + path);
+    };
+    const hash = page => new URL(page.url()).hash;
+    const problems = [];
+    const courseNetwork = [];
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: 'light' });
+    await context.route(() => true, route => {
+      if (new URL(route.request().url()).origin === origin) return route.continue();
+      return route.abort('internetdisconnected');
+    });
+    const blog = await context.newPage();
+    await go(blog, mount);
+    const bookLink = blog.locator(`#navbar a[href="${course}"]`);
+    assert.equal(await bookLink.count(), 1);
+    await bookLink.click();
+    assert.equal(new URL(blog.url()).pathname, course);
+    await blog.close();
+    const page = await context.newPage();
+    page.on('pageerror', error => problems.push(error.message));
+    page.on('response', response => {
+      if (response.status() >= 400) problems.push(response.url());
+    });
+    page.on('request', request => {
+      if (!request.url().startsWith(origin + course)) courseNetwork.push(request.url());
+    });
+    await go(page, course);
+    assert.equal(await page.locator('.home-catalog .planned').count(), 17);
+    if (screenshots) await mkdir(screenshots, { recursive: true });
+    const snapshot = async name => {
+      if (screenshots) await page.screenshot({ path: join(screenshots, `${name}.png`) });
+    };
+    await snapshot('home');
+    await page.getByRole('link', { name: '开始阅读' }).click();
+    assert.equal(new URL(page.url()).pathname, chapter);
+    assert.equal(await page.locator('article > section').count(), 9);
+    for (const [id, delta] of [['sidebar', 64], ['chapter-directory', -64]]) {
+      const panel = page.locator(`#${id}`);
+      const handle = page.locator(`[aria-controls="${id}"][role="separator"]`);
+      const toggle = panel.locator(':scope > summary');
+      assert.equal(await toggle.locator('span').isVisible(), false);
+      const before = await panel.evaluate(el => el.offsetWidth);
+      const box = await handle.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + 96);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width / 2 + delta, box.y + 96, { steps: 5 });
+      await page.mouse.up();
+      const after = await panel.evaluate(el => el.offsetWidth);
+      assert.equal(after, before + Math.abs(delta));
+      assert.equal(Number(await handle.getAttribute('aria-valuenow')), after);
+      await toggle.click();
+      assert.equal(await handle.isVisible(), false);
+      assert(await panel.evaluate(el => !el.open && el.offsetWidth < 70));
+      assert.equal(await panel.locator('nav').isVisible(), false);
+      await toggle.click();
+      assert.equal(await panel.evaluate(el => el.offsetWidth), after);
+      await handle.focus();
+      await page.keyboard.press(delta > 0 ? 'ArrowRight' : 'ArrowLeft');
+      assert.equal(await panel.evaluate(el => el.offsetWidth), after + 16);
+
+      const resized = await handle.boundingBox();
+      const panelBox = await panel.boundingBox();
+      const edge = delta > 0 ? panelBox.x + 12 : panelBox.x + panelBox.width - 12;
+      const y = resized.y + 96;
+      await page.mouse.move(resized.x + resized.width / 2, y);
+      await page.mouse.down();
+      await page.mouse.move(edge, y, { steps: 12 });
+      assert(await panel.evaluate(el => !el.open));
+      await page.mouse.up();
+      assert.equal(await handle.isVisible(), false);
+      assert.equal(await panel.locator('nav').isVisible(), false);
+      assert.equal(await toggle.locator('span').isVisible(), false);
+      await toggle.click();
+      assert.equal(await panel.evaluate(el => el.offsetWidth), after + 16);
+    }
+    await page.setViewportSize({ width: 1200, height: 900 });
+    for (const id of ['sidebar', 'chapter-directory']) {
+      await page.locator(`[aria-controls="${id}"][role="separator"]`).press('End');
+    }
+    assert(await page.locator('main').evaluate(el => el.offsetWidth >= 560));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await snapshot('adjusted-directories');
+    for (const id of ['sidebar', 'chapter-directory']) await page.locator(`#${id} > summary`).click();
+    await snapshot('collapsed-directories');
+    for (const id of ['sidebar', 'chapter-directory']) await page.locator(`#${id} > summary`).click();
+    console.log('PASS left/right mouse drag, edge auto-collapse, icon-only toggles, keyboard resizing and minimum reading width');
+    for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [360, 800]]) {
+      await page.setViewportSize({ width, height });
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px overflow`);
+      assert.equal(await page.locator('.directory-right').isVisible(), width >= 1200);
+      assert.equal(await page.locator('.mobile-toc').isVisible(), width < 1200);
+      if (width >= 1200) {
+        const outline = page.locator('.directory-right .chapter-toc');
+        assert.match(await outline.locator('a[href="#h-semiconductor-objects"]').innerText(), /^1\. 从材料到封装芯片/);
+        assert.match(await page.locator('#h-semiconductor-objects').innerText(), /^1\.1 从材料到封装芯片/);
+        const branch = outline.locator('summary:has(> a[href="#h-design-manufacturing-loop"])');
+        const fabrication = outline.locator('a[href="#wafer-fabrication-basics"]');
+        assert.equal(await fabrication.isVisible(), false);
+        await branch.focus();
+        await page.keyboard.press('Enter');
+        assert(await fabrication.isVisible());
+        await fabrication.click();
+        assert.equal(hash(page), '#wafer-fabrication-basics');
+        await page.waitForFunction(() => document.querySelector('.directory-right a[href="#wafer-fabrication-basics"]')
+          .getAttribute('aria-current') === 'location');
+        await branch.focus();
+        await page.keyboard.press('Space');
+        assert.equal(await fabrication.isVisible(), false);
+        await go(page, chapter);
+        await go(page, chapter + '#wafer-fabrication-basics');
+        await fabrication.waitFor();
+      }
+      if (width < 900) {
+        await page.waitForFunction(() => !document.getElementById('sidebar').open);
+        assert.equal(await page.locator('[data-directory-resize]').first().isVisible(), false);
+        await page.locator('#sidebar > summary').focus();
+        await page.keyboard.press('Enter');
+        assert(await page.locator('#sidebar a[aria-current]').isVisible());
+        await page.keyboard.press('Enter');
+        assert(await page.locator('.table-wrap').first().evaluate(el => el.scrollWidth > el.clientWidth));
+        await page.locator('.mobile-toc > summary').click();
+        const outline = page.locator('.mobile-toc .chapter-toc');
+        const pdkBranch = outline.locator('summary:has(> a[href="#h-design-manufacturing-loop"])');
+        const pdkLink = outline.locator('a[href="#eda-and-pdk"]');
+        const expanded = await pdkBranch.evaluate(el => el.parentElement.open);
+        if (expanded) {
+          await pdkBranch.focus();
+          await page.keyboard.press('Enter');
+        }
+        assert.equal(await pdkLink.isVisible(), false);
+        await pdkBranch.focus();
+        await page.keyboard.press('Enter');
+        await pdkLink.click();
+        assert.equal(hash(page), '#eda-and-pdk');
+        await page.locator('.mobile-toc > summary').click();
+      }
+      await page.evaluate(() => scrollTo(0, 0));
+      await snapshot(`${width}-chapter`);
+    }
+    console.log('PASS blog entry, nested chapter TOC, deep link reveal, 1440/1024/390/360 layouts and table containment');
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await go(page, chapter + '#h-design-manufacturing-loop');
+    assert.equal(await page.locator('span.ref-pending[href]').count(), 0);
+    assert.equal(await page.locator('a[data-ref="term:pdk"]').count(), 0);
+    assert(await page.locator('span[data-ref="term:pdk"]').first().isVisible());
+    const images = await page.locator('article figure img').all();
+    assert.equal(images.length, 10);
+    for (const image of images) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(el => el.decode());
+      assert(await image.evaluate(el => el.naturalWidth > 0));
+    }
+    await page.emulateMedia({ colorScheme: 'dark' });
+    assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme), 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    for (const theme of ['light', 'dark']) {
+      await page.locator('#theme-control').click();
+      assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+    }
+    for (const image of images) {
+      const filename = (await image.getAttribute('src')).split('/').at(-1);
+      const png = await image.screenshot(screenshots ? { path: join(screenshots, 'dark-' + filename + '.png') } : {});
+      const colors = await page.evaluate(async pngBase64 => {
+        const bitmap = new Image();
+        bitmap.src = `data:image/png;base64,${pngBase64}`;
+        await bitmap.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(bitmap, 0, 0);
+        const { data } = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+        const palette = new Map([[0x131a23, 0], [0x151c26, 0], [0xe2eaf4, 0], [0xaebbc9, 0], [0x8bbcff, 0], [0x7cd7c8, 0], [0xedc27b, 0]]);
+        for (let i = 0; i < data.length; i += 4) {
+          const color = (data[i] << 16) | (data[i + 1] << 8) | data[i + 2];
+          if (palette.has(color)) palette.set(color, palette.get(color) + 1);
+        }
+        return [...palette.values()];
+      }, png.toString('base64'));
+      const [svgBackground, pageBackground, ink, ...lines] = colors;
+      assert(svgBackground + pageBackground > 100 && ink > 0 && lines.some(count => count > 0), `${filename} dark palette ${colors}`);
+    }
+    await go(page, chapter + '#material-systems');
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    await snapshot('dark-lab');
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.site-header').isVisible(), false);
+    assert.equal(await page.locator('.lab-controls').isVisible(), false);
+    assert.equal(await page.locator('article').isVisible(), true);
+    await page.emulateMedia({ media: 'screen' });
+    console.log('PASS chapter anchors, logical links, 10 decoded SVGs with dark background, text and strokes; auto/light/dark, saved theme, print CSS');
+
+    assert.equal(await page.locator('[data-energy]').innerText(), '0.124 eV');
+    assert.match(await page.locator('[data-result]').innerText(), /^不满足/);
+    await page.locator('[data-material]').selectOption('HgCdTe');
+    assert.equal(await page.locator('[data-gap-value]').innerText(), '0.120 eV');
+    assert.match(await page.locator('[data-result]').innerText(), /^满足/);
+    await page.getByRole('button', { name: '光通信 1.55 μm' }).click();
+    assert.equal(await page.locator('[data-energy]').innerText(), '0.800 eV');
+    await page.locator('[data-material]').selectOption('InGaAs');
+    assert.match(await page.locator('[data-result]').innerText(), /^满足/);
+    await page.locator('[data-material]').selectOption('Si');
+    assert.match(await page.locator('[data-result]').innerText(), /^不满足/);
+    await page.locator('[data-slider]').focus();
+    for (const [input, energy] of [['Home', '3.100 eV'], ['End', '0.089 eV']]) {
+      await page.keyboard.press(input);
+      assert.equal(await page.locator('[data-energy]').innerText(), energy);
+    }
+    console.log('PASS photon energy at 0.4/1.55/10/14 μm, presets and three material thresholds');
+
+    const submit = page.getByRole('button', { name: '提交并查看解析' });
+    const result = page.locator('#quiz-result');
+    const firstQuestion = quiz.questions[0];
+    const explanation = page.locator(`#${firstQuestion.id}-explanation`);
+    const draftChoice = page.locator(`#quiz input[name="${firstQuestion.id}"][value="${firstQuestion.answer}"]`);
+    await draftChoice.check();
+    await page.reload();
+    assert(await draftChoice.isChecked());
+    assert.equal(await result.innerText(), '');
+    await submit.click();
+    assert.match(await result.innerText(), /全部 7 道/);
+    assert.equal(await explanation.isVisible(), false);
+    for (const correct of [7, 0, 3]) {
+      const expected = Math.round(100 * correct / quiz.questions.length);
+      for (const [i, q] of quiz.questions.entries()) {
+        const value = i < correct ? q.answer : q.options.find(option => option.id !== q.answer).id;
+        await page.locator(`#quiz input[name="${q.id}"][value="${value}"]`).check();
+      }
+      await submit.click();
+      assert.equal(await result.innerText(), `得分 ${expected} / 100`);
+      assert(await explanation.isVisible());
+      await page.reload();
+      await page.waitForFunction(score => document.getElementById('quiz-result').textContent === `得分 ${score} / 100`, expected);
+      await page.locator('#quiz-reset').click();
+      assert.equal(await page.locator('#quiz input:checked').count(), 0);
+    }
+    assert.equal(await page.locator('#complete, #resume, #course-progress').count(), 0);
+    const savedQuiz = await page.evaluate(key => localStorage.getItem(key), key);
+    await go(page, chapter + '#case-ir-fpa');
+    await page.waitForFunction(() => document.querySelector('.directory-right a[href="#case-ir-fpa"]').getAttribute('aria-current') === 'location');
+    await go(page, course);
+    assert.equal(await page.locator('#continue-chapter, #course-progress').count(), 0);
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), key), savedQuiz);
+    console.log('PASS quiz incomplete/100/0/43, explanations, persistence and redo; reading does not write state');
+
+    await go(page, course + 'search/');
+    await page.locator('#search-query').fill('Webb');
+    await page.locator('#book-search button').click();
+    await page.locator('#search-results a[href$="#h-references"]').click();
+    assert.equal(hash(page), '#h-references');
+    await go(page, course + 'search/?q=PDK');
+    await page.locator('#search-results a').first().waitFor();
+    await go(page, course + 'search/?q=doesnotexist');
+    await page.waitForFunction(() => document.getElementById('search-status').textContent.includes('未找到'));
+    await go(page, course + 'glossary/');
+    await page.locator('#term-band-gap a').click();
+    assert.equal(hash(page), '#material-systems');
+    assert.deepEqual(problems, []);
+    assert.deepEqual(courseNetwork, []);
+    console.log('PASS full-text and term search, search links, glossary, no course HTTP errors, page errors or third-party requests');
+    await context.close();
+
+    const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    const plain = await noScript.newPage();
+    await go(plain, chapter);
+    assert.equal(await plain.locator('article > section').count(), 9);
+    assert.match(await plain.locator('.lab').innerText(), /10 μm 长波红外光子能量约 0.124 eV/);
+    assert(await plain.locator('#quiz input[type="radio"]').first().isDisabled());
+    await plain.locator('.mobile-toc > summary').click();
+    await plain.locator('.mobile-toc summary:has(> a[href="#h-why-not-silicon-only"])').focus();
+    await plain.keyboard.press('Enter');
+    await plain.locator('.mobile-toc a[href="#material-systems"]').click();
+    assert.equal(hash(plain), '#material-systems');
+    await plain.locator('a[data-ref="term:band-gap"]').first().click();
+    assert.equal(hash(plain), '#material-systems');
+    await plain.locator('#fig-three-devices .figure-link').click();
+    assert.equal(new URL(plain.url()).pathname, chapter + 'figures/three-devices.svg');
+    await go(plain, chapter + '#summary');
+    assert.equal(await plain.locator('article #summary').innerText(), '本章小结');
+    await plain.locator('article a[href="#ref-06"]').first().click();
+    assert.equal(hash(plain), '#ref-06');
+    assert.match(await plain.locator('#ref-06').innerText(), /Ting et al/);
+    await noScript.close();
+
+    const old = await browser.newContext();
+    const seeded = await old.newPage();
+    await go(seeded, course);
+    await seeded.evaluate(key => localStorage.setItem(key, JSON.stringify({
+      schemaVersion: 1, theme: 'dark', lastChapter: 'chapter-01',
+      chapters: { 'chapter-01': { completed: true, lastAnchor: 's1-3', scrollY: 200, contentVersion: 1,
+        quiz: { version: 1, answers: { q01: 'b' }, submitted: false, score: null } },
+      'chapter-02': { scrollY: 20, contentVersion: 1 } }
+    })), key);
+    await go(seeded, chapter);
+    assert.equal(await seeded.locator('#quiz input:checked').count(), 0);
+    assert.equal(await seeded.locator('html').getAttribute('data-theme'), 'dark');
+    const migrated = await seeded.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+    assert(!Object.hasOwn(migrated, 'lastChapter'));
+    assert.deepEqual(Object.keys(migrated.chapters), ['chapter-01']);
+    assert.deepEqual(Object.keys(migrated.chapters['chapter-01']).sort(), ['contentVersion', 'quiz']);
+    assert.equal(migrated.chapters['chapter-01'].contentVersion, chapterMeta.contentVersion);
+    assert.equal(migrated.chapters['chapter-01'].quiz.version, quiz.version);
+    await seeded.locator(`input[name="${firstQuestion.id}"][value="${firstQuestion.answer}"]`).check();
+    await seeded.evaluate(key => {
+      const data = JSON.parse(localStorage.getItem(key));
+      data.chapters['chapter-01'].quiz.version = 99;
+      localStorage.setItem(key, JSON.stringify(data));
+    }, key);
+    await seeded.reload();
+    assert.equal(await seeded.locator('#quiz input:checked').count(), 0);
+    await seeded.evaluate(key => localStorage.setItem(key, '{bad-json'), key);
+    await seeded.reload();
+    assert(await seeded.getByRole('button', { name: '提交并查看解析' }).isEnabled());
+    await old.close();
+
+    const noStorage = await browser.newContext();
+    await noStorage.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw Error('storage disabled'); } });
+    });
+    const degraded = await noStorage.newPage();
+    await go(degraded, chapter);
+    await degraded.locator('#chapter-directory > summary').click();
+    assert(await degraded.locator('#chapter-directory').evaluate(el => !el.open));
+    assert(await degraded.getByRole('button', { name: '提交并查看解析' }).isEnabled());
+    await noStorage.close();
+    console.log('PASS no-JS reading and links, removal of legacy progress, quiz version reset, damaged/blocked storage');
+  } finally {
+    if (browser) await browser.close();
+    server.close();
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

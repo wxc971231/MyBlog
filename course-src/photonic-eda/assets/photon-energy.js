@@ -24,8 +24,8 @@
       transition.setAttribute('visibility', enough ? 'visible' : 'hidden');
       label.textContent = enough ? label.dataset.transitionLabel : label.dataset.noTransitionLabel;
       find('[data-result]').textContent = enough
-        ? '满足带间吸收的基本能量条件。'
-        : '不满足普通带间吸收的能量条件。';
+        ? '满足带间光吸收门槛：光子能量足以把价带电子激发到导带（发生电子跃迁），材料能吸收该波段光并产生光电流，可用于感光探测。'
+        : '不满足带间光吸收门槛：光子能量低于带隙，无法激发电子跃迁，材料对该波段透明，无法直接感光探测。';
     }
     slider.addEventListener('input', render);
     material.addEventListener('change', () => {
@@ -40,6 +40,8 @@
       });
     }
     render();
+    const fallback = find('.lab-fallback');
+    if (fallback) fallback.hidden = true;
     find('.lab-controls').hidden = false;
   }
 })();

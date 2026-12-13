@@ -53,7 +53,7 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
   <text x="410" y="177" text-anchor="middle" class="svg-ink-bold">II-VI 族：HgCdTe 等窄带隙</text>
 
   <rect x="308" y="204" width="204" height="40" rx="7" class="fill-panel line-gray"/>
-  <text x="410" y="229" text-anchor="middle" class="svg-ink-bold">介质/热敏：SiN / LiNbO₃ / VOx</text>
+  <text x="410" y="229" text-anchor="middle" class="svg-ink-bold">介质/热敏：SiN / LiNbO₃ / 热敏薄膜</text>
 
   <!-- Col 3: Platforms -->
   <rect x="596" y="42" width="204" height="44" rx="7" class="fill-blue line-blue"/>
@@ -71,7 +71,7 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
   <!-- Mapping connectors -->
   <path d="M224 64 L308 64" class="arrow-blue"/>
   <path d="M224 134 L308 68 M224 140 L308 118 M224 146 L308 218" class="arrow-teal"/>
-  <path d="M224 206 L308 172 M224 218 L308 224" class="arrow-amber"/>
+  <path d="M224 202 L308 128 M224 210 L308 172 M224 218 L308 224" class="arrow-amber"/>
 
   <path d="M512 60 L596 60 M512 68 L596 112" class="arrow-blue"/>
   <path d="M512 118 L596 118 M512 126 L596 164" class="arrow-teal"/>

@@ -54,7 +54,7 @@ function glossaryGroups(terms) {
   return Array.from(groups, ([category, entries], index) => ({
     id: `glossary-category-${index + 1}`,
     title: category ?? '未分类',
-    entries: entries.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'))
+    entries
   }));
 }
 
@@ -86,11 +86,11 @@ function renderQuiz(quiz) {
   </form><noscript><p>启用 JavaScript 后可自动评分和查看解析。</p></noscript>`;
 }
 
-function chapterOutline(headings) {
+function chapterOutline(headings, openTopLevel = false) {
   return `<ol>${headings.map(({ id, title, children = [] }) => {
     const link = `<a href="#${id}">${escapeHtml(title)}</a>`;
     return children.length
-      ? `<li><details class="toc-branch"><summary>${link}</summary>${chapterOutline(children)}</details></li>`
+      ? `<li><details class="toc-branch"${openTopLevel ? ' open' : ''}><summary>${link}</summary>${chapterOutline(children)}</details></li>`
       : `<li>${link}</li>`;
   }).join('\n')}</ol>`;
 }
@@ -115,8 +115,9 @@ function renderPage({ course, published, chapter, from, terms, html, hasMath, re
   const part = chapter && course.parts.find(item => item.number === chapter.entry.part);
   const groups = isGlossary ? glossaryGroups(terms) : [];
   const sections = chapter?.headings ?? groups;
-  const toc = sections.length ? `<nav class="chapter-toc" aria-label="本章目录">${chapterOutline(sections)}</nav>` : '';
-  const mobileToc = toc ? `<details class="mobile-toc"><summary>本章目录</summary>${toc}</details>` : '';
+  const renderToc = openTopLevel => `<nav class="chapter-toc" aria-label="本章目录">${chapterOutline(sections, openTopLevel)}</nav>`;
+  const toc = sections.length ? renderToc(true) : '';
+  const mobileToc = toc ? `<details class="mobile-toc"><summary>本章目录</summary>${renderToc(false)}</details>` : '';
   const bookDirectory = `<nav aria-label="全书目录">${catalog(course, published, href, from)}</nav>
       <p class="published-count">已发布 ${published.size} / ${course.chapters.length} 章</p>`;
   const chapterConfig = chapter && safeJson({
@@ -185,6 +186,17 @@ function renderPage({ course, published, chapter, from, terms, html, hasMath, re
     <main id="main">${main}</main>
     ${toc ? directory('right', 'chapter-directory', '本章目录', toc) : ''}
   </div>
+  ${chapter ? `<dialog id="figure-preview" class="figure-preview" aria-label="插图预览">
+    <div class="figure-preview-bar">
+      <p></p>
+      <form method="dialog"><button type="submit" autofocus>返回正文</button></form>
+    </div>
+    <img alt="">
+  </dialog>` : ''}
+  ${chapter ? `<div id="term-tooltip" class="term-tooltip" role="tooltip" hidden>
+    <strong></strong>
+    <p></p>
+  </div>` : ''}
   ${chapterConfig ? `<script type="application/json" id="chapter-data">${chapterConfig}</script>` : ''}
 </body>
 </html>`;

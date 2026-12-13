@@ -296,8 +296,11 @@ function resolveReferences(chapter, catalog, published, terms, notices) {
     const term = /^term:([a-z][a-z0-9]*(?:-[a-z0-9]+)*)$/.exec(ref);
     const target = /^(chapter-\d{2,})(?:#([a-z][a-z0-9]*(?:-[a-z0-9]+)*))?$/.exec(ref);
     check(term || target, `Invalid data-ref ${ref}`);
-    if (term && terms.has(term[1])) {
-      node.attribs.href = relativeLink(chapter.relativePath, 'glossary/', `term-${term[1]}`);
+    const entry = term && terms.get(term[1]);
+    if (entry) {
+      node.attribs.href = relativeLink(chapter.relativePath, 'glossary/', `term-${entry.id}`);
+      node.attribs['data-term-name'] = entry.name;
+      node.attribs['data-term-definition'] = entry.definition;
       continue;
     }
     if (target) check(catalog.has(target[1]), `Unknown chapter in data-ref ${ref}`);

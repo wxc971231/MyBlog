@@ -47,7 +47,7 @@ function render(lab, fallback) {
     transitionLabel = '存在电子跃迁', noTransitionLabel = '未发生带间跃迁' } = config;
   const energy = (factor / defaultUm).toFixed(3);
   return `<div class="lab" data-component="photon-energy-v1" data-factor="${factor}">
-    ${fallback}
+    <div class="lab-fallback">${fallback}</div>
     <fieldset class="lab-controls" hidden>
       <legend>${escapeHtml(title)}</legend>
       <label>材料 <select data-material>${materials.map(({ id, label, egEv, exampleUm }) =>

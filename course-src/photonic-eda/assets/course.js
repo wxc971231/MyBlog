@@ -62,11 +62,117 @@
   });
 
   initDirectories();
+  initFigurePreview();
+  initTermTooltip();
 
   if (document.querySelector('.chapter-toc')) highlightOutline();
   const chapterData = get('chapter-data');
   if (chapterData) initChapterQuiz(JSON.parse(chapterData.textContent));
   if (get('book-search')) initSearch(get('book-search'));
+
+  function initFigurePreview() {
+    const preview = get('figure-preview');
+    if (typeof preview?.showModal !== 'function') return;
+    const image = preview.querySelector('img');
+    const caption = preview.querySelector('p');
+    let opener;
+    for (const link of by('article .figure-link')) {
+      const thumbnail = link.querySelector('img');
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey
+          || event.shiftKey || event.altKey || preview.open) return;
+        event.preventDefault();
+        opener = link;
+        image.src = link.getAttribute('href');
+        image.alt = thumbnail.alt;
+        caption.textContent = link.closest('figure').querySelector('figcaption')?.textContent.trim() || thumbnail.alt;
+        preview.showModal();
+      });
+    }
+    preview.addEventListener('click', event => {
+      if (event.target === preview) preview.close();
+    });
+    preview.addEventListener('close', () => {
+      if (!preview.open) opener?.focus({ preventScroll: true });
+    });
+  }
+
+  function initTermTooltip() {
+    const tooltip = get('term-tooltip');
+    if (!tooltip) return;
+    const title = tooltip.querySelector('strong');
+    const definition = tooltip.querySelector('p');
+    let activeLink, point, previousDescription, showTimer, hideTimer;
+
+    function hide() {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+      if (activeLink && !tooltip.hidden) {
+        if (previousDescription === null) activeLink.removeAttribute('aria-describedby');
+        else activeLink.setAttribute('aria-describedby', previousDescription);
+      }
+      activeLink = null;
+      tooltip.hidden = true;
+    }
+
+    function show(link) {
+      title.textContent = link.dataset.termName;
+      definition.textContent = link.dataset.termDefinition;
+      tooltip.hidden = false;
+      previousDescription = link.getAttribute('aria-describedby');
+      link.setAttribute('aria-describedby', [previousDescription, tooltip.id].filter(Boolean).join(' '));
+
+      const { left, top, bottom } = link.getBoundingClientRect();
+      const x = point?.clientX ?? left;
+      const margin = 8;
+      const gap = 14;
+      const below = Math.max(point?.clientY ?? bottom, bottom) + gap;
+      const above = Math.min(point?.clientY ?? top, top) - gap;
+      const { width, height } = tooltip.getBoundingClientRect();
+      const { clientWidth, clientHeight } = document.documentElement;
+      tooltip.style.left = `${Math.max(margin, Math.min(x + gap, clientWidth - width - margin))}px`;
+      tooltip.style.top = `${Math.max(margin, below + height <= clientHeight - margin
+        ? below : above - height)}px`;
+    }
+
+    function scheduleShow(link, pointer = null) {
+      clearTimeout(hideTimer);
+      if (activeLink === link) return;
+      hide();
+      activeLink = link;
+      point = pointer;
+      showTimer = setTimeout(() => show(link), 400);
+    }
+
+    function scheduleHide() {
+      clearTimeout(hideTimer);
+      if (tooltip.hidden) hide();
+      else hideTimer = setTimeout(hide, 150);
+    }
+
+    for (const link of by('article a[data-term-definition]')) {
+      link.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') scheduleShow(link, event);
+      });
+      link.addEventListener('pointermove', event => {
+        if (event.pointerType === 'mouse' && activeLink === link && tooltip.hidden) point = event;
+      });
+      link.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && activeLink === link) scheduleHide();
+      });
+      link.addEventListener('focus', () => {
+        if (link.matches(':focus-visible')) scheduleShow(link);
+      });
+      link.addEventListener('blur', () => { if (activeLink === link) hide(); });
+      link.addEventListener('click', hide);
+    }
+    tooltip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    tooltip.addEventListener('pointerleave', scheduleHide);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('resize', hide);
+  }
 
   function initDirectories() {
     const layout = document.querySelector('.layout');

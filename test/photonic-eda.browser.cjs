@@ -175,6 +175,8 @@ async function main() {
         assert.match(await page.locator('#h-semiconductor-objects').innerText(), /^1\. 从材料到系统/);
         const branch = outline.locator('summary:has(> a[href="#h-design-manufacturing-loop"])');
         const fabrication = outline.locator('a[href="#wafer-fabrication-basics"]');
+        assert(await fabrication.isVisible());
+        await branch.press('Space');
         assert.equal(await fabrication.isVisible(), false);
         await branch.focus();
         await page.keyboard.press('Enter');
@@ -222,15 +224,39 @@ async function main() {
     await page.setViewportSize({ width: 1440, height: 900 });
     await go(page, chapter + '#h-design-manufacturing-loop');
     assert.equal(await page.locator('span.ref-pending[href]').count(), 0);
-    assert.equal(await page.locator('a[data-ref="term:pdk"]').count(), 0);
-    assert(await page.locator('span[data-ref="term:pdk"]').first().isVisible());
+    assert.equal(await page.locator('a[data-ref="term:pdk"]').first().getAttribute('href'), '../glossary/#term-pdk');
+    assert.equal(await page.locator('a[data-ref="chapter-02"]').count(), 0);
+    assert(await page.locator('span[data-ref="chapter-02"]').first().isVisible());
     const images = await page.locator('article figure img').all();
-    assert.equal(images.length, 14);
+    assert.equal(images.length, 15);
     for (const image of images) {
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(el => el.decode());
       assert(await image.evaluate(el => el.naturalWidth > 0));
     }
+    const figureLink = page.locator('#fig-three-devices .figure-link');
+    const preview = page.getByRole('dialog', { name: '插图预览' });
+    await figureLink.scrollIntoViewIfNeeded();
+    const readingState = () => page.evaluate(() => ({ url: location.href, scroll: scrollY, history: history.length }));
+    const beforePreview = await readingState();
+    await figureLink.click();
+    await preview.waitFor({ timeout: 3000 });
+    assert.equal(await preview.locator('img').getAttribute('src'), await figureLink.getAttribute('href'));
+    assert.match(await preview.innerText(), /三类基本功能器件原理剖面/);
+    await preview.getByRole('button', { name: '返回正文' }).click();
+    await preview.waitFor({ state: 'hidden' });
+    await page.waitForFunction(() => document.activeElement === document.querySelector('#fig-three-devices .figure-link'));
+    assert.deepEqual(await readingState(), beforePreview);
+    await figureLink.press('Enter');
+    await preview.waitFor();
+    await page.keyboard.press('Escape');
+    await preview.waitFor({ state: 'hidden' });
+    await figureLink.click();
+    await preview.waitFor();
+    await page.mouse.click(2, 2);
+    await preview.waitFor({ state: 'hidden' });
+    assert.deepEqual(await readingState(), beforePreview);
+    console.log('PASS in-page figure preview, return button, Escape, backdrop, and preserved reading position');
     await page.emulateMedia({ colorScheme: 'dark' });
     assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme), 'dark');
     await page.emulateMedia({ colorScheme: 'light' });
@@ -264,12 +290,14 @@ async function main() {
     await go(page, chapter + '#material-systems');
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     await snapshot('dark-lab');
+    assert.equal(await page.locator('.lab-fallback').isVisible(), false);
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('.site-header').isVisible(), false);
     assert.equal(await page.locator('.lab-controls').isVisible(), false);
+    assert.equal(await page.locator('.lab-fallback').isVisible(), true);
     assert.equal(await page.locator('article').isVisible(), true);
     await page.emulateMedia({ media: 'screen' });
-    console.log('PASS chapter anchors, logical links, 14 decoded SVGs with dark background, text and strokes; auto/light/dark, saved theme, print CSS');
+    console.log('PASS chapter anchors, logical links, 15 decoded SVGs with dark background, text and strokes; auto/light/dark, saved theme, print CSS');
 
     assert.equal(await page.locator('[data-energy]').innerText(), '0.124 eV');
     assert.match(await page.locator('[data-result]').innerText(), /^不满足/);
@@ -293,6 +321,10 @@ async function main() {
     assert.equal(await page.locator('[data-material]').inputValue(), 'Si');
     await page.locator('[data-material]').selectOption('GaAs');
     assert.equal(await page.locator('[data-wavelength]').innerText(), '0.55 μm');
+    await page.locator('[data-material]').selectOption('Ge');
+    assert.equal(await page.locator('[data-wavelength]').innerText(), '1.55 μm');
+    assert.equal(await page.locator('[data-gap-value]').innerText(), '0.670 eV');
+    assert.match(await page.locator('[data-result]').innerText(), /^满足/);
     await page.locator('[data-material]').selectOption('InGaAs');
     assert.equal(await page.locator('[data-wavelength]').innerText(), '1.55 μm');
     await page.locator('[data-material]').selectOption('HgCdTe');
@@ -315,9 +347,9 @@ async function main() {
     assert(await draftChoice.isChecked());
     assert.equal(await result.innerText(), '');
     await submit.click();
-    assert.match(await result.innerText(), /全部 7 道/);
+    assert.match(await result.innerText(), /全部 9 道/);
     assert.equal(await explanation.isVisible(), false);
-    for (const correct of [7, 0, 3]) {
+    for (const correct of [9, 0, 4]) {
       const expected = Math.round(100 * correct / quiz.questions.length);
       for (const [i, q] of quiz.questions.entries()) {
         const value = i < correct ? q.answer : q.options.find(option => option.id !== q.answer).id;
@@ -368,7 +400,7 @@ async function main() {
     assert.equal(selected.border, '0px', 'the current directory entry has no quote-like rule');
     assert.equal(selected.padding, unselected.padding, 'selecting the entry keeps its text aligned');
     assert.notEqual(selected.background, unselected.background, 'the current entry still has a visible highlight');
-    const category = page.locator('#chapter-directory').getByRole('link', { name: '设计制造与 EDA' });
+    const category = page.locator('#chapter-directory').getByRole('link', { name: '制造工艺与产线体系' });
     const categoryHash = await category.getAttribute('href');
     await category.click();
     assert.equal(hash(page), categoryHash);
@@ -384,6 +416,29 @@ async function main() {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.locator('#term-band-gap a').click();
     assert.equal(hash(page), '#material-systems');
+    const bandGap = page.locator('article a[data-ref="term:band-gap"]').first();
+    const definition = page.getByRole('tooltip');
+    await bandGap.hover();
+    assert.equal(await definition.isVisible(), false);
+    await definition.waitFor({ timeout: 3000 });
+    assert.match(await definition.innerText(), /导带底与价带顶之间的能量差/);
+    assert.match(await bandGap.getAttribute('aria-describedby'), /\bterm-tooltip\b/);
+    assert(await definition.evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
+    }));
+    await definition.hover();
+    assert(await definition.isVisible());
+    await page.mouse.move(0, 0);
+    await definition.waitFor({ state: 'hidden' });
+    await bandGap.press('Tab');
+    await page.keyboard.press('Shift+Tab');
+    await definition.waitFor();
+    await page.keyboard.press('Escape');
+    await definition.waitFor({ state: 'hidden' });
+    await bandGap.click();
+    await page.waitForURL(origin + course + 'glossary/#term-band-gap');
+    console.log('PASS delayed term definition, pointer exit, keyboard dismissal, and original glossary link');
     assert.deepEqual(problems, []);
     assert.deepEqual(courseNetwork, []);
     console.log('PASS search, Appendix A entry, desktop and mobile glossary outlines, and glossary return link');

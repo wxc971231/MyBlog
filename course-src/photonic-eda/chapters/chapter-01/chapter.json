@@ -5,8 +5,8 @@
   "part": 1,
   "title": "半导体产业全景",
   "summary": "建立从材料到整机的 6 级物理层级、功能/材料/工艺平台三维分类、产业链分工、设计制造闭环与三类产品同轴对比，落脚到 AI 工程切入前提与对接清单。",
-  "contentVersion": 4,
-  "updatedAt": "2026-12-05",
+  "contentVersion": 5,
+  "updatedAt": "2026-12-09",
   "keywords": [
     "半导体产业",
     "光电行业",
@@ -21,24 +21,24 @@
   ],
   "terms": [
     {
-      "id": "semiconductor",
-      "category": "物理对象与载体",
-      "name": "半导体",
-      "english": "Semiconductor",
-      "definition": "电学与光学性质可通过组分、掺杂、电场、温度和光照精准调控的材料类别。",
-      "anchor": "materials-and-devices"
-    },
-    {
       "id": "device",
-      "category": "物理对象与载体",
+      "category": "物理层级与芯片载体",
       "name": "器件",
       "english": "Device",
       "definition": "将半导体或光子材料加工成特定微纳结构并实现单一物理功能的实体单元。",
       "anchor": "materials-and-devices"
     },
     {
+      "id": "chip",
+      "category": "物理层级与芯片载体",
+      "name": "芯片",
+      "english": "Chip",
+      "definition": "承载单个分立器件或大规模集成电路的物理载体。",
+      "anchor": "wafer-die-package"
+    },
+    {
       "id": "ic",
-      "category": "物理对象与载体",
+      "category": "物理层级与芯片载体",
       "name": "集成电路",
       "english": "Integrated Circuit",
       "aliases": [
@@ -49,7 +49,7 @@
     },
     {
       "id": "pic",
-      "category": "物理对象与载体",
+      "category": "物理层级与芯片载体",
       "name": "光子集成电路",
       "english": "Photonic Integrated Circuit",
       "aliases": [
@@ -60,16 +60,8 @@
       "anchor": "wafer-die-package"
     },
     {
-      "id": "chip",
-      "category": "物理对象与载体",
-      "name": "芯片",
-      "english": "Chip",
-      "definition": "承载单个分立器件或大规模集成电路的物理载体。",
-      "anchor": "wafer-die-package"
-    },
-    {
       "id": "wafer",
-      "category": "物理对象与载体",
+      "category": "物理层级与芯片载体",
       "name": "晶圆",
       "english": "Wafer",
       "definition": "用于批量微纳加工的精密抛光圆片基片。",
@@ -77,7 +69,7 @@
     },
     {
       "id": "die",
-      "category": "物理对象与载体",
+      "category": "物理层级与芯片载体",
       "name": "裸芯片",
       "english": "Die",
       "aliases": [
@@ -88,7 +80,7 @@
     },
     {
       "id": "chiplet",
-      "category": "物理对象与载体",
+      "category": "物理层级与芯片载体",
       "name": "芯粒",
       "english": "Chiplet",
       "definition": "面向多芯片异构封装、按功能模块化拆分制造的裸芯片单元。",
@@ -96,19 +88,71 @@
     },
     {
       "id": "package",
-      "category": "物理对象与载体",
+      "category": "物理层级与芯片载体",
       "name": "封装",
       "english": "Package",
       "definition": "为裸芯片提供机械保护、电/光互连、散热及气密或低温环境控制的外壳与接口结构。",
       "anchor": "wafer-die-package"
     },
     {
-      "id": "yield",
-      "category": "物理对象与载体",
-      "name": "良率",
-      "english": "Yield",
-      "definition": "通过规定测试要求的合格芯片数占总制造芯片数的比例。",
-      "anchor": "wafer-die-package"
+      "id": "optical-waveguide",
+      "category": "物理层级与芯片载体",
+      "name": "光波导",
+      "english": "Optical Waveguide",
+      "aliases": [
+        "波导"
+      ],
+      "definition": "利用芯层与包层的折射率差将光束缚并沿指定微米级路径传输的光子芯片基础结构。",
+      "anchor": "materials-and-devices"
+    },
+    {
+      "id": "mems",
+      "category": "物理层级与芯片载体",
+      "name": "微机电系统",
+      "english": "Micro-Electro-Mechanical Systems",
+      "aliases": [
+        "MEMS"
+      ],
+      "definition": "采用半导体微纳加工工艺制造的微米级机械与电子集成器件，广泛用于物理传感、非制冷红外热探测与微振镜。",
+      "anchor": "product-functions"
+    },
+    {
+      "id": "semiconductor",
+      "category": "物理基础与材料",
+      "name": "半导体",
+      "english": "Semiconductor",
+      "definition": "电学与光学性质可通过组分、掺杂、电场、温度和光照精准调控的材料类别。",
+      "anchor": "materials-and-devices"
+    },
+    {
+      "id": "substrate",
+      "category": "物理基础与材料",
+      "name": "衬底",
+      "english": "Substrate",
+      "definition": "为后续晶体生长与微纳加工提供机械支撑和晶格基础的单晶圆片基片。",
+      "anchor": "upstream-and-roles"
+    },
+    {
+      "id": "soi",
+      "category": "物理基础与材料",
+      "name": "绝缘体上硅",
+      "english": "Silicon-on-Insulator",
+      "aliases": [
+        "SOI"
+      ],
+      "definition": "在硅衬底与顶层薄硅之间夹有一层二氧化硅绝缘层的复合晶圆结构，利用折射率差束缚光场，是硅光芯片的主流衬底。",
+      "anchor": "technology-platforms"
+    },
+    {
+      "id": "epitaxy",
+      "category": "物理基础与材料",
+      "name": "外延",
+      "english": "Epitaxy",
+      "aliases": [
+        "外延片"
+      ],
+      "definition": "在单晶衬底表面按预定晶格取向逐层生长特定组分和厚度功能晶体薄膜的工艺（所得圆片称外延片）。",
+      "anchor": "upstream-and-roles"
     },
     {
       "id": "valence-band",
@@ -135,28 +179,40 @@
         "禁带宽度",
         "Eg"
       ],
-      "definition": "导带底与价带顶之间的能量差，决定材料常规带间光吸收的能量门槛。",
+      "definition": "导带底与价带顶之间的能量差，决定材料发生带间光吸收的能量门槛。",
       "anchor": "material-systems"
     },
     {
-      "id": "technology-platform",
-      "category": "工艺与产业分工",
-      "name": "工艺平台",
-      "english": "Technology Platform",
-      "definition": "围绕材料衬底、器件结构、工艺流程、设备窗口、设计规则和标定模型建立的完整制造技术体系。",
-      "anchor": "technology-platforms"
+      "id": "interband-absorption",
+      "category": "物理基础与材料",
+      "name": "带间光吸收",
+      "english": "Interband Optical Absorption",
+      "aliases": [
+        "带间吸收",
+        "常规带间光吸收"
+      ],
+      "definition": "半导体吸收能量不低于带隙的光子，将价带电子激发至导带并产生光电流的过程，是光电探测器感光的物理基础。",
+      "anchor": "material-systems"
     },
     {
-      "id": "process-node",
-      "category": "工艺与产业分工",
-      "name": "制程节点",
-      "english": "Process Node",
-      "definition": "标识电子 CMOS 工艺技术代际的名称，现代节点名称不再直接等同于某条晶体管几何尺寸。",
-      "anchor": "technology-platforms"
+      "id": "electroluminescence",
+      "category": "物理基础与材料",
+      "name": "电致发光",
+      "english": "Electroluminescence",
+      "definition": "向半导体通电注入载流子，电子从导带回落到价带并将能量以光子形式释放的过程，是 LED 与半导体激光器的发光基础。",
+      "anchor": "material-systems"
+    },
+    {
+      "id": "dark-current",
+      "category": "物理基础与材料",
+      "name": "暗电流",
+      "english": "Dark Current",
+      "definition": "在规定温度与偏压下，光电探测器无光照时仍流过的电流；暗电流过大会挤占动态范围，其随机涨落会产生散粒噪声，直接限制探测灵敏度。",
+      "anchor": "division-watershed"
     },
     {
       "id": "fabless",
-      "category": "工艺与产业分工",
+      "category": "产业分工与经营模式",
       "name": "无晶圆厂设计模式",
       "english": "Fabless",
       "definition": "专注芯片架构与电路设计、将晶圆制造与封测委外给代工厂和封测厂的经营模式。",
@@ -164,7 +220,7 @@
     },
     {
       "id": "foundry",
-      "category": "工艺与产业分工",
+      "category": "产业分工与经营模式",
       "name": "晶圆代工",
       "english": "Foundry",
       "aliases": [
@@ -175,7 +231,7 @@
     },
     {
       "id": "fab",
-      "category": "工艺与产业分工",
+      "category": "产业分工与经营模式",
       "name": "晶圆制造工厂",
       "english": "Fab",
       "aliases": [
@@ -186,7 +242,7 @@
     },
     {
       "id": "osat",
-      "category": "工艺与产业分工",
+      "category": "产业分工与经营模式",
       "name": "独立封测服务商",
       "english": "OSAT",
       "aliases": [
@@ -197,7 +253,7 @@
     },
     {
       "id": "idm",
-      "category": "工艺与产业分工",
+      "category": "产业分工与经营模式",
       "name": "垂直整合器件制造商",
       "english": "IDM",
       "aliases": [
@@ -208,7 +264,7 @@
     },
     {
       "id": "fab-lite",
-      "category": "工艺与产业分工",
+      "category": "产业分工与经营模式",
       "name": "轻晶圆厂模式",
       "english": "Fab-lite",
       "definition": "IDM 保留核心特色制造线、将部分非核心晶圆制造或封测环节外包的混合经营策略。",
@@ -216,7 +272,7 @@
     },
     {
       "id": "mpw",
-      "category": "工艺与产业分工",
+      "category": "产业分工与经营模式",
       "name": "多项目晶圆",
       "english": "Multi-Project Wafer",
       "aliases": [
@@ -226,8 +282,90 @@
       "anchor": "division-watershed"
     },
     {
+      "id": "process-recipe",
+      "category": "制造工艺与产线体系",
+      "name": "工艺配方",
+      "english": "Recipe",
+      "definition": "机台执行单道加工动作时输入的温度、气体流量、腔室压力与时间等参数集合。",
+      "anchor": "wafer-fabrication-basics"
+    },
+    {
+      "id": "process-flow",
+      "category": "制造工艺与产线体系",
+      "name": "工艺流程",
+      "english": "Process Flow",
+      "definition": "按顺序串联起整颗芯片制造所需的全部工艺步骤与条件。",
+      "anchor": "wafer-fabrication-basics"
+    },
+    {
+      "id": "production-line",
+      "category": "制造工艺与产线体系",
+      "name": "工艺线",
+      "english": "Production Line",
+      "definition": "承载特定芯片制造工艺流程的实体机台集群与产线组织。",
+      "anchor": "wafer-fabrication-basics"
+    },
+    {
+      "id": "technology-platform",
+      "category": "制造工艺与产线体系",
+      "name": "工艺平台",
+      "english": "Technology Platform",
+      "definition": "围绕材料衬底、器件结构、工艺流程、设备窗口、设计规则和标定模型建立的完整制造技术体系。",
+      "anchor": "technology-platforms"
+    },
+    {
+      "id": "process-model",
+      "category": "制造工艺与产线体系",
+      "name": "工艺模型",
+      "english": "Process Model",
+      "definition": "用数学方程预测给定工艺配方下所形成几何形貌、掺杂分布等物理结果的仿真模型。",
+      "anchor": "wafer-fabrication-basics"
+    },
+    {
+      "id": "process-node",
+      "category": "制造工艺与产线体系",
+      "name": "制程节点",
+      "english": "Process Node",
+      "definition": "标识电子 CMOS 工艺技术代际的名称，现代节点名称不再直接等同于某条晶体管几何尺寸。",
+      "anchor": "technology-platforms"
+    },
+    {
+      "id": "cmos",
+      "category": "制造工艺与产线体系",
+      "name": "互补金属氧化物半导体",
+      "english": "Complementary Metal-Oxide-Semiconductor",
+      "aliases": [
+        "CMOS"
+      ],
+      "definition": "以硅基互补型晶体管为核心的主流集成电路制造工艺与电路架构，广泛用于 CPU、GPU 及红外读出电路（ROIC）。",
+      "anchor": "technology-platforms"
+    },
+    {
+      "id": "silicon-photonics",
+      "category": "制造工艺与产线体系",
+      "name": "硅光子技术",
+      "english": "Silicon Photonics",
+      "aliases": [
+        "硅光",
+        "SiPh"
+      ],
+      "definition": "基于硅基微纳加工（主要是 SOI 平台）在同一芯片上集成光波导、调制器、耦合器与探测器等光子器件的技术平台。",
+      "anchor": "technology-platforms"
+    },
+    {
+      "id": "cmp",
+      "category": "制造工艺与产线体系",
+      "name": "化学机械抛光",
+      "english": "Chemical Mechanical Polishing",
+      "aliases": [
+        "CMP"
+      ],
+      "definition": "结合化学腐蚀与机械研磨对晶圆表面进行纳米级平坦化的关键晶圆制造工艺。",
+      "anchor": "wafer-fabrication-basics"
+    },
+    {
       "id": "tape-out",
-      "category": "设计制造与 EDA",
+      "category": "制造工艺与产线体系",
       "name": "流片交付",
       "english": "Tape-out",
       "aliases": [
@@ -237,32 +375,38 @@
       "anchor": "design-manufacturing-loop"
     },
     {
-      "id": "process-recipe",
-      "category": "设计制造与 EDA",
-      "name": "工艺配方",
-      "english": "Recipe",
-      "definition": "机台执行单道加工动作时输入的温度、气体流量、腔室压力与时间等参数集合。",
+      "id": "yield",
+      "category": "制造工艺与产线体系",
+      "name": "良率",
+      "english": "Yield",
+      "definition": "通过规定测试要求的合格芯片数占总制造芯片数的比例。",
+      "anchor": "wafer-die-package"
+    },
+    {
+      "id": "mes",
+      "category": "制造工艺与产线体系",
+      "name": "制造执行系统",
+      "english": "Manufacturing Execution System",
+      "aliases": [
+        "MES"
+      ],
+      "definition": "管理晶圆厂工单排程、晶圆批次追溯与工艺路线执行的生产信息系统，负责记录生产过程而非预测器件物理结果。",
       "anchor": "wafer-fabrication-basics"
     },
     {
-      "id": "process-flow",
-      "category": "设计制造与 EDA",
-      "name": "工艺流程",
-      "english": "Process Flow",
-      "definition": "按顺序串联起整颗芯片制造所需的全部工艺步骤与条件。",
-      "anchor": "wafer-fabrication-basics"
-    },
-    {
-      "id": "process-model",
-      "category": "设计制造与 EDA",
-      "name": "工艺模型",
-      "english": "Process Model",
-      "definition": "用数学方程预测给定工艺配方下所形成几何形貌、掺杂分布等物理结果的仿真模型。",
+      "id": "apc",
+      "category": "制造工艺与产线体系",
+      "name": "先进过程控制",
+      "english": "Advanced Process Control",
+      "aliases": [
+        "APC"
+      ],
+      "definition": "结合在线量测与机台反馈，实时监控并微调工艺参数以稳定产线良率与一致性的控制系统。",
       "anchor": "wafer-fabrication-basics"
     },
     {
       "id": "eda",
-      "category": "设计制造与 EDA",
+      "category": "芯片设计与 EDA 验证",
       "name": "电子设计自动化",
       "english": "Electronic Design Automation",
       "aliases": [
@@ -273,8 +417,60 @@
       "anchor": "eda-and-pdk"
     },
     {
+      "id": "pdk",
+      "category": "芯片设计与 EDA 验证",
+      "name": "工艺设计套件",
+      "english": "Process Design Kit",
+      "aliases": [
+        "PDK"
+      ],
+      "definition": "由晶圆代工厂或工艺平台方向设计端交付的数字接口包，整合器件库、紧凑模型、工艺层定义、参数化单元与 DRC/LVS 验证规则。",
+      "anchor": "eda-and-pdk"
+    },
+    {
+      "id": "tcad",
+      "category": "芯片设计与 EDA 验证",
+      "name": "半导体工艺与器件仿真",
+      "english": "Technology Computer-Aided Design",
+      "aliases": [
+        "TCAD"
+      ],
+      "definition": "基于偏微分方程模拟晶圆掺杂、刻蚀形貌及器件内部载流子输运与电光行为的底层物理仿真软件。",
+      "anchor": "eda-and-pdk"
+    },
+    {
+      "id": "fdtd",
+      "category": "芯片设计与 EDA 验证",
+      "name": "时域有限差分",
+      "english": "Finite-Difference Time-Domain",
+      "aliases": [
+        "FDTD"
+      ],
+      "definition": "在时间和空间网格上直接数值求解麦克斯韦方程组、模拟光波在微纳结构中传播与散射的主流光学电磁仿真方法。",
+      "anchor": "eda-and-pdk"
+    },
+    {
+      "id": "compact-model",
+      "category": "芯片设计与 EDA 验证",
+      "name": "紧凑模型",
+      "english": "Compact Model",
+      "definition": "结合底层物理仿真与流片实测数据、将单个器件外部端口响应降阶封装而成的低算力数学模型，用于上层电路与链路仿真。",
+      "anchor": "eda-and-pdk"
+    },
+    {
+      "id": "pcell",
+      "category": "芯片设计与 EDA 验证",
+      "name": "参数化单元",
+      "english": "Parameterized Cell",
+      "aliases": [
+        "PCell"
+      ],
+      "definition": "PDK 中可按用户输入的尺寸参数自动生成符合工艺规则几何版图的标准化器件模板。",
+      "anchor": "eda-and-pdk"
+    },
+    {
       "id": "drc",
-      "category": "设计制造与 EDA",
+      "category": "芯片设计与 EDA 验证",
       "name": "设计规则检查",
       "english": "Design Rule Check",
       "aliases": [
@@ -285,7 +481,7 @@
     },
     {
       "id": "lvs",
-      "category": "设计制造与 EDA",
+      "category": "芯片设计与 EDA 验证",
       "name": "版图与原理图一致性检查",
       "english": "Layout Versus Schematic",
       "aliases": [
@@ -293,6 +489,30 @@
       ],
       "definition": "核对从版图提取出的器件及连接网表是否与设计原理图完全一致的验证步骤。",
       "anchor": "eda-and-pdk"
+    },
+    {
+      "id": "ip-core",
+      "category": "芯片设计与 EDA 验证",
+      "name": "半导体知识产权核",
+      "english": "Intellectual Property Core",
+      "aliases": [
+        "IP",
+        "复用 IP",
+        "IP 核"
+      ],
+      "definition": "芯片设计领域中经过验证、可授权复用的功能电路或光子模块（如处理器核心、高速接口模块），与网络通信中的 IP 地址无关。",
+      "anchor": "upstream-and-roles"
+    },
+    {
+      "id": "gds",
+      "category": "芯片设计与 EDA 验证",
+      "name": "版图数据格式",
+      "english": "GDSII",
+      "aliases": [
+        "GDS"
+      ],
+      "definition": "半导体与光子芯片行业通用的二维多层几何版图标准文件格式，用于设计端向晶圆厂交付制造图形（流片数据）。",
+      "anchor": "cross-team-checklist"
     },
     {
       "id": "fpa",
@@ -315,6 +535,28 @@
       ],
       "definition": "逐像元积分、放大并读出探测器微弱光电流的硅基 CMOS 模拟/混合信号芯片。",
       "anchor": "case-ir-fpa"
+    },
+    {
+      "id": "mzi",
+      "category": "典型光电组件",
+      "name": "马赫-曾德尔干涉仪",
+      "english": "Mach-Zehnder Interferometer",
+      "aliases": [
+        "MZI"
+      ],
+      "definition": "将输入光分成两路传播并在末端合束、利用两臂相位差产生相长或相消干涉的基础光学结构。",
+      "anchor": "case-siph"
+    },
+    {
+      "id": "mzm",
+      "category": "典型光电组件",
+      "name": "马赫-曾德尔调制器",
+      "english": "Mach-Zehnder Modulator",
+      "aliases": [
+        "MZM"
+      ],
+      "definition": "在马赫-曾德尔干涉仪（MZI）波导臂上施加高速电信号以改变光相位、从而实现高速电光强度调制的核心光子器件。",
+      "anchor": "case-siph"
     }
   ]
 }

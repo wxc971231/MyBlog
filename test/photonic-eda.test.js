@@ -46,12 +46,14 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
   const nodes = DomUtils.findAll(DomUtils.isTag, parseDocument(html).children);
   const ids = new Set(nodes.map(node => node.attribs.id));
   const { terms } = require('../course-src/photonic-eda/chapters/chapter-01/chapter.json');
-  assert.equal(terms.length, 31);
-  assert.equal((page(result, 'glossary/index.html').match(/<dt>/g) || []).length, 31);
-  for (const { id, anchor } of terms) {
+  assert.equal(terms.length, 54);
+  assert.equal((page(result, 'glossary/index.html').match(/<dt>/g) || []).length, 54);
+  for (const { id, anchor, name, definition } of terms) {
     const links = nodes.filter(node => node.attribs['data-ref'] === `term:${id}`);
     assert(links.length > 0 && links.every(node => node.name === 'a'
       && node.attribs.href === `../glossary/#term-${id}`), id);
+    assert(links.every(node => node.attribs['data-term-name'] === name
+      && node.attribs['data-term-definition'] === definition), `missing inline definition for ${id}`);
     assert(ids.has(anchor), anchor);
   }
   for (let i = 1; i <= 11; i++) {
@@ -75,16 +77,14 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
     assert(links.every(link => DomUtils.textContent(link).startsWith(number + ' ')), id);
   }
   const figures = result.pages.filter(({ path }) => path.endsWith('.svg'));
-  assert.equal(figures.length, 14);
-  assert.equal(new Set(nodes.filter(node => node.name === 'img').map(node => node.attribs.src)).size, 14);
-  assert.equal((html.match(/<fieldset disabled>/g) || []).length, 7);
+  assert.equal(figures.length, 15);
+  assert.equal(new Set(nodes.filter(node => node.name === 'img' && node.attribs.src).map(node => node.attribs.src)).size, 15);
+  assert.equal((html.match(/<fieldset disabled>/g) || []).length, 9);
   const questionIds = new Set(nodes.filter(node => node.attribs.type === 'radio').map(node => node.attribs.name));
-  assert.equal(questionIds.size, 7);
+  assert.equal(questionIds.size, 9);
   assert([...questionIds].every(id => !/^q\d+$/.test(id)));
   const future = [
-    'term:apc', 'term:cmp', 'term:compact-model', 'term:fdtd', 'term:mems', 'term:mes', 'term:mzi', 'term:mzm',
-    'term:pcell', 'term:pdk', 'term:silicon-photonics', 'term:soi', 'term:tcad',
-    'chapter-02', 'chapter-03', 'chapter-08', 'chapter-10', 'chapter-12', 'chapter-16', 'chapter-18'
+    'chapter-02', 'chapter-03', 'chapter-04', 'chapter-08', 'chapter-10', 'chapter-12', 'chapter-16', 'chapter-18'
   ];
   const pending = nodes.filter(node => node.attribs.class?.split(/\s+/).includes('ref-pending'));
   assert(pending.every(node => node.name === 'span' && node.attribs.href === undefined));
@@ -95,16 +95,43 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
     && item.text.includes('Webb')));
 });
 
+test('the desktop outline opens through second-level headings while the mobile outline stays folded', t => {
+  const copy = fixture(t);
+  const file = path.join(copy, chapter, 'content.html');
+  const content = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(file, content.replace(/(<h3 id="materials-and-devices">.*?<\/h3>)/,
+    '$1<h4 id="outline-depth-fixture">三级小节</h4>'));
+  const doc = parseDocument(page(buildCourse(copy), 'chapter-01/index.html'));
+  const branches = panel => DomUtils.findAll(node => node.attribs.class === 'toc-branch', panel.children);
+  const desktop = DomUtils.findOne(node => node.attribs.id === 'chapter-directory', doc.children);
+  const mobile = DomUtils.findOne(node => node.attribs.class === 'mobile-toc', doc.children);
+  const open = node => Object.hasOwn(node.attribs, 'open');
+  const desktopBranches = branches(desktop);
+  const nested = desktopBranches.find(node => node.children.some(child => child.name === 'summary'
+    && child.children.some(link => link.attribs?.href === '#materials-and-devices')));
+  assert.ok(nested, 'missing third-level heading branch');
+  assert.equal(open(nested), false);
+  assert(desktopBranches.filter(branch => branch !== nested).every(open));
+  assert(branches(mobile).every(branch => !open(branch)));
+});
+
 test('categorized terms appear under their glossary heading with links to chapter anchors', () => {
   const { pages } = buildCourse(root);
   const index = pages.find(({ path }) => path === 'glossary/index.html').data;
   const nodes = DomUtils.findAll(DomUtils.isTag, parseDocument(index).children);
-  const category = nodes.find(node => node.name === 'h2' && DomUtils.textContent(node) === '物理对象与载体');
+  const category = nodes.find(node => node.name === 'h2' && DomUtils.textContent(node) === '物理层级与芯片载体');
   assert.ok(category, 'missing glossary category');
   const entry = DomUtils.findOne(node => node.attribs.id === 'term-chiplet', category.parent.children);
   assert.ok(entry, 'missing chiplet under its category');
   const link = DomUtils.findOne(node => node.name === 'a', entry.children);
   assert.equal(link.attribs.href, '../chapter-01/#wafer-die-package');
+  const processCategory = nodes.find(node => node.name === 'h2' && DomUtils.textContent(node) === '制造工艺与产线体系');
+  assert.ok(processCategory, 'missing process glossary category');
+  const processIds = DomUtils.findAll(node => node.name === 'div' && node.attribs.id?.startsWith('term-'), processCategory.parent.children)
+    .map(node => node.attribs.id);
+  assert.deepEqual(processIds.slice(0, 5), [
+    'term-process-recipe', 'term-process-flow', 'term-production-line', 'term-technology-platform', 'term-process-model'
+  ]);
 });
 
 test('the glossary appears as Appendix A and has desktop and mobile category outlines', () => {
@@ -128,7 +155,7 @@ test('the glossary appears as Appendix A and has desktop and mobile category out
   }
   const doc = parseDocument(page(result, 'glossary/index.html'));
   const headings = DomUtils.findAll(node => node.name === 'h2', doc.children);
-  assert.equal(headings.length, 5);
+  assert.equal(headings.length, 6);
   assert(headings.every(node => node.attribs.id), 'category headings need jump targets');
   for (const outline of [
     node => node.attribs.id === 'chapter-directory',
@@ -157,22 +184,23 @@ test('the photon experiment exposes a teaching wavelength for each material', ()
   const material = DomUtils.findOne(node => Object.hasOwn(node.attribs, 'data-material'), doc.children);
   const options = DomUtils.findAll(node => node.name === 'option', material.children);
   assert.deepEqual(options.map(node => [node.attribs.value, node.attribs['data-example-um']]),
-    [['Si', '0.55'], ['GaAs', '0.55'], ['InGaAs', '1.55'], ['HgCdTe', '10']]);
+    [['Si', '0.55'], ['GaAs', '0.55'], ['Ge', '1.55'], ['InGaAs', '1.55'], ['HgCdTe', '10']]);
 });
 
 test('a later publication turns a pending chapter and term into relative links', t => {
   const copy = fixture(t);
+  fs.appendFileSync(path.join(copy, chapter, 'content.html'), '<p><a data-ref="term:future-pdk-demo">示例术语</a></p>');
   publish(copy, 'chapter-12', 'pdk-components', [
-    { id: 'pdk', anchor: 'pdk-components', name: '工艺设计套件', definition: '制造示例。' }
+    { id: 'future-pdk-demo', anchor: 'pdk-components', name: '未来术语示例', definition: '制造示例。' }
   ]);
   const result = buildCourse(copy);
   const html = page(result, 'chapter-01/index.html');
   assert.match(html, /data-ref="chapter-12" href="\.\.\/chapter-12\/"/);
   const doc = parseDocument(html);
-  const term = DomUtils.findOne(node => node.attribs['data-ref'] === 'term:pdk', doc.children);
-  assert.equal(term.attribs.href, '../glossary/#term-pdk');
+  const term = DomUtils.findOne(node => node.attribs['data-ref'] === 'term:future-pdk-demo', doc.children);
+  assert.equal(term.attribs.href, '../glossary/#term-future-pdk-demo');
   assert(result.notices.some(message => message.endsWith('chapter-02')));
-  assert(!result.notices.some(message => message.endsWith('chapter-12') || message.endsWith('term:pdk')));
+  assert(!result.notices.some(message => message.endsWith('chapter-12') || message.endsWith('term:future-pdk-demo')));
 });
 
 test('a missing anchor on a published chapter blocks generation', t => {

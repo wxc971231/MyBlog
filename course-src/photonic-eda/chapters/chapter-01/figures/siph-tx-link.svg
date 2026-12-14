@@ -1,68 +1,61 @@
-<svg viewBox="0 0 760 286" role="img" aria-label="硅光发射芯片物理结构与光源集成边界示意：外部或异质集成的 III-V 激光光源与 SOI 硅光 PIC 芯片内部功能单元" xmlns="http://www.w3.org/2000/svg">
-  <title>硅光发射芯片物理结构与光源集成边界示意</title><style>
+<svg viewBox="0 0 880 260" role="img" aria-label="硅光发射芯片的输入与输出" xmlns="http://www.w3.org/2000/svg">
+  <title>硅光发射芯片的输入与输出</title>
+  <desc>连续光从左侧进入，电信号从上方接入调制器，经过调制的光从右侧的耦合器进入光纤。</desc>
+  <style>
 svg{background:#ffffff}
-text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
-.svg-small{font-size:12px;fill:#526174}
-.svg-ink-small{font-size:12px;fill:#172437}
-.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
-.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
-.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
-.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
-.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
-.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
-.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
-.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
-.dashed{stroke-dasharray:5 4}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.small{font-size:14px;fill:#526174}
+.line{fill:none;stroke:#61758d;stroke-width:1.6}
+.blue{fill:#1f5ca8;font-weight:650}
+.teal{fill:#146b63;font-weight:650}
+.gold{fill:#925614;font-weight:650}
+.b{fill:#e7f0fc;stroke:#6b93c5;stroke-width:1.5}
+.t{fill:#e3f3ef;stroke:#54958c;stroke-width:1.5}
+.g{fill:#fcf0d9;stroke:#bd914e;stroke-width:1.5}
+.guide{fill:none;stroke:#468780;stroke-width:7}
+.light{fill:none;stroke:#a76a19;stroke-width:3}
+.data{fill:none;stroke:#326bac;stroke-width:2.5}
 @media(prefers-color-scheme:dark){
   svg{background:#1a2431}
-  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
-  .svg-small{fill:#a4b4c6}
-  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
-  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
-  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
-  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+  text{fill:#e2eaf4}
+  .small{fill:#b9c8d9}
+  .line{stroke:#aebbc9}
+  .blue{fill:#8bbcff}
+  .teal{fill:#7cd7c8}
+  .gold{fill:#edc27b}
+  .b{fill:#223b59;stroke:#8bbcff}
+  .t{fill:#1e3c3a;stroke:#7cd7c8}
+  .g{fill:#443622;stroke:#edc27b}
+  .guide{stroke:#7cd7c8}
+  .light{stroke:#edc27b}
+  .data{stroke:#8bbcff}
 }
-</style>
-  <!-- Electrical driver input -->
-  <rect x="248" y="10" width="154" height="34" rx="5" class="fill-blue line-blue"/>
-  <text x="325" y="32" text-anchor="middle" class="svg-title">高速电子驱动信号</text>
-  <path d="M325 44 V124" class="line-blue dashed" stroke-width="1.8"/>
-
-  <!-- Silicon Photonics PIC boundary (teal) -->
-  <rect x="196" y="64" width="496" height="206" rx="10" class="fill-panel line-teal dashed"/>
-  <text x="444" y="88" text-anchor="middle" class="svg-badge-teal">硅光 PIC 芯片边界（SOI 硅光代工平台）</text>
-
-  <!-- External / Heterogeneous III-V Laser (amber) -->
-  <rect x="12" y="114" width="106" height="86" rx="7" class="fill-panel line-amber dashed"/>
-  <text x="65" y="132" text-anchor="middle" class="svg-badge-amber">化合物光源</text>
-  <rect x="20" y="140" width="90" height="50" rx="5" class="fill-amber line-amber"/>
-  <text x="65" y="161" text-anchor="middle" class="svg-ink-bold">III-V 激光器</text>
-  <text x="65" y="179" text-anchor="middle" class="svg-small">连续光源</text>
-
-  <!-- Coupling interface -->
-  <path d="M110 163 H240" class="line-amber" stroke-width="3"/>
-  <text x="157" y="132" text-anchor="middle" class="svg-small">片外耦合 /</text>
-  <text x="157" y="148" text-anchor="middle" class="svg-small">异质集成</text>
-
-  <!-- On-chip waveguide & MZM -->
-  <path d="M240 163 Q256 163 256 134 H390 Q406 134 406 163 M240 163 Q256 163 256 192 H390 Q406 192 406 163 M406 163 H576" class="line-teal" fill="none" stroke-width="3"/>
-  <rect x="292" y="124" width="66" height="20" rx="3" class="fill-blue line-blue"/>
-  <text x="325" y="226" text-anchor="middle" class="svg-title">MZM 电光调制器</text>
-  <text x="325" y="244" text-anchor="middle" class="svg-small">基于 MZI 干涉结构调制光强</text>
-
-  <!-- Optional microring -->
-  <circle cx="490" cy="132" r="24" class="line-teal dashed" fill="none" stroke-width="2.6"/>
-  <text x="490" y="226" text-anchor="middle" class="svg-title">微环谐振器（可选）</text>
-  <text x="490" y="244" text-anchor="middle" class="svg-small">波分复用/滤波</text>
-
-  <!-- Optical coupler -->
-  <rect x="576" y="147" width="64" height="32" rx="4" class="fill-teal line-teal"/>
-  <path d="M588 148V178 M598 148V178 M608 148V178 M618 148V178 M628 148V178" class="line-teal" stroke-width="1.5"/>
-  <text x="608" y="226" text-anchor="middle" class="svg-title">光耦合器</text>
-  <text x="608" y="244" text-anchor="middle" class="svg-small">亚微米/微米光纤对准</text>
-
-  <!-- Modulated optical output -->
-  <path d="M640 163 H746 m-8 -6 8 6 -8 6" class="line-amber" fill="none" stroke-width="3"/>
-  <text x="722" y="146" text-anchor="middle" class="svg-small">调制光输出</text>
+  </style>
+  <rect x="186" y="63" width="511" height="187" rx="8" class="t"/>
+  <text x="202" y="91" text-anchor="start" class="teal">硅光发射芯片</text>
+  <rect x="12" y="124" width="130" height="71" rx="5" class="g"/>
+  <text x="77" y="154" text-anchor="middle" class="title">III-V 激光器</text>
+  <text x="77" y="178" text-anchor="middle" class="small">片外光源</text>
+  <rect x="298" y="7" width="164" height="40" rx="5" class="b"/>
+  <text x="380" y="33" text-anchor="middle" class="blue">驱动芯片</text>
+  <path class="data" d="M380 47V129 M373 121L380 129L387 121"/>
+  <text x="399" y="91" text-anchor="start" class="blue">电信号</text>
+  <path class="light" d="M142 160H184 M175 154L184 160L175 166"/>
+  <path class="guide" d="M187 160H265C293 160 291 144 325 144H435C463 144 463 160 490 160H633 M265 160C293 160 291 180 325 180H435C463 180 463 160 490 160"/>
+  <rect x="325" y="131" width="110" height="7" rx="1" class="b"/>
+  <rect x="325" y="150" width="110" height="7" rx="1" class="b"/>
+  <circle cx="549" cy="127" r="25" class="guide"/>
+  <path class="teal" d="M633 157L696 148V172L633 163Z"/>
+  <rect x="704" y="144" width="161" height="32" rx="4" class="b"/>
+  <path class="light" d="M706 160H853 M845 154L853 160L845 166"/>
+  <text x="782" y="130" text-anchor="middle" class="title">输出光纤</text>
+  <text x="229" y="144" text-anchor="middle" class="gold">连续光</text>
+  <text x="380" y="216" text-anchor="middle" class="title">电光调制器</text>
+  <text x="380" y="237" text-anchor="middle" class="small">把数据加载到光上</text>
+  <text x="549" y="216" text-anchor="middle" class="title">微环（可选）</text>
+  <text x="549" y="237" text-anchor="middle" class="small">按波长滤波</text>
+  <text x="663" y="194" text-anchor="middle">耦合器</text>
+  <path class="line" d="M700 138V94H760"/>
+  <text x="760" y="84" text-anchor="middle" class="gold">光纤对准位置</text>
 </svg>

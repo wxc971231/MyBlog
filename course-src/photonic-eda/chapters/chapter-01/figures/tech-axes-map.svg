@@ -1,88 +1,85 @@
-<svg viewBox="0 0 820 315" role="img" aria-label="产品功能、材料体系与工艺平台三维映射关系示意" xmlns="http://www.w3.org/2000/svg">
-  <title>产品功能、材料体系与工艺平台三维映射</title><style>
+<svg viewBox="0 0 880 367" role="img" aria-label="五种产品的功能、材料与工艺平台" xmlns="http://www.w3.org/2000/svg">
+  <title>五种产品的功能、材料与工艺平台</title>
+  <desc>上三行是光模块里的驱动芯片、收发芯片和激光器。下两行以 GPU 和红外探测器作对照。</desc>
+  <style>
 svg{background:#ffffff}
-text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
-.svg-small{font-size:12px;fill:#526174}
-.svg-ink-small{font-size:12px;fill:#172437}
-.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
-.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
-.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
-.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
-.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
-.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
-.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
-.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
-.dashed{stroke-dasharray:5 4}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.panel{fill:#f5f8fc}
+.rule{fill:none;stroke:#c8d5e3;stroke-width:1.2}
+.blue{fill:#1f5ca8;font-weight:650}
+.teal{fill:#116e65;font-weight:650}
+.b{fill:#e8f1fe;stroke:#6a95c9;stroke-width:1.5}
+.t{fill:#e3f3ef;stroke:#54958c;stroke-width:1.5}
+.g{fill:#fcf0d9;stroke:#bd914e;stroke-width:1.5}
+.bl{fill:none;stroke:#336dad;stroke-width:2}
+.tl{fill:none;stroke:#358279;stroke-width:2}
+.gl{fill:none;stroke:#ac7020;stroke-width:2}
 @media(prefers-color-scheme:dark){
   svg{background:#1a2431}
-  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
-  .svg-small{fill:#a4b4c6}
-  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
-  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
-  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
-  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+  text{fill:#e2eaf4}
+  .panel{fill:#223041}
+  .rule{stroke:#455a72}
+  .blue{fill:#8bbcff}
+  .teal{fill:#7cd7c8}
+  .b{fill:#223b59;stroke:#8bbcff}
+  .t{fill:#1e3c3a;stroke:#7cd7c8}
+  .g{fill:#443622;stroke:#edc27b}
+  .bl{stroke:#8bbcff}
+  .tl{stroke:#7cd7c8}
+  .gl{stroke:#edc27b}
 }
-</style>
-  <!-- Column Headers -->
-  <text x="122" y="24" text-anchor="middle" class="svg-title">轴 1 · 产品功能（干什么）</text>
-  <text x="410" y="24" text-anchor="middle" class="svg-title">轴 2 · 材料体系（用什么料）</text>
-  <text x="698" y="24" text-anchor="middle" class="svg-title">轴 3 · 工艺平台（跑哪条线）</text>
-
-  <!-- Col 1: Functions -->
-  <rect x="20" y="42" width="204" height="52" rx="7" class="fill-blue line-blue"/>
-  <text x="122" y="64" text-anchor="middle" class="svg-title">数字算力 / 模拟读出</text>
-  <text x="122" y="83" text-anchor="middle" class="svg-small">CPU / GPU / ROIC</text>
-
-  <rect x="20" y="114" width="204" height="52" rx="7" class="fill-teal line-teal"/>
-  <text x="122" y="136" text-anchor="middle" class="svg-title">高速光通信 / 光互连</text>
-  <text x="122" y="155" text-anchor="middle" class="svg-small">光收发 PIC / 通信激光器</text>
-
-  <rect x="20" y="186" width="204" height="52" rx="7" class="fill-amber line-amber"/>
-  <text x="122" y="208" text-anchor="middle" class="svg-title">中/长波红外成像</text>
-  <text x="122" y="227" text-anchor="middle" class="svg-small">制冷型 FPA / 非制冷热像仪</text>
-
-  <!-- Col 2: Materials -->
-  <rect x="308" y="42" width="204" height="44" rx="7" class="fill-panel line-blue"/>
-  <text x="410" y="69" text-anchor="middle" class="svg-ink-bold">IV 族：Si / Ge（含 SOI）</text>
-
-  <rect x="308" y="96" width="204" height="44" rx="7" class="fill-panel line-teal"/>
-  <text x="410" y="123" text-anchor="middle" class="svg-ink-bold">III-V 族：InP / GaAs / InSb</text>
-
-  <rect x="308" y="150" width="204" height="44" rx="7" class="fill-panel line-amber"/>
-  <text x="410" y="177" text-anchor="middle" class="svg-ink-bold">II-VI 族：HgCdTe 等窄带隙</text>
-
-  <rect x="308" y="204" width="204" height="40" rx="7" class="fill-panel line-gray"/>
-  <text x="410" y="229" text-anchor="middle" class="svg-ink-bold">介质/热敏：SiN / LiNbO₃ / 热敏薄膜</text>
-
-  <!-- Col 3: Platforms -->
-  <rect x="596" y="42" width="204" height="44" rx="7" class="fill-blue line-blue"/>
-  <text x="698" y="69" text-anchor="middle" class="svg-ink-bold">数字 / 模拟 CMOS 平台</text>
-
-  <rect x="596" y="96" width="204" height="44" rx="7" class="fill-teal line-teal"/>
-  <text x="698" y="123" text-anchor="middle" class="svg-ink-bold">硅光（SiPh）与 InP 代工线</text>
-
-  <rect x="596" y="150" width="204" height="44" rx="7" class="fill-amber line-amber"/>
-  <text x="698" y="177" text-anchor="middle" class="svg-ink-bold">化合物红外 / 激光器专线</text>
-
-  <rect x="596" y="204" width="204" height="40" rx="7" class="fill-gray line-gray"/>
-  <text x="698" y="229" text-anchor="middle" class="svg-ink-bold">MEMS 微机电工艺平台</text>
-
-  <!-- Mapping connectors -->
-  <path d="M224 64 L308 64" class="arrow-blue"/>
-  <path d="M224 134 L308 68 M224 140 L308 118 M224 146 L308 218" class="arrow-teal"/>
-  <path d="M224 202 L308 128 M224 210 L308 172 M224 218 L308 224" class="arrow-amber"/>
-
-  <path d="M512 60 L596 60 M512 68 L596 112" class="arrow-blue"/>
-  <path d="M512 118 L596 118 M512 126 L596 164" class="arrow-teal"/>
-  <path d="M512 172 L596 172" class="arrow-amber"/>
-  <path d="M512 220 L596 124 M512 224 L596 224" class="arrow dashed"/>
-
-  <g>
-    <rect x="20" y="258" width="780" height="40" rx="7" class="fill-panel line-gray"/>
-    <path d="M40 278H70" class="arrow"/>
-    <text x="82" y="283"><tspan class="svg-ink-bold">实线</tspan> · 主流半导体材料与工艺平台的对应</text>
-    <path d="M388 278H418" class="arrow dashed"/>
-    <text x="430" y="283"><tspan class="svg-ink-bold">虚线</tspan> · 介质／热敏薄膜与特色工艺平台的延伸结合</text>
+  </style>
+  <rect class="panel" x="6" y="5" width="868" height="43" rx="6"/>
+  <text x="140" y="33" text-anchor="middle" class="title">典型产品</text>
+  <text x="355" y="33" text-anchor="middle" class="title">产品功能</text>
+  <text x="557" y="33" text-anchor="middle" class="title">主要材料</text>
+  <text x="762" y="33" text-anchor="middle" class="title">典型工艺平台</text>
+  <rect class="t" x="7" y="55" width="866" height="166" rx="7"/>
+  <path class="rule" d="M22 110H858"/>
+  <g transform="translate(47 83)">
+  <rect class="b" x="-20" y="-13" width="40" height="26" rx="3"/>
+  <path class="bl" d="M-25 2H-14V-3H-6V2H2V-8H12V2H25"/>
   </g>
+  <text x="155" y="89" text-anchor="middle" class="title">调制器驱动芯片</text>
+  <text x="355" y="89" text-anchor="middle">放大电信号</text>
+  <text x="557" y="89" text-anchor="middle">硅</text>
+  <text x="762" y="89" text-anchor="middle">模拟 CMOS</text>
+  <path class="rule" d="M22 165H858"/>
+  <g transform="translate(47 138)">
+  <rect class="t" x="-22" y="-14" width="44" height="28" rx="2"/>
+  <path class="tl" d="M-22 0H-16Q-12 0 -10 -6H10Q12 0 16 0H22 M-16 0Q-12 0 -10 6H10Q12 0 16 0"/>
+  </g>
+  <text x="155" y="144" text-anchor="middle" class="title">硅光收发芯片</text>
+  <text x="355" y="144" text-anchor="middle">调制和探测光</text>
+  <text x="557" y="144" text-anchor="middle">硅、锗</text>
+  <text x="762" y="144" text-anchor="middle">硅光</text>
+  <g transform="translate(47 193)">
+  <rect class="g" x="-22" y="-10" width="24" height="20" rx="2"/>
+  <path class="gl" d="M-17 0H26 M7 -4L23 -9 M7 4L23 9"/>
+  </g>
+  <text x="155" y="199" text-anchor="middle" class="title">通信激光器</text>
+  <text x="355" y="199" text-anchor="middle">发出激光</text>
+  <text x="557" y="199" text-anchor="middle">磷化铟基材料</text>
+  <text x="762" y="199" text-anchor="middle">磷化铟光电子</text>
+  <g transform="translate(47 248)">
+  <path class="bl" d="M-21 -8H21 M-21 0H21 M-21 8H21 M-9 -18V18 M0 -18V18 M9 -18V18"/>
+  <rect class="b" x="-16" y="-13" width="32" height="26" rx="2"/>
+  <rect class="blue" x="-10" y="-7" width="20" height="14" rx="1"/>
+  </g>
+  <text x="155" y="254" text-anchor="middle" class="title">GPU</text>
+  <text x="355" y="254" text-anchor="middle">并行计算</text>
+  <text x="557" y="254" text-anchor="middle">硅</text>
+  <text x="762" y="254" text-anchor="middle">数字 CMOS</text>
+  <rect class="panel" x="6" y="278" width="868" height="50" rx="5"/>
+  <g transform="translate(47 303)">
+  <rect class="g" x="-20" y="-14" width="40" height="28" rx="1"/>
+  <path class="gl" d="M-10 -14V14 M0 -14V14 M10 -14V14 M-20 -5H20 M-20 5H20"/>
+  </g>
+  <text x="155" y="309" text-anchor="middle" class="title">红外探测器</text>
+  <text x="355" y="309" text-anchor="middle">探测红外辐射</text>
+  <text x="557" y="309" text-anchor="middle">碲镉汞</text>
+  <text x="762" y="309" text-anchor="middle">碲镉汞红外探测</text>
+  <path class="rule" d="M255 12V322 M459 12V322 M655 12V322"/>
+  <text x="440" y="351" text-anchor="middle" class="teal">前三行的芯片可以装进同一只光模块。</text>
 </svg>

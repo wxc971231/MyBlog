@@ -30,8 +30,8 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
     <rect x="14" y="60" width="112" height="16" class="fill-blue line-blue"/>
     <path d="M36 22V52 m-3 -4 3 4 3 -4 M70 22V52 m-3 -4 3 4 3 -4 M104 22V52 m-3 -4 3 4 3 -4" class="arrow-blue"/>
     <text x="70" y="132" text-anchor="middle" class="svg-title">1. 沉积</text>
-    <text x="70" y="152" text-anchor="middle" class="svg-small">在表面生长介质、</text>
-    <text x="70" y="170" text-anchor="middle" class="svg-small">金属或半导体薄膜</text>
+    <text x="70" y="152" text-anchor="middle" class="svg-small">在表面增加一层</text>
+    <text x="70" y="170" text-anchor="middle" class="svg-small">所需材料的薄膜</text>
   </g>
   <g transform="translate(158,8)">
     <rect x="0" y="0" width="140" height="194" rx="7" class="fill-bg line-gray" stroke-opacity=".5"/>
@@ -41,7 +41,7 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
     <path d="M34 32H58 M84 32H108" class="line-gray" stroke-width="9"/>
     <path d="M24 12V58 M70 12V58 M116 12V58" class="line-amber" stroke-width="2"/>
     <text x="70" y="132" text-anchor="middle" class="svg-title">2. 光刻</text>
-    <text x="70" y="152" text-anchor="middle" class="svg-small">通过掩模曝光将版图</text>
+    <text x="70" y="152" text-anchor="middle" class="svg-small">用曝光和显影把图形</text>
     <text x="70" y="170" text-anchor="middle" class="svg-small">转移到光刻胶上</text>
   </g>
   <g transform="translate(310,8)">
@@ -63,7 +63,7 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
     </g>
     <text x="70" y="132" text-anchor="middle" class="svg-title">4. 掺杂</text>
     <text x="70" y="152" text-anchor="middle" class="svg-small">离子注入或扩散，</text>
-    <text x="70" y="170" text-anchor="middle" class="svg-small">调控局部载流子</text>
+    <text x="70" y="170" text-anchor="middle" class="svg-small">改变局部导电性</text>
   </g>
   <g transform="translate(614,8)">
     <rect x="0" y="0" width="140" height="194" rx="7" class="fill-bg line-gray" stroke-opacity=".5"/>
@@ -71,7 +71,7 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
     <rect x="14" y="50" width="112" height="26" class="fill-blue"/>
     <path d="M26 76V38H70V58H114V76 M70 38V20H124" class="line-amber" fill="none" stroke-width="6"/>
     <text x="70" y="132" text-anchor="middle" class="svg-title">5. 金属化与互连</text>
-    <text x="70" y="152" text-anchor="middle" class="svg-small">制作欧姆接触电极</text>
-    <text x="70" y="170" text-anchor="middle" class="svg-small">与多层布线互连</text>
+    <text x="70" y="152" text-anchor="middle" class="svg-small">做出电极</text>
+    <text x="70" y="170" text-anchor="middle" class="svg-small">和金属连线</text>
   </g>
 </svg>

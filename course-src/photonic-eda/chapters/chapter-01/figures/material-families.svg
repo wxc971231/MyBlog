@@ -1,0 +1,66 @@
+<svg viewBox="0 0 820 378" role="img" aria-label="芯片材料按导电性分为导体、半导体和绝缘体" xmlns="http://www.w3.org/2000/svg">
+  <title>芯片材料按导电性分为导体、半导体和绝缘体</title>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;fill:#172437}
+.header{font-size:16px;fill:#526174;font-weight:650}
+.bold{font-weight:650}
+.note{font-size:16px;fill:#0b645c}
+.branch{stroke:#6e92bc;fill:none;stroke-width:1.6}
+.group{fill:#eaf1fb;stroke:#1f5ca8;stroke-width:1.4}
+.family{fill:#f3f7fd;stroke:#93b0d4;stroke-width:1}
+.example{fill:#f6f8fb;stroke:#bdc9da;stroke-width:1}
+.material{fill:#e4f2ef}
+@media(prefers-color-scheme:dark){
+ svg{background:#1a2431}
+ text{fill:#e2eaf4}
+ .header{fill:#aebbc9}
+ .note{fill:#7cd7c8}
+ .branch{stroke:#8bbcff}
+ .group{fill:#22364f;stroke:#8bbcff}
+ .family{fill:#213043;stroke:#6488b4}
+ .example{fill:#253141;stroke:#536981}
+ .material{fill:#1e3c3a}
+}
+</style>
+  <text x="78" y="29" text-anchor="middle" class="header">导电性分类</text>
+  <text x="282" y="29" text-anchor="middle" class="header">代表材料</text>
+  <text x="616" y="29" text-anchor="middle" class="header">典型用途</text>
+  <path class="branch" d="M140 66H174"/>
+  <rect class="group" x="14" y="47" width="126" height="38" rx="6"/>
+  <text x="77" y="72" text-anchor="middle" class="bold">导体</text>
+  <rect class="example" x="174" y="47" width="220" height="38" rx="6"/>
+  <text x="284" y="72" text-anchor="middle">铜、铝</text>
+  <rect class="material" x="424" y="47" width="382" height="38" rx="6"/>
+  <text x="440" y="72" text-anchor="start" class="note">做金属连线和电极，传递电信号</text>
+  <path class="branch" d="M140 163H157 M157 117V209 M157 117H174 M157 163H174 M157 209H174"/>
+  <rect class="group" x="14" y="98" width="126" height="130" rx="6"/>
+  <text x="77" y="169" text-anchor="middle" class="bold">半导体</text>
+  <rect class="example" x="174" y="98" width="220" height="38" rx="6"/>
+  <text x="284" y="123" text-anchor="middle">硅</text>
+  <rect class="material" x="424" y="98" width="382" height="38" rx="6"/>
+  <text x="440" y="123" text-anchor="start" class="note">做晶体管的导电沟道，也能做波导芯层</text>
+  <rect class="example" x="174" y="144" width="220" height="38" rx="6"/>
+  <text x="284" y="169" text-anchor="middle">锗</text>
+  <rect class="material" x="424" y="144" width="382" height="38" rx="6"/>
+  <text x="440" y="169" text-anchor="start" class="note">吸收近红外光，用于光探测</text>
+  <rect class="example" x="174" y="190" width="220" height="38" rx="6"/>
+  <text x="284" y="215" text-anchor="middle">砷化镓基、磷化铟基材料</text>
+  <rect class="material" x="424" y="190" width="382" height="38" rx="6"/>
+  <text x="440" y="215" text-anchor="start" class="note">做半导体激光器，产生激光</text>
+  <path class="branch" d="M140 306H157 M157 260V352 M157 260H174 M157 306H174 M157 352H174"/>
+  <rect class="group" x="14" y="241" width="126" height="130" rx="6"/>
+  <text x="77" y="312" text-anchor="middle" class="bold">绝缘体</text>
+  <rect class="example" x="174" y="241" width="220" height="38" rx="6"/>
+  <text x="284" y="266" text-anchor="middle">二氧化硅</text>
+  <rect class="material" x="424" y="241" width="382" height="38" rx="6"/>
+  <text x="440" y="266" text-anchor="start" class="note">隔开导电层，也能做波导包层</text>
+  <rect class="example" x="174" y="287" width="220" height="38" rx="6"/>
+  <text x="284" y="312" text-anchor="middle">氮化硅</text>
+  <rect class="material" x="424" y="287" width="382" height="38" rx="6"/>
+  <text x="440" y="312" text-anchor="start" class="note">做波导芯层，引导光传播</text>
+  <rect class="example" x="174" y="333" width="220" height="38" rx="6"/>
+  <text x="284" y="358" text-anchor="middle">铌酸锂</text>
+  <rect class="material" x="424" y="333" width="382" height="38" rx="6"/>
+  <text x="440" y="358" text-anchor="start" class="note">利用电场改变折射率，调制光信号</text>
+</svg>

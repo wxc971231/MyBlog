@@ -1,0 +1,148 @@
+<svg viewBox="0 0 880 464" role="img" aria-label="从核心芯片或器件到模组或板卡，再到整机的三组产品示例" xmlns="http://www.w3.org/2000/svg">
+  <title>GPU、红外探测器和硅光芯片分别用在什么设备里</title>
+  <desc>每行从左往右看。GPU 芯片装在加速卡上，插入 AI 服务器。红外焦平面阵列装入红外机芯，用于热像仪。硅光芯片集成在高速光模块里，可插入数据中心交换机。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;fill:#172437}
+.title{font-size:18px;font-weight:650}
+.head{fill:#eaf1fb}
+.rule{stroke:#cad6e4;stroke-width:1.2}
+.arrow{fill:none;stroke:#73849b;stroke-width:2}
+.case{fill:#e5ebf2;stroke:#5e728c;stroke-width:1.7}
+.side{fill:#bfcedf;stroke:#5e728c;stroke-width:1.6}
+.face{fill:#ffffff;stroke:#5e728c;stroke-width:1.5}
+.dark{fill:#425673}
+.vent{fill:none;stroke:#687d96;stroke-width:2}
+.blue{fill:#d0e4fd;stroke:#3166a4;stroke-width:1.8}
+.pin{fill:none;stroke:#476d9b;stroke-width:3}
+.chip{fill:#4779b7}
+.teal{fill:#d6ede9;stroke:#378177;stroke-width:1.8}
+.guide{fill:none;stroke:#33776f;stroke-width:3}
+.green{fill:#378177}
+.gold{fill:#f7e2be;stroke:#a77129;stroke-width:1.8}
+.grid{fill:none;stroke:#b1792b;stroke-width:1.6}
+.lens{fill:#ab6920}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .head{fill:#263c56}
+  .rule{stroke:#465a70}
+  .arrow{stroke:#aebbc9}
+  .case{fill:#384b61;stroke:#afc0d4}
+  .side{fill:#26384e;stroke:#afc0d4}
+  .face{fill:#202b3b;stroke:#afc0d4}
+  .dark{fill:#9eb0c7}
+  .vent{stroke:#8fa4bc}
+  .blue{fill:#274567;stroke:#8bbcff}
+  .pin{stroke:#79a6de}
+  .chip{fill:#8bbcff}
+  .teal{fill:#1e4544;stroke:#7cd7c8}
+  .guide{stroke:#7cd7c8}
+  .green{fill:#7cd7c8}
+  .gold{fill:#554225;stroke:#edc27b}
+  .grid{stroke:#edc27b}
+  .lens{fill:#edc27b}
+}
+  </style>
+  <rect class="head" x="8" y="5" width="864" height="40" rx="5"/>
+  <g class="title" text-anchor="middle">
+    <text x="144" y="32">核心芯片或器件</text>
+    <text x="440" y="32">模组或板卡</text>
+    <text x="736" y="32">整机</text>
+  </g>
+  <path class="rule" d="M9 184H871 M9 323H871"/>
+  <path class="arrow" d="M250 100H322L313 93 M322 100L313 107 M555 100H623L614 93 M623 100L614 107
+    M250 239H322L313 232 M322 239L313 246 M555 239H623L614 232 M623 239L614 246
+    M250 378H322L313 371 M322 378L313 385 M555 378H623L614 371 M623 378L614 385"/>
+
+  <!-- GPU package, accelerator card, rack server -->
+  <g transform="translate(144 100)">
+    <path class="pin" d="M-30 -38V38 M-20 -38V38 M-10 -38V38 M0 -38V38 M10 -38V38 M20 -38V38 M30 -38V38 M-46 -20H46 M-46 -10H46 M-46 0H46 M-46 10H46 M-46 20H46"/>
+    <rect class="blue" x="-38" y="-30" width="76" height="60" rx="4"/>
+    <rect class="chip" x="-23" y="-19" width="46" height="38" rx="3"/>
+    <path class="blue" d="M-14 0H14 M0 -11V11"/>
+  </g>
+  <g transform="translate(440 100)">
+    <path class="gold" d="M-59 24V34H-35V30H-29V34H43V24Z"/>
+    <path class="grid" d="M-54 28V34 M-48 28V34 M-42 28V34 M-23 28V34 M-17 28V34 M-11 28V34 M-5 28V34 M1 28V34 M7 28V34 M13 28V34 M19 28V34 M25 28V34 M31 28V34 M37 28V34"/>
+    <rect class="blue" x="-77" y="-32" width="159" height="59" rx="4"/>
+    <path class="case" d="M-91 -37H-77V34H-83V-31H-91Z"/>
+    <rect class="face" x="-33" y="-23" width="48" height="41" rx="3"/>
+    <rect class="chip" x="-25" y="-16" width="32" height="27" rx="2"/>
+    <path class="dark" d="M-67 -22H-45V-11H-67Z M-67 -7H-45V4H-67Z M-67 8H-45V19H-67Z M26 -22H48V-11H26Z M26 -7H48V4H26Z M26 8H48V19H26Z"/>
+    <path class="vent" d="M58 -21V17 M64 -21V17 M70 -21V17"/>
+  </g>
+  <g transform="translate(736 100)">
+    <path class="case" d="M-94 -13L-63 -32H95L74 -13Z"/>
+    <path class="side" d="M74 -13L95 -32V12L74 31Z"/>
+    <rect class="case" x="-94" y="-13" width="168" height="44" rx="3"/>
+    <path class="dark" d="M-85 -6H-56V6H-85Z M-51 -6H-22V6H-51Z M-17 -6H12V6H-17Z M-85 11H-56V23H-85Z M-51 11H-22V23H-51Z M-17 11H12V23H-17Z"/>
+    <path class="vent" d="M21 -5V23 M27 -5V23 M33 -5V23 M39 -5V23 M45 -5V23"/>
+    <circle class="blue" cx="59" cy="3" r="5"/>
+    <circle class="green" cx="59" cy="18" r="3"/>
+  </g>
+
+  <!-- Detector array, infrared core and handheld imager -->
+  <g transform="translate(144 239)">
+    <rect class="case" x="-49" y="-32" width="98" height="64" rx="4"/>
+    <rect class="gold" x="-40" y="-24" width="80" height="48"/>
+    <path class="grid" d="M-32 -24V24 M-24 -24V24 M-16 -24V24 M-8 -24V24 M0 -24V24 M8 -24V24 M16 -24V24 M24 -24V24 M32 -24V24 M-40 -16H40 M-40 -8H40 M-40 0H40 M-40 8H40 M-40 16H40"/>
+  </g>
+  <g transform="translate(440 239)">
+    <path class="side" d="M11 -21L53 -37V21L11 37Z"/>
+    <path class="case" d="M-52 -22L-12 -38H53L11 -22Z"/>
+    <path class="grid" d="M25 -24V29 M35 -28V25 M45 -32V21"/>
+    <rect class="case" x="-52" y="-23" width="65" height="60" rx="4"/>
+    <circle class="face" cx="-20" cy="7" r="24"/>
+    <rect class="gold" x="-36" y="-5" width="32" height="24"/>
+    <path class="grid" d="M-28 -5V19 M-20 -5V19 M-12 -5V19 M-36 3H-4 M-36 11H-4"/>
+    <circle class="dark" cx="-45" cy="-16" r="2.5"/>
+    <circle class="dark" cx="6" cy="30" r="2.5"/>
+  </g>
+  <g transform="translate(736 239)">
+    <path class="side" d="M-6 6H23L12 40H-17Z"/>
+    <path class="case" d="M-34 -39H44Q51 -39 51 -32V4Q51 12 43 12H-34Z"/>
+    <rect class="gold" x="-47" y="-34" width="19" height="41" rx="3"/>
+    <rect class="dark" x="-55" y="-30" width="11" height="33" rx="2"/>
+    <path class="vent" d="M-18 -26H3 M-18 -19H3 M-18 -12H3"/>
+    <rect class="face" x="14" y="-31" width="29" height="34" rx="3"/>
+    <circle class="lens" cx="28" cy="-14" r="8"/>
+  </g>
+
+  <!-- Silicon photonics die, pluggable optical module and switch -->
+  <g transform="translate(144 378)">
+    <rect class="teal" x="-57" y="-29" width="114" height="58" rx="4"/>
+    <path class="guide" d="M-56 1H-37C-25 1 -28 -10 -19 -10H19C28 -10 25 1 37 1H56 M-37 1C-25 1 -28 12 -19 12H19C28 12 25 1 37 1"/>
+    <path class="chip" d="M-18 -21H18V-16H-18Z M-18 -5H18V0H-18Z"/>
+  </g>
+  <g transform="translate(440 378)">
+    <rect class="gold" x="-88" y="-8" width="24" height="26"/>
+    <path class="grid" d="M-88 -3H-71 M-88 3H-71 M-88 9H-71 M-88 15H-71"/>
+    <path class="case" d="M-71 -15L-48 -30H78L60 -15Z"/>
+    <path class="side" d="M60 -15L78 -30V10L60 25Z"/>
+    <rect class="case" x="-71" y="-15" width="132" height="40" rx="2"/>
+    <rect class="teal" x="-51" y="-6" width="74" height="22" rx="2"/>
+    <path class="vent" d="M32 -6V16 M39 -6V16 M46 -6V16"/>
+    <path class="guide" d="M62 -11L90 -3V32L61 24"/>
+  </g>
+  <g transform="translate(736 378)">
+    <path class="case" d="M-94 -10L-63 -29H95L74 -10Z"/>
+    <path class="side" d="M74 -10L95 -29V11L74 30Z"/>
+    <rect class="case" x="-94" y="-10" width="168" height="40" rx="3"/>
+    <path class="dark" d="M-85 -3H-65V8H-85Z M-60 -3H-40V8H-60Z M-35 -3H-15V8H-35Z M-10 -3H10V8H-10Z M15 -3H35V8H15Z M40 -3H60V8H40Z M-85 12H-65V23H-85Z M-60 12H-40V23H-60Z M-35 12H-15V23H-35Z M-10 12H10V23H-10Z M15 12H35V23H15Z M40 12H60V23H40Z"/>
+    <path class="teal" d="M-35 12H-15L-32 28H-52Z"/>
+    <path class="guide" d="M-42 29Q-52 43 -85 42"/>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="144" y="166">GPU 芯片</text>
+    <text x="440" y="166">GPU 加速卡</text>
+    <text x="736" y="166">AI 服务器</text>
+    <text x="144" y="305">红外焦平面阵列</text>
+    <text x="440" y="305">红外机芯</text>
+    <text x="736" y="305">红外热像仪</text>
+    <text x="144" y="444">硅光芯片</text>
+    <text x="440" y="444">高速光模块</text>
+    <text x="736" y="444">数据中心交换机</text>
+  </g>
+</svg>

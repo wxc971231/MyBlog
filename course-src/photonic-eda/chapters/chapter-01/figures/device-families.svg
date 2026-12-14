@@ -1,0 +1,112 @@
+<svg viewBox="0 0 874 516" role="img" aria-label="常见电子器件和光器件的分类、代表器件与关键材料" xmlns="http://www.w3.org/2000/svg">
+  <title>常见电子器件和光器件的分类、代表器件与关键材料</title>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;fill:#172437}
+.header{font-size:16px;fill:#526174;font-weight:650}
+.bold{font-weight:650}
+.note{font-size:16px;fill:#0b645c}
+.branch{stroke:#6e92bc;fill:none;stroke-width:1.6}
+.group{fill:#eaf1fb;stroke:#1f5ca8;stroke-width:1.4}
+.family{fill:#f3f7fd;stroke:#93b0d4;stroke-width:1}
+.example{fill:#f6f8fb;stroke:#bdc9da;stroke-width:1}
+.material{fill:#e4f2ef}
+@media(prefers-color-scheme:dark){
+ svg{background:#1a2431}
+ text{fill:#e2eaf4}
+ .header{fill:#aebbc9}
+ .note{fill:#7cd7c8}
+ .branch{stroke:#8bbcff}
+ .group{fill:#22364f;stroke:#8bbcff}
+ .family{fill:#213043;stroke:#6488b4}
+ .example{fill:#253141;stroke:#536981}
+ .material{fill:#1e3c3a}
+}
+</style>
+  <text x="131" y="28" text-anchor="middle" class="header">器件领域与分组</text>
+  <text x="336" y="28" text-anchor="middle" class="header">器件家族</text>
+  <text x="530" y="28" text-anchor="middle" class="header">代表器件</text>
+  <text x="752" y="28" text-anchor="middle" class="header">常用材料举例</text>
+  <rect class="group" x="12" y="44" width="232" height="84" rx="6"/>
+  <text x="128" y="92" text-anchor="middle" class="bold">电子器件</text>
+  <rect class="group" x="12" y="143" width="94" height="364" rx="6"/>
+  <text x="59" y="331" text-anchor="middle" class="bold">光器件</text>
+  <path class="branch" d="M106 325H119 M119 229V421 M119 229H132 M119 421H132"/>
+  <rect class="group" x="132" y="141" width="112" height="176" rx="6"/>
+  <text x="188" y="235" text-anchor="middle" class="bold">有源光器件</text>
+  <rect class="group" x="132" y="333" width="112" height="176" rx="6"/>
+  <text x="188" y="427" text-anchor="middle" class="bold">无源光器件</text>
+  <path class="branch" d="M244 86H259 M259 63V109 M259 63H274 M259 109H274"/>
+  <path class="branch" d="M398 63H426"/>
+  <rect class="family" x="274" y="44" width="124" height="38" rx="6"/>
+  <text x="336" y="69" text-anchor="middle" class="bold">晶体管</text>
+  <rect class="example" x="426" y="44" width="200" height="38" rx="6"/>
+  <text x="526" y="69" text-anchor="middle">场效应晶体管</text>
+  <rect class="material" x="650" y="44" width="212" height="38" rx="6"/>
+  <text x="666" y="69" text-anchor="start" class="note">沟道用硅</text>
+  <path class="branch" d="M398 109H426"/>
+  <rect class="family" x="274" y="90" width="124" height="38" rx="6"/>
+  <text x="336" y="115" text-anchor="middle" class="bold">二极管</text>
+  <rect class="example" x="426" y="90" width="200" height="38" rx="6"/>
+  <text x="526" y="115" text-anchor="middle">整流二极管</text>
+  <rect class="material" x="650" y="90" width="212" height="38" rx="6"/>
+  <text x="666" y="115" text-anchor="start" class="note">硅</text>
+  <path class="branch" d="M244 229H259 M259 160V298 M259 160H274 M259 206H274 M259 252H274 M259 298H274"/>
+  <path class="branch" d="M398 160H426"/>
+  <rect class="family" x="274" y="141" width="124" height="38" rx="6"/>
+  <text x="336" y="166" text-anchor="middle" class="bold">光源</text>
+  <rect class="example" x="426" y="141" width="200" height="38" rx="6"/>
+  <text x="526" y="166" text-anchor="middle">半导体激光器</text>
+  <rect class="material" x="650" y="141" width="212" height="38" rx="6"/>
+  <text x="666" y="166" text-anchor="start" class="note">磷化铟基、砷化镓基</text>
+  <path class="branch" d="M398 206H426"/>
+  <rect class="family" x="274" y="187" width="124" height="38" rx="6"/>
+  <text x="336" y="212" text-anchor="middle" class="bold">光调制器</text>
+  <rect class="example" x="426" y="187" width="200" height="38" rx="6"/>
+  <text x="526" y="212" text-anchor="middle">电光调制器</text>
+  <rect class="material" x="650" y="187" width="212" height="38" rx="6"/>
+  <text x="666" y="212" text-anchor="start" class="note">硅、铌酸锂</text>
+  <path class="branch" d="M398 252H426"/>
+  <rect class="family" x="274" y="233" width="124" height="38" rx="6"/>
+  <text x="336" y="258" text-anchor="middle" class="bold">光探测器</text>
+  <rect class="example" x="426" y="233" width="200" height="38" rx="6"/>
+  <text x="526" y="258" text-anchor="middle">光电二极管</text>
+  <rect class="material" x="650" y="233" width="212" height="38" rx="6"/>
+  <text x="666" y="258" text-anchor="start" class="note">吸收层用硅、锗等</text>
+  <path class="branch" d="M398 298H426"/>
+  <rect class="family" x="274" y="279" width="124" height="38" rx="6"/>
+  <text x="336" y="304" text-anchor="middle" class="bold">光放大器</text>
+  <rect class="example" x="426" y="279" width="200" height="38" rx="6"/>
+  <text x="526" y="304" text-anchor="middle">半导体光放大器</text>
+  <rect class="material" x="650" y="279" width="212" height="38" rx="6"/>
+  <text x="666" y="304" text-anchor="start" class="note">磷化铟基</text>
+  <path class="branch" d="M244 421H259 M259 352V490 M259 352H274 M259 398H274 M259 444H274 M259 490H274"/>
+  <path class="branch" d="M398 352H426"/>
+  <rect class="family" x="274" y="333" width="124" height="38" rx="6"/>
+  <text x="336" y="358" text-anchor="middle" class="bold">光波导</text>
+  <rect class="example" x="426" y="333" width="200" height="38" rx="6"/>
+  <text x="526" y="358" text-anchor="middle">条形波导</text>
+  <rect class="material" x="650" y="333" width="212" height="38" rx="6"/>
+  <text x="666" y="358" text-anchor="start" class="note">芯层用硅、氮化硅</text>
+  <path class="branch" d="M398 398H426"/>
+  <rect class="family" x="274" y="379" width="124" height="38" rx="6"/>
+  <text x="336" y="404" text-anchor="middle" class="bold">分束器</text>
+  <rect class="example" x="426" y="379" width="200" height="38" rx="6"/>
+  <text x="526" y="404" text-anchor="middle">Y 形分束器</text>
+  <rect class="material" x="650" y="379" width="212" height="38" rx="6"/>
+  <text x="666" y="404" text-anchor="start" class="note">硅、氮化硅</text>
+  <path class="branch" d="M398 444H426"/>
+  <rect class="family" x="274" y="425" width="124" height="38" rx="6"/>
+  <text x="336" y="450" text-anchor="middle" class="bold">耦合器</text>
+  <rect class="example" x="426" y="425" width="200" height="38" rx="6"/>
+  <text x="526" y="450" text-anchor="middle">光栅耦合器</text>
+  <rect class="material" x="650" y="425" width="212" height="38" rx="6"/>
+  <text x="666" y="450" text-anchor="start" class="note">硅、氮化硅</text>
+  <path class="branch" d="M398 490H426"/>
+  <rect class="family" x="274" y="471" width="124" height="38" rx="6"/>
+  <text x="336" y="496" text-anchor="middle" class="bold">滤波器</text>
+  <rect class="example" x="426" y="471" width="200" height="38" rx="6"/>
+  <text x="526" y="496" text-anchor="middle">微环滤波器</text>
+  <rect class="material" x="650" y="471" width="212" height="38" rx="6"/>
+  <text x="666" y="496" text-anchor="start" class="note">硅、氮化硅</text>
+</svg>

@@ -4,9 +4,9 @@
   "number": 1,
   "part": 1,
   "title": "半导体产业全景",
-  "summary": "建立从材料到整机的 6 级物理层级、功能/材料/工艺平台三维分类、产业链分工、设计制造闭环与三类产品同轴对比，落脚到 AI 工程切入前提与对接清单。",
-  "contentVersion": 5,
-  "updatedAt": "2026-12-09",
+  "summary": "从光模块的损耗问题出发，认识从材料到整机的六个层级、产品分类与产业分工。对比 GPU、红外焦平面和硅光芯片的设计制造流程，明确 AI 项目需要的数据和验证条件。",
+  "contentVersion": 26,
+  "updatedAt": "2026-12-14",
   "keywords": [
     "半导体产业",
     "光电行业",
@@ -25,7 +25,7 @@
       "category": "物理层级与芯片载体",
       "name": "器件",
       "english": "Device",
-      "definition": "将半导体或光子材料加工成特定微纳结构并实现单一物理功能的实体单元。",
+      "definition": "把材料加工成特定结构后得到的功能单元。单段波导能导光，几段波导也能组合成一个分束器。",
       "anchor": "materials-and-devices"
     },
     {
@@ -33,7 +33,7 @@
       "category": "物理层级与芯片载体",
       "name": "芯片",
       "english": "Chip",
-      "definition": "承载单个分立器件或大规模集成电路的物理载体。",
+      "definition": "在一小块基片上制成的器件或电路。一颗芯片可以只含一个激光器，也可以集成大量晶体管。",
       "anchor": "wafer-die-package"
     },
     {
@@ -42,10 +42,11 @@
       "name": "集成电路",
       "english": "Integrated Circuit",
       "aliases": [
-        "IC"
+        "IC",
+        "电子集成电路"
       ],
-      "definition": "将大量电子器件与金属互连制造在同一半导体基片上的电路载体。",
-      "anchor": "wafer-die-package"
+      "definition": "在同一块半导体基片上制造多个电子器件并用导线连接起来形成的电路。",
+      "anchor": "device-integration"
     },
     {
       "id": "pic",
@@ -56,16 +57,16 @@
         "PIC",
         "光子集成芯片"
       ],
-      "definition": "将波导、调制器、耦合器、探测器等光子器件通过单片或异质/混合集成组合起来的光子芯片。",
-      "anchor": "wafer-die-package"
+      "definition": "在芯片上用波导连接多个光子器件形成的光路。例如，硅光发射芯片上的调制器通过波导把光送到耦合器。",
+      "anchor": "device-integration"
     },
     {
       "id": "wafer",
       "category": "物理层级与芯片载体",
       "name": "晶圆",
       "english": "Wafer",
-      "definition": "用于批量微纳加工的精密抛光圆片基片。",
-      "anchor": "wafer-die-package"
+      "definition": "用于批量制造芯片的圆形薄片，常用材料是单晶硅。一片晶圆上可以同时加工许多颗芯片。",
+      "anchor": "wafer-to-package"
     },
     {
       "id": "die",
@@ -75,35 +76,100 @@
       "aliases": [
         "裸片"
       ],
-      "definition": "从加工完成的晶圆上划片切割得到的独立未封装芯片单元。",
-      "anchor": "wafer-die-package"
+      "definition": "从加工完成的晶圆上切下、尚未封装的单颗芯片，也叫裸片。",
+      "anchor": "wafer-to-package"
     },
     {
       "id": "chiplet",
       "category": "物理层级与芯片载体",
       "name": "芯粒",
       "english": "Chiplet",
-      "definition": "面向多芯片异构封装、按功能模块化拆分制造的裸芯片单元。",
-      "anchor": "wafer-die-package"
+      "definition": "为多芯片封装设计、能与其他裸片协同工作的裸片。例如，一颗处理器可由计算芯粒和输入输出芯粒组成。",
+      "anchor": "wafer-to-package"
     },
     {
       "id": "package",
       "category": "物理层级与芯片载体",
       "name": "封装",
       "english": "Package",
-      "definition": "为裸芯片提供机械保护、电/光互连、散热及气密或低温环境控制的外壳与接口结构。",
-      "anchor": "wafer-die-package"
+      "definition": "保护裸片、帮助散热并提供对外连接的结构，也指形成这种结构的过程。光电芯片的封装还可能需要对准光纤或设置透光窗口。",
+      "anchor": "wafer-to-package"
     },
     {
-      "id": "optical-waveguide",
+      "id": "module",
       "category": "物理层级与芯片载体",
-      "name": "光波导",
-      "english": "Optical Waveguide",
+      "name": "模组",
+      "english": "Module",
+      "definition": "把多个器件组合起来、通过约定的接口为其他设备提供特定功能的部件，也叫模块。例如，光模块通过电接口连接交换机，通过光接口连接光纤。",
+      "anchor": "module-board-system"
+    },
+    {
+      "id": "board",
+      "category": "物理层级与芯片载体",
+      "name": "板卡",
+      "english": "Board",
+      "definition": "将芯片和其他元件安装在一块电路板上，通过连接器或插槽接入设备的硬件组件。例如，GPU 加速卡通过插槽与服务器相连。",
+      "anchor": "module-board-system"
+    },
+    {
+      "id": "equipment",
+      "category": "物理层级与芯片载体",
+      "name": "整机",
+      "english": "Equipment",
+      "definition": "将多个部件装配在一起，具备独立完成预定任务所需功能的完整设备。例如，手持红外热像仪能采集、处理和显示红外图像。",
+      "anchor": "module-board-system"
+    },
+    {
+      "id": "system",
+      "category": "物理层级与芯片载体",
+      "name": "系统",
+      "english": "System",
+      "definition": "多个相互连接的部件或设备按一定方式协同工作、共同完成一项任务的整体。例如，计算集群通过网络和调度软件协调多台服务器。",
+      "anchor": "module-board-system"
+    },
+    {
+      "id": "hbm",
+      "category": "物理层级与芯片载体",
+      "name": "高带宽存储器",
+      "english": "High Bandwidth Memory",
       "aliases": [
-        "波导"
+        "HBM",
+        "高带宽显存"
       ],
-      "definition": "利用芯层与包层的折射率差将光束缚并沿指定微米级路径传输的光子芯片基础结构。",
-      "anchor": "materials-and-devices"
+      "definition": "把多层存储裸片堆叠起来，并通过大量并行连接与处理器交换数据的存储器。用于 GPU 时，它承担显存的角色。",
+      "anchor": "case-gpu"
+    },
+    {
+      "id": "interposer",
+      "category": "物理层级与芯片载体",
+      "name": "硅中介层",
+      "english": "Silicon Interposer",
+      "definition": "位于裸片与封装基板之间、带有细密布线的硅片，可以在一块封装内连接计算裸片和显存等部件。",
+      "anchor": "case-gpu"
+    },
+    {
+      "id": "packaging-2-5d",
+      "category": "物理层级与芯片载体",
+      "name": "2.5D 封装",
+      "english": "2.5D Packaging",
+      "definition": "将多颗裸片或裸片堆栈并排放置，利用中介层或局部互连桥等结构实现高密度连接的封装方式。",
+      "anchor": "case-gpu"
+    },
+    {
+      "id": "indium-bump",
+      "category": "物理层级与芯片载体",
+      "name": "铟凸点",
+      "english": "Indium Bump",
+      "definition": "用金属铟制成的微小突起。两颗裸片对准并压合后，凸点在对应的焊盘之间形成电连接。",
+      "anchor": "case-ir-fpa"
+    },
+    {
+      "id": "dewar",
+      "category": "物理层级与芯片载体",
+      "name": "杜瓦",
+      "english": "Dewar",
+      "definition": "利用真空隔热的容器。制冷型红外探测器装在带有透光窗口的杜瓦内，制冷机负责降温，杜瓦减少外界传入的热量。",
+      "anchor": "case-ir-fpa"
     },
     {
       "id": "mems",
@@ -113,23 +179,39 @@
       "aliases": [
         "MEMS"
       ],
-      "definition": "采用半导体微纳加工工艺制造的微米级机械与电子集成器件，广泛用于物理传感、非制冷红外热探测与微振镜。",
-      "anchor": "product-functions"
+      "definition": "把微型机械结构与电子器件结合起来，用于感知物理量或执行动作的系统。例如，微型振镜能在电信号控制下转动，改变光束方向。",
+      "anchor": "platform-capabilities"
     },
     {
       "id": "semiconductor",
       "category": "物理基础与材料",
       "name": "半导体",
       "english": "Semiconductor",
-      "definition": "电学与光学性质可通过组分、掺杂、电场、温度和光照精准调控的材料类别。",
-      "anchor": "materials-and-devices"
+      "definition": "导电能力介于导体和绝缘体之间的材料。工程师可以通过掺杂、施加电场或照光改变它的导电能力。",
+      "anchor": "material-properties"
+    },
+    {
+      "id": "elemental-semiconductor",
+      "category": "物理基础与材料",
+      "name": "元素半导体",
+      "english": "Elemental Semiconductor",
+      "definition": "由单一化学元素构成的半导体，例如硅和锗。分类时看主体材料，制造晶体管时掺入少量其他元素不会改变这个归类。",
+      "anchor": "semiconductor-families"
+    },
+    {
+      "id": "compound-semiconductor",
+      "category": "物理基础与材料",
+      "name": "化合物半导体",
+      "english": "Compound Semiconductor",
+      "definition": "由两种或更多种元素形成的半导体化合物。行业常用组成元素的传统族号命名材料家族，例如磷化铟属于 III-V 族。",
+      "anchor": "semiconductor-families"
     },
     {
       "id": "substrate",
       "category": "物理基础与材料",
       "name": "衬底",
       "english": "Substrate",
-      "definition": "为后续晶体生长与微纳加工提供机械支撑和晶格基础的单晶圆片基片。",
+      "definition": "用于承托器件或生长薄膜的基础材料。在晶体生长中，衬底上原子的排列还会影响新晶体层的排列方式。",
       "anchor": "upstream-and-roles"
     },
     {
@@ -140,8 +222,8 @@
       "aliases": [
         "SOI"
       ],
-      "definition": "在硅衬底与顶层薄硅之间夹有一层二氧化硅绝缘层的复合晶圆结构，利用折射率差束缚光场，是硅光芯片的主流衬底。",
-      "anchor": "technology-platforms"
+      "definition": "在顶层硅和硅衬底之间夹一层绝缘材料的晶圆结构。在硅光芯片中，这层绝缘材料通常是二氧化硅，有助于把光限制在顶层硅波导中。",
+      "anchor": "platform-capabilities"
     },
     {
       "id": "epitaxy",
@@ -151,24 +233,32 @@
       "aliases": [
         "外延片"
       ],
-      "definition": "在单晶衬底表面按预定晶格取向逐层生长特定组分和厚度功能晶体薄膜的工艺（所得圆片称外延片）。",
+      "definition": "在晶体表面沿特定晶格方向生长新晶体层的工艺。长有这种晶体层的晶圆叫外延片。",
       "anchor": "upstream-and-roles"
+    },
+    {
+      "id": "photon",
+      "category": "物理基础与材料",
+      "name": "光子",
+      "english": "Photon",
+      "definition": "光与物质交换能量的基本单位。单个光子的能量由光的频率决定，真空波长越长，单个光子的能量越低。",
+      "anchor": "band-gap-and-wavelength"
     },
     {
       "id": "valence-band",
       "category": "物理基础与材料",
       "name": "价带",
       "english": "Valence Band",
-      "definition": "半导体中被束缚电子占据、不直接参与自由导电的最高能量带。",
-      "anchor": "material-systems"
+      "definition": "半导体中位于带隙下方、在低温下通常被电子占满的能带。带间光吸收时，电子从这里跃迁到导带。",
+      "anchor": "band-gap-and-wavelength"
     },
     {
       "id": "conduction-band",
       "category": "物理基础与材料",
       "name": "导带",
       "english": "Conduction Band",
-      "definition": "高于价带、电子进入后可自由移动导电的最低能量带。",
-      "anchor": "material-systems"
+      "definition": "位于带隙上方的能带，进入其中的电子能在电场作用下移动并参与导电。",
+      "anchor": "band-gap-and-wavelength"
     },
     {
       "id": "band-gap",
@@ -180,7 +270,23 @@
         "Eg"
       ],
       "definition": "导带底与价带顶之间的能量差，决定材料发生带间光吸收的能量门槛。",
-      "anchor": "material-systems"
+      "anchor": "band-gap-and-wavelength"
+    },
+    {
+      "id": "direct-band-gap",
+      "category": "物理基础与材料",
+      "name": "直接带隙",
+      "english": "Direct Band Gap",
+      "definition": "导带底与价带顶对应的电子晶体动量相同。电子在这两个能级之间跃迁时，可以直接吸收或发射光子。磷化铟是直接带隙材料。",
+      "anchor": "band-gap-and-wavelength"
+    },
+    {
+      "id": "indirect-band-gap",
+      "category": "物理基础与材料",
+      "name": "间接带隙",
+      "english": "Indirect Band Gap",
+      "definition": "导带底与价带顶对应的电子晶体动量不同。在这两处之间发生光学跃迁时，还需要晶格振动等过程配合。硅因此很难高效发光。",
+      "anchor": "band-gap-and-wavelength"
     },
     {
       "id": "interband-absorption",
@@ -191,31 +297,82 @@
         "带间吸收",
         "常规带间光吸收"
       ],
-      "definition": "半导体吸收能量不低于带隙的光子，将价带电子激发至导带并产生光电流的过程，是光电探测器感光的物理基础。",
-      "anchor": "material-systems"
+      "definition": "半导体吸收光子，使电子从价带跃迁到导带的过程。光电二极管收集产生的电荷后，电路中才会形成光电流。",
+      "anchor": "band-gap-and-wavelength"
+    },
+    {
+      "id": "cutoff-wavelength",
+      "category": "物理基础与材料",
+      "name": "截止波长",
+      "english": "Cutoff Wavelength",
+      "definition": "探测器的响应在长波端降到规定水平时对应的波长。对依靠带间吸收的探测器，可用材料带隙估算这个边界。比较实测值时要核对工作温度和响应判据。",
+      "anchor": "band-gap-and-wavelength"
+    },
+    {
+      "id": "type-ii-superlattice",
+      "category": "物理基础与材料",
+      "name": "二类超晶格",
+      "english": "Type-II Superlattice",
+      "definition": "由不同半导体薄层周期性交替堆叠形成的结构。“二类”指电子和空穴倾向于分布在不同材料层中。改变各层厚度可以调节有效带隙，从而选择红外探测波段。",
+      "anchor": "band-gap-and-wavelength"
     },
     {
       "id": "electroluminescence",
       "category": "物理基础与材料",
       "name": "电致发光",
       "english": "Electroluminescence",
-      "definition": "向半导体通电注入载流子，电子从导带回落到价带并将能量以光子形式释放的过程，是 LED 与半导体激光器的发光基础。",
-      "anchor": "material-systems"
+      "definition": "材料受到电激发后发光的现象。发光二极管和半导体激光器都利用了这一现象。",
+      "anchor": "band-gap-and-wavelength"
+    },
+    {
+      "id": "decibel",
+      "category": "物理基础与材料",
+      "name": "分贝",
+      "english": "Decibel",
+      "aliases": [
+        "dB"
+      ],
+      "definition": "用对数表示两个量之比的单位。以正数表示光功率损耗时，损耗等于输入功率与输出功率之比的常用对数乘以 10。功率减半约对应 3 dB 损耗。",
+      "anchor": "ai-engineering-coordinates"
+    },
+    {
+      "id": "modulation-bandwidth",
+      "category": "物理基础与材料",
+      "name": "调制带宽",
+      "english": "Modulation Bandwidth",
+      "definition": "调制器能有效跟随驱动信号变化的频率范围。带宽越大，越能跟上快速变化的信号，实际数据速率还取决于信号编码等因素。",
+      "anchor": "product-functions"
+    },
+    {
+      "id": "insertion-loss",
+      "category": "物理基础与材料",
+      "name": "插入损耗",
+      "english": "Insertion Loss",
+      "definition": "将器件接入光路后，与接入前相比，接收端光功率降低的程度，通常用分贝表示。比较时要保持光源和测量条件一致。",
+      "anchor": "product-functions"
+    },
+    {
+      "id": "responsivity",
+      "category": "物理基础与材料",
+      "name": "响应度",
+      "english": "Responsivity",
+      "definition": "探测器的输出信号与入射光功率之比。对光电二极管，常用每瓦入射光产生多少安培光电流来表示。",
+      "anchor": "product-functions"
     },
     {
       "id": "dark-current",
       "category": "物理基础与材料",
       "name": "暗电流",
       "english": "Dark Current",
-      "definition": "在规定温度与偏压下，光电探测器无光照时仍流过的电流；暗电流过大会挤占动态范围，其随机涨落会产生散粒噪声，直接限制探测灵敏度。",
-      "anchor": "division-watershed"
+      "definition": "光电探测器在没有光照时仍流过的电流。暗电流的随机波动会干扰微弱光信号的探测，比较暗电流时要看温度和外加电压是否一致。",
+      "anchor": "case-ir-fpa"
     },
     {
       "id": "fabless",
       "category": "产业分工与经营模式",
       "name": "无晶圆厂设计模式",
       "english": "Fabless",
-      "definition": "专注芯片架构与电路设计、将晶圆制造与封测委外给代工厂和封测厂的经营模式。",
+      "definition": "企业专注芯片设计，不自建晶圆厂，将晶圆制造委托给代工厂的经营模式。封装和测试也常交给专业厂商。",
       "anchor": "upstream-and-roles"
     },
     {
@@ -226,7 +383,7 @@
       "aliases": [
         "晶圆代工厂"
       ],
-      "definition": "对外提供晶圆制造服务、工艺平台与 PDK 的企业或业务模式。",
+      "definition": "按客户的芯片设计加工晶圆的业务，也指提供这项服务的企业。一家代工企业可以运营多座晶圆厂。",
       "anchor": "upstream-and-roles"
     },
     {
@@ -237,7 +394,7 @@
       "aliases": [
         "Fabrication Facility"
       ],
-      "definition": "物理层面的晶圆制造设施，既可归属 Foundry，也可归属自产自销的 IDM。",
+      "definition": "在晶圆上加工器件和互连线路的实体工厂。它可以生产自家设计的芯片，也可以替客户代工。",
       "anchor": "upstream-and-roles"
     },
     {
@@ -248,7 +405,7 @@
       "aliases": [
         "Outsourced Semiconductor Assembly and Test"
       ],
-      "definition": "专门承接晶圆切割、芯片互连、封装与成品测试的外部服务企业。",
+      "definition": "为其他公司提供芯片封装和测试服务的独立企业，可承接晶圆测试、切割、封装和成品测试。",
       "anchor": "upstream-and-roles"
     },
     {
@@ -259,7 +416,7 @@
       "aliases": [
         "Integrated Device Manufacturer"
       ],
-      "definition": "同时承担芯片设计与自有晶圆制造并销售自有产品的半导体企业。",
+      "definition": "自行设计芯片、拥有晶圆制造能力并销售自有芯片产品的企业。",
       "anchor": "upstream-and-roles"
     },
     {
@@ -267,7 +424,7 @@
       "category": "产业分工与经营模式",
       "name": "轻晶圆厂模式",
       "english": "Fab-lite",
-      "definition": "IDM 保留核心特色制造线、将部分非核心晶圆制造或封测环节外包的混合经营策略。",
+      "definition": "企业保留自有晶圆厂，同时将部分晶圆制造任务交给代工厂的经营模式。",
       "anchor": "upstream-and-roles"
     },
     {
@@ -278,7 +435,7 @@
       "aliases": [
         "MPW"
       ],
-      "definition": "将多家设计方的不同芯片版图拼在同一片晶圆上流片以分摊掩模与制造成本的服务。",
+      "definition": "把多个项目的芯片版图排在同一片晶圆上一起制造的方式。各项目可以分摊掩模和加工费用，降低少量试制的成本。",
       "anchor": "division-watershed"
     },
     {
@@ -286,48 +443,48 @@
       "category": "制造工艺与产线体系",
       "name": "工艺配方",
       "english": "Recipe",
-      "definition": "机台执行单道加工动作时输入的温度、气体流量、腔室压力与时间等参数集合。",
-      "anchor": "wafer-fabrication-basics"
+      "definition": "设备执行一道加工步骤时采用的一组参数。例如，刻蚀配方会规定气体流量、腔室压力和刻蚀时间。",
+      "anchor": "wafer-traceability"
     },
     {
       "id": "process-flow",
       "category": "制造工艺与产线体系",
       "name": "工艺流程",
       "english": "Process Flow",
-      "definition": "按顺序串联起整颗芯片制造所需的全部工艺步骤与条件。",
-      "anchor": "wafer-fabrication-basics"
+      "definition": "制造芯片所需的各道加工步骤及其先后顺序。流程规定先做什么、后做什么，配方规定每一步怎么做。",
+      "anchor": "wafer-traceability"
     },
     {
       "id": "production-line",
       "category": "制造工艺与产线体系",
       "name": "工艺线",
       "english": "Production Line",
-      "definition": "承载特定芯片制造工艺流程的实体机台集群与产线组织。",
-      "anchor": "wafer-fabrication-basics"
+      "definition": "为执行一套制造流程而组织起来的生产设备和配套设施。晶圆在不同设备之间流转，依次完成各道工序。",
+      "anchor": "platform-capabilities"
     },
     {
       "id": "technology-platform",
       "category": "制造工艺与产线体系",
       "name": "工艺平台",
       "english": "Technology Platform",
-      "definition": "围绕材料衬底、器件结构、工艺流程、设备窗口、设计规则和标定模型建立的完整制造技术体系。",
-      "anchor": "technology-platforms"
+      "definition": "经过验证、可供不同芯片共用的一套制造技术。平台规定可用的材料、器件结构和设计规则，平台方通过 PDK 把设计所需的规则和模型交给设计团队。",
+      "anchor": "platform-capabilities"
     },
     {
       "id": "process-model",
       "category": "制造工艺与产线体系",
       "name": "工艺模型",
       "english": "Process Model",
-      "definition": "用数学方程预测给定工艺配方下所形成几何形貌、掺杂分布等物理结果的仿真模型。",
-      "anchor": "wafer-fabrication-basics"
+      "definition": "根据加工条件预测加工结果的数学模型。例如，输入刻蚀时间和气体流量，模型可以估算刻蚀深度。",
+      "anchor": "wafer-traceability"
     },
     {
       "id": "process-node",
       "category": "制造工艺与产线体系",
       "name": "制程节点",
       "english": "Process Node",
-      "definition": "标识电子 CMOS 工艺技术代际的名称，现代节点名称不再直接等同于某条晶体管几何尺寸。",
-      "anchor": "technology-platforms"
+      "definition": "区分芯片制造技术代际的名称。例如，“5 纳米”是工艺代号，不能直接当作晶体管某一部分的实际尺寸。",
+      "anchor": "wafer-vs-node"
     },
     {
       "id": "cmos",
@@ -337,8 +494,8 @@
       "aliases": [
         "CMOS"
       ],
-      "definition": "以硅基互补型晶体管为核心的主流集成电路制造工艺与电路架构，广泛用于 CPU、GPU 及红外读出电路（ROIC）。",
-      "anchor": "technology-platforms"
+      "definition": "把 N 型和 P 型两种场效应晶体管配合使用的电路技术，也指相应的制造工艺。“互补”指两种晶体管的开关条件相反。",
+      "anchor": "platform-capabilities"
     },
     {
       "id": "silicon-photonics",
@@ -349,8 +506,8 @@
         "硅光",
         "SiPh"
       ],
-      "definition": "基于硅基微纳加工（主要是 SOI 平台）在同一芯片上集成光波导、调制器、耦合器与探测器等光子器件的技术平台。",
-      "anchor": "technology-platforms"
+      "definition": "在硅基芯片上集成波导、调制器等器件来传输和处理光信号的技术。硅光芯片也可以用锗来探测光。",
+      "anchor": "platform-capabilities"
     },
     {
       "id": "cmp",
@@ -360,8 +517,8 @@
       "aliases": [
         "CMP"
       ],
-      "definition": "结合化学腐蚀与机械研磨对晶圆表面进行纳米级平坦化的关键晶圆制造工艺。",
-      "anchor": "wafer-fabrication-basics"
+      "definition": "同时利用化学反应和机械研磨去除晶圆表面的材料，使表面更平整的工艺。",
+      "anchor": "wafer-operations"
     },
     {
       "id": "tape-out",
@@ -371,16 +528,24 @@
       "aliases": [
         "流片"
       ],
-      "definition": "芯片版图通过物理验证签核后正式交付晶圆厂投入制造的关键节点。",
-      "anchor": "design-manufacturing-loop"
+      "definition": "设计团队完成验证并确认最终版图后，将版图数据正式交给晶圆厂的环节。",
+      "anchor": "layout-verification"
     },
     {
       "id": "yield",
       "category": "制造工艺与产线体系",
       "name": "良率",
       "english": "Yield",
-      "definition": "通过规定测试要求的合格芯片数占总制造芯片数的比例。",
+      "definition": "在指定制造或测试环节，合格品占该环节统计总数的比例。比较良率时要确认统计的是裸片还是封装后的成品。",
       "anchor": "wafer-die-package"
+    },
+    {
+      "id": "wafer-map",
+      "category": "制造工艺与产线体系",
+      "name": "晶圆测试图",
+      "english": "Wafer Map",
+      "definition": "按裸片在晶圆上的坐标排列测试结果的图。可以用颜色标出合格与失效的裸片，也可以查看某个性能指标从晶圆中心到边缘的分布。",
+      "anchor": "wafer-traceability"
     },
     {
       "id": "mes",
@@ -390,8 +555,8 @@
       "aliases": [
         "MES"
       ],
-      "definition": "管理晶圆厂工单排程、晶圆批次追溯与工艺路线执行的生产信息系统，负责记录生产过程而非预测器件物理结果。",
-      "anchor": "wafer-fabrication-basics"
+      "definition": "把生产工单落实到车间并记录执行情况的信息系统。通过它可以追溯某批晶圆经过哪些设备、完成了哪些工序。",
+      "anchor": "wafer-traceability"
     },
     {
       "id": "apc",
@@ -401,8 +566,8 @@
       "aliases": [
         "APC"
       ],
-      "definition": "结合在线量测与机台反馈，实时监控并微调工艺参数以稳定产线良率与一致性的控制系统。",
-      "anchor": "wafer-fabrication-basics"
+      "definition": "利用量测结果和设备数据调整工艺参数，使加工结果接近目标值的控制方法。例如，根据上一批晶圆的刻蚀深度修正下一批的刻蚀时间。",
+      "anchor": "wafer-traceability"
     },
     {
       "id": "eda",
@@ -413,7 +578,7 @@
         "EDA",
         "光电 EDA"
       ],
-      "definition": "借助计算机软件完成规模化芯片设计、仿真、优化与物理验证的技术体系。",
+      "definition": "用软件辅助完成电子电路和芯片设计、仿真、版图生成与验证的一类技术，也指相应的软件工具。",
       "anchor": "eda-and-pdk"
     },
     {
@@ -424,7 +589,7 @@
       "aliases": [
         "PDK"
       ],
-      "definition": "由晶圆代工厂或工艺平台方向设计端交付的数字接口包，整合器件库、紧凑模型、工艺层定义、参数化单元与 DRC/LVS 验证规则。",
+      "definition": "工艺平台方为设计团队提供的一套文件，包含器件库、仿真模型和版图规则等。设计团队用它选择器件、模拟电路或光路的性能、检查版图。",
       "anchor": "eda-and-pdk"
     },
     {
@@ -435,8 +600,8 @@
       "aliases": [
         "TCAD"
       ],
-      "definition": "基于偏微分方程模拟晶圆掺杂、刻蚀形貌及器件内部载流子输运与电光行为的底层物理仿真软件。",
-      "anchor": "eda-and-pdk"
+      "definition": "用物理模型在计算机上模拟半导体制造过程和器件行为的技术。例如，可以预测掺杂分布，再计算它对晶体管电流的影响。",
+      "anchor": "device-and-circuit-simulation"
     },
     {
       "id": "fdtd",
@@ -446,16 +611,32 @@
       "aliases": [
         "FDTD"
       ],
-      "definition": "在时间和空间网格上直接数值求解麦克斯韦方程组、模拟光波在微纳结构中传播与散射的主流光学电磁仿真方法。",
-      "anchor": "eda-and-pdk"
+      "definition": "把空间划成网格，按时间顺序一步步计算各处电场和磁场变化的数值方法。可用它模拟光在波导弯道处的传播和散射。",
+      "anchor": "device-and-circuit-simulation"
     },
     {
       "id": "compact-model",
       "category": "芯片设计与 EDA 验证",
       "name": "紧凑模型",
       "english": "Compact Model",
-      "definition": "结合底层物理仿真与流片实测数据、将单个器件外部端口响应降阶封装而成的低算力数学模型，用于上层电路与链路仿真。",
-      "anchor": "eda-and-pdk"
+      "definition": "用简化的数学关系描述器件输入与输出的模型。例如，波导的紧凑模型用损耗和相移描述光通过波导后的变化，可加快整条光路的仿真。",
+      "anchor": "device-and-circuit-simulation"
+    },
+    {
+      "id": "layout",
+      "category": "芯片设计与 EDA 验证",
+      "name": "版图",
+      "english": "Layout",
+      "definition": "用分层图形描述芯片上器件、连线及其相对位置的设计图。图形所在的层告诉制造方哪些区域要执行相应的加工操作。",
+      "anchor": "layout-verification"
+    },
+    {
+      "id": "netlist",
+      "category": "芯片设计与 EDA 验证",
+      "name": "网表",
+      "english": "Netlist",
+      "definition": "列出电路或光路中有哪些器件、各个端口怎样连接的文件。同一份网表可以对应多种几何布局。",
+      "anchor": "layout-verification"
     },
     {
       "id": "pcell",
@@ -465,8 +646,8 @@
       "aliases": [
         "PCell"
       ],
-      "definition": "PDK 中可按用户输入的尺寸参数自动生成符合工艺规则几何版图的标准化器件模板。",
-      "anchor": "eda-and-pdk"
+      "definition": "根据输入参数自动生成器件版图的模板。例如，修改波导宽度或弯曲半径后，工具会重新生成对应的图形。",
+      "anchor": "layout-verification"
     },
     {
       "id": "drc",
@@ -476,8 +657,8 @@
       "aliases": [
         "DRC"
       ],
-      "definition": "核对芯片版图几何尺寸是否满足工艺平台最小线宽、间距、弯曲半径等制造约束的验证步骤。",
-      "anchor": "eda-and-pdk"
+      "definition": "检查版图是否符合制造规则的步骤。例如，检查两条波导的间距是否小于工艺允许的最小值。",
+      "anchor": "layout-verification"
     },
     {
       "id": "lvs",
@@ -487,8 +668,8 @@
       "aliases": [
         "LVS"
       ],
-      "definition": "核对从版图提取出的器件及连接网表是否与设计原理图完全一致的验证步骤。",
-      "anchor": "eda-and-pdk"
+      "definition": "从版图中提取器件及其连接关系，再与设计原理图核对的步骤。它能发现少放了器件或接错线等问题。",
+      "anchor": "layout-verification"
     },
     {
       "id": "ip-core",
@@ -500,7 +681,7 @@
         "复用 IP",
         "IP 核"
       ],
-      "definition": "芯片设计领域中经过验证、可授权复用的功能电路或光子模块（如处理器核心、高速接口模块），与网络通信中的 IP 地址无关。",
+      "definition": "可以在多个芯片设计中重复使用的功能模块，例如处理器核心或高速接口。设计团队可以自行开发，也可以获得其他公司的授权后使用。",
       "anchor": "upstream-and-roles"
     },
     {
@@ -511,52 +692,258 @@
       "aliases": [
         "GDS"
       ],
-      "definition": "半导体与光子芯片行业通用的二维多层几何版图标准文件格式，用于设计端向晶圆厂交付制造图形（流片数据）。",
-      "anchor": "cross-team-checklist"
+      "definition": "用分层的二维图形记录芯片版图的文件格式。设计团队可用这种格式把各层的图形交给晶圆厂。",
+      "anchor": "layout-verification"
+    },
+    {
+      "id": "transistor",
+      "category": "典型器件与光电组件",
+      "name": "晶体管",
+      "english": "Transistor",
+      "definition": "用电信号控制电流的半导体器件，可用作开关或放大器。例如，场效应晶体管用栅极电压控制电流。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "field-effect-transistor",
+      "category": "典型器件与光电组件",
+      "name": "场效应晶体管",
+      "english": "Field-Effect Transistor",
+      "definition": "用栅极电压控制源极和漏极之间电流的电子器件，可用作开关或放大器。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "diode",
+      "category": "典型器件与光电组件",
+      "name": "二极管",
+      "english": "Diode",
+      "definition": "具有两个电极的半导体器件，电流通常容易正向通过，很难反向通过。整流二极管利用这种特性把交流电变成单向电流。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "rectifier-diode",
+      "category": "典型器件与光电组件",
+      "name": "整流二极管",
+      "english": "Rectifier Diode",
+      "definition": "利用单向导电特性把交流电变成单向电流的二极管。整流后的电流方向不变，大小仍可随时间变化。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "active-optical-device",
+      "category": "典型器件与光电组件",
+      "name": "有源光器件",
+      "english": "Active Optical Device",
+      "definition": "依靠外部供能或驱动信号来产生、放大或调制光的器件。例如，半导体激光器靠注入电流发光。光通信行业也把将光信号转成电信号的探测器归入这一类。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "light-source",
+      "category": "典型器件与光电组件",
+      "name": "光源",
+      "english": "Light Source",
+      "definition": "把电能等其他形式的能量转化为光的器件。常见例子有半导体激光器和发光二极管。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "semiconductor-laser",
+      "category": "典型器件与光电组件",
+      "name": "半导体激光器",
+      "english": "Semiconductor Laser",
+      "definition": "利用半导体发光区放大光、通过光学谐振腔形成激光的光源器件。光通信中常用电流驱动。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "optical-modulator",
+      "category": "典型器件与光电组件",
+      "name": "光调制器",
+      "english": "Optical Modulator",
+      "definition": "按控制信号改变入射光的强度、相位等特性的器件。光通信中常用电光调制器把电信号携带的数据加载到光上。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "electro-optic-modulator",
+      "category": "典型器件与光电组件",
+      "name": "电光调制器",
+      "english": "Electro-Optic Modulator",
+      "definition": "由电信号控制输入光的强度或相位，把信息加载到光上的器件。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "photodetector",
+      "category": "典型器件与光电组件",
+      "name": "光探测器",
+      "english": "Photodetector",
+      "definition": "把接收到的光转换成可测电信号的器件。例如，光电二极管把光强的变化转换为电流的变化。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "photodiode",
+      "category": "典型器件与光电组件",
+      "name": "光电二极管",
+      "english": "Photodiode",
+      "definition": "吸收光并产生光电流的半导体二极管。探测波段取决于吸收材料。有些光电二极管在零偏压下（不加外部电压）也能产生光电流。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "optical-amplifier",
+      "category": "典型器件与光电组件",
+      "name": "光放大器",
+      "english": "Optical Amplifier",
+      "definition": "借助外部供给的能量增强输入光信号的器件。半导体光放大器用注入的电流提供能量。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "semiconductor-optical-amplifier",
+      "category": "典型器件与光电组件",
+      "name": "半导体光放大器",
+      "english": "Semiconductor Optical Amplifier",
+      "aliases": [
+        "SOA"
+      ],
+      "definition": "利用半导体材料放大输入光信号的器件。注入的电流提供能量，光信号通过放大区时功率增大。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "passive-optical-device",
+      "category": "典型器件与光电组件",
+      "name": "无源光器件",
+      "english": "Passive Optical Device",
+      "definition": "仅靠入射光的能量和自身结构就能完成导光、分光或滤波等功能的器件。例如，固定分光比的分束器无需额外供电就能把一路光分成两路。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "optical-waveguide",
+      "category": "典型器件与光电组件",
+      "name": "光波导",
+      "english": "Optical Waveguide",
+      "aliases": [
+        "波导"
+      ],
+      "definition": "引导光沿指定路径传播的器件。片上波导通常靠芯层与包层的折射率差约束光，还可用来构成分束器、耦合器和滤波器。",
+      "anchor": "material-properties"
+    },
+    {
+      "id": "strip-waveguide",
+      "category": "典型器件与光电组件",
+      "name": "条形波导",
+      "english": "Strip Waveguide",
+      "definition": "芯层呈窄条状、横截面通常为矩形的光波导。“条形”描述芯层的形状，波导在芯片上的路径既可以是直线，也可以是曲线。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "optical-splitter",
+      "category": "典型器件与光电组件",
+      "name": "分束器",
+      "english": "Optical Splitter",
+      "definition": "按一定比例把输入光功率分配到多个输出端的光器件。片上分束器可以用 Y 形波导分支实现。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "y-branch-splitter",
+      "category": "典型器件与光电组件",
+      "name": "Y 形分束器",
+      "english": "Y-Branch Splitter",
+      "definition": "由一条输入波导逐渐分出两条支路构成的分束器。两条支路各自获得一部分输入光功率。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "optical-coupler",
+      "category": "典型器件与光电组件",
+      "name": "耦合器",
+      "english": "Optical Coupler",
+      "definition": "在不同光通道之间传递光的器件，例如把光从光纤引入芯片，或在两条相邻波导之间传光。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "grating-coupler",
+      "category": "典型器件与光电组件",
+      "name": "光栅耦合器",
+      "english": "Grating Coupler",
+      "definition": "利用周期排列的光栅结构改变光的传播方向，在片上波导和芯片上方的光纤之间传光的器件。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "optical-filter",
+      "category": "典型器件与光电组件",
+      "name": "滤波器",
+      "english": "Optical Filter",
+      "definition": "按波长选择性地透过或抑制光的器件。片上光滤波器可以用波导构成的微环实现。",
+      "anchor": "device-functions"
+    },
+    {
+      "id": "microring-filter",
+      "category": "典型器件与光电组件",
+      "name": "微环滤波器",
+      "english": "Microring Filter",
+      "definition": "利用环形波导筛选波长的器件。某些波长的光绕环一周后，波峰恰好与新进入的光的波峰对齐，光在环内反复叠加而增强。",
+      "anchor": "device-functions"
     },
     {
       "id": "fpa",
-      "category": "典型光电组件",
+      "category": "典型器件与光电组件",
       "name": "红外焦平面阵列",
       "english": "Focal Plane Array",
       "aliases": [
         "FPA"
       ],
-      "definition": "由二维红外探测像元阵列与读出电路集成而成的红外成像核心芯片组件。",
+      "definition": "排列在成像系统焦平面上的红外探测像元阵列。每个像元接收来自画面中一个位置的红外辐射，读出电路负责收集各像元的信号。",
       "anchor": "case-ir-fpa"
     },
     {
       "id": "roic",
-      "category": "典型光电组件",
+      "category": "典型器件与光电组件",
       "name": "读出集成电路",
       "english": "Readout Integrated Circuit",
       "aliases": [
         "ROIC"
       ],
-      "definition": "逐像元积分、放大并读出探测器微弱光电流的硅基 CMOS 模拟/混合信号芯片。",
+      "definition": "收集、处理并输出探测器各像元信号的集成电路。红外成像中常用它积累光电流产生的电荷，再把电荷量转换成电压信号。",
       "anchor": "case-ir-fpa"
     },
     {
       "id": "mzi",
-      "category": "典型光电组件",
+      "category": "典型器件与光电组件",
       "name": "马赫-曾德尔干涉仪",
       "english": "Mach-Zehnder Interferometer",
       "aliases": [
         "MZI"
       ],
-      "definition": "将输入光分成两路传播并在末端合束、利用两臂相位差产生相长或相消干涉的基础光学结构。",
+      "definition": "把光分成两路再合并，利用两路光的相位差改变输出光强的干涉结构。两路光的波峰对齐时相互增强，波峰与波谷对齐时相互抵消。",
       "anchor": "case-siph"
     },
     {
       "id": "mzm",
-      "category": "典型光电组件",
+      "category": "典型器件与光电组件",
       "name": "马赫-曾德尔调制器",
       "english": "Mach-Zehnder Modulator",
       "aliases": [
         "MZM"
       ],
-      "definition": "在马赫-曾德尔干涉仪（MZI）波导臂上施加高速电信号以改变光相位、从而实现高速电光强度调制的核心光子器件。",
+      "definition": "利用马赫-曾德尔干涉仪把电信号加载到光上的调制器。电压改变两条支路中光的相位差，合并后的光强随之变化。",
       "anchor": "case-siph"
+    },
+    {
+      "id": "surrogate-model",
+      "category": "设计与制造中的 AI 方法",
+      "name": "代理模型",
+      "english": "Surrogate Model",
+      "definition": "在规定范围内，用计算更快的近似模型预测高成本仿真或实验结果。例如，用波导的几何参数快速估计光损耗。",
+      "anchor": "ai-project-selection"
+    },
+    {
+      "id": "virtual-metrology",
+      "category": "设计与制造中的 AI 方法",
+      "name": "虚拟量测",
+      "english": "Virtual Metrology",
+      "definition": "根据机台传感器和加工记录估计晶圆上原本需要实际量测的指标，例如膜厚或线宽。需要用持续抽测的结果检验估计误差。",
+      "anchor": "ai-project-selection"
+    },
+    {
+      "id": "inverse-design",
+      "category": "设计与制造中的 AI 方法",
+      "name": "逆向设计",
+      "english": "Inverse Design",
+      "definition": "从目标性能出发，搜索满足性能要求和制造约束的器件结构。例如，给定分光比和损耗上限，求分束器的形状。",
+      "anchor": "ai-project-selection"
     }
   ]
 }

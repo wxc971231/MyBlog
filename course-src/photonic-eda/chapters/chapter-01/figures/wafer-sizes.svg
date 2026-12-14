@@ -1,42 +1,46 @@
-<svg viewBox="0 0 720 232" role="img" aria-label="6 英寸、8 英寸与 12 英寸晶圆直径比例对比" xmlns="http://www.w3.org/2000/svg">
-  <title>不同尺寸晶圆直径对比</title><style>
+<svg viewBox="0 0 880 323" role="img" aria-label="晶圆直径与裸片排布" xmlns="http://www.w3.org/2000/svg">
+  <title>晶圆直径与裸片排布</title>
+  <desc>三片晶圆的直径按 150、200 和 300 毫米的比例绘制。每片中央都标出了一颗相同尺寸的裸片。</desc>
+  <style>
 svg{background:#ffffff}
-text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
-.svg-small{font-size:12px;fill:#526174}
-.svg-ink-small{font-size:12px;fill:#172437}
-.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
-.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
-.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
-.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
-.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
-.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
-.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
-.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
-.dashed{stroke-dasharray:5 4}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.small{font-size:14px;fill:#526174}
+.line{fill:none;stroke:#60758d;stroke-width:1.6}
+.teal{fill:#116e65;font-weight:650}
+.b{fill:#e8f1fe;stroke:#6a95c9;stroke-width:1.5}
 @media(prefers-color-scheme:dark){
   svg{background:#1a2431}
-  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
-  .svg-small{fill:#a4b4c6}
-  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
-  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
-  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
-  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+  text{fill:#e2eaf4}
+  .small{fill:#b9c8d9}
+  .line{stroke:#aebbc9}
+  .teal{fill:#7cd7c8}
+  .b{fill:#223b59;stroke:#8bbcff}
 }
-</style>
-  <circle cx="120" cy="106" r="45" class="fill-blue line-blue"/>
-  <path d="M75 106H165" class="line-blue dashed"/>
-  <text x="120" y="102" text-anchor="middle" class="svg-title">6 英寸</text>
-  <text x="120" y="121" text-anchor="middle" class="svg-small">约 150 mm</text>
-  <text x="120" y="216" text-anchor="middle" class="svg-small">部分化合物与特色工艺常见</text>
-  <circle cx="330" cy="106" r="60" class="fill-blue line-blue"/>
-  <path d="M270 106H390" class="line-blue dashed"/>
-  <text x="330" y="102" text-anchor="middle" class="svg-title">8 英寸</text>
-  <text x="330" y="121" text-anchor="middle" class="svg-small">约 200 mm</text>
-  <text x="330" y="216" text-anchor="middle" class="svg-small">成熟 CMOS / 硅光 / MEMS 主力</text>
-  <circle cx="570" cy="106" r="90" class="fill-blue line-blue"/>
-  <path d="M480 106H660" class="line-blue dashed"/>
-  <text x="570" y="102" text-anchor="middle" class="svg-title">12 英寸</text>
-  <text x="570" y="121" text-anchor="middle" class="svg-small">约 300 mm</text>
-  <text x="570" y="216" text-anchor="middle" class="svg-small">先进逻辑、存储及部分硅光平台</text>
+  </style>
+  <defs><clipPath id="disk-6"><circle cx="128" cy="119" r="52"/></clipPath></defs>
+  <circle class="b" cx="128" cy="119" r="52"/>
+  <g clip-path="url(#disk-6)">
+  <path class="line" opacity="0.57" d="M29 12V226 M20 20h216 M47 12V226 M20 38h216 M65 12V226 M20 56h216 M83 12V226 M20 74h216 M101 12V226 M20 92h216 M119 12V226 M20 110h216 M137 12V226 M20 128h216 M155 12V226 M20 146h216 M173 12V226 M20 164h216 M191 12V226 M20 182h216 M209 12V226 M20 200h216 M227 12V226 M20 218h216"/>
+  <rect class="teal" x="119" y="110" width="18" height="18"/>
+  </g>
+  <text x="128" y="254" text-anchor="middle" class="title">6 英寸</text>
+  <text x="128" y="278" text-anchor="middle" class="small">约 150 mm</text>
+  <defs><clipPath id="disk-8"><circle cx="385" cy="119" r="69.3333"/></clipPath></defs>
+  <circle class="b" cx="385" cy="119" r="69.3333"/>
+  <g clip-path="url(#disk-8)">
+  <path class="line" opacity="0.57" d="M286 12V226 M277 20h216 M304 12V226 M277 38h216 M322 12V226 M277 56h216 M340 12V226 M277 74h216 M358 12V226 M277 92h216 M376 12V226 M277 110h216 M394 12V226 M277 128h216 M412 12V226 M277 146h216 M430 12V226 M277 164h216 M448 12V226 M277 182h216 M466 12V226 M277 200h216 M484 12V226 M277 218h216"/>
+  <rect class="teal" x="376" y="110" width="18" height="18"/>
+  </g>
+  <text x="385" y="254" text-anchor="middle" class="title">8 英寸</text>
+  <text x="385" y="278" text-anchor="middle" class="small">约 200 mm</text>
+  <defs><clipPath id="disk-12"><circle cx="699" cy="119" r="104"/></clipPath></defs>
+  <circle class="b" cx="699" cy="119" r="104"/>
+  <g clip-path="url(#disk-12)">
+  <path class="line" opacity="0.57" d="M600 12V226 M591 20h216 M618 12V226 M591 38h216 M636 12V226 M591 56h216 M654 12V226 M591 74h216 M672 12V226 M591 92h216 M690 12V226 M591 110h216 M708 12V226 M591 128h216 M726 12V226 M591 146h216 M744 12V226 M591 164h216 M762 12V226 M591 182h216 M780 12V226 M591 200h216 M798 12V226 M591 218h216"/>
+  <rect class="teal" x="690" y="110" width="18" height="18"/>
+  </g>
+  <text x="699" y="254" text-anchor="middle" class="title">12 英寸</text>
+  <text x="699" y="278" text-anchor="middle" class="small">约 300 mm</text>
+  <text x="440" y="308" text-anchor="middle" class="teal">每个完整方格代表一颗裸片，三片晶圆上的方格大小相同。</text>
 </svg>

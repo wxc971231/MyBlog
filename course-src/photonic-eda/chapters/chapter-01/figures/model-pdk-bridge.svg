@@ -27,30 +27,30 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
   <rect x="14" y="20" width="204" height="156" rx="8" class="fill-teal line-teal"/>
   <text x="116" y="48" text-anchor="middle" class="svg-title" style="font-size:13px">工艺平台方（Foundry / IDM）</text>
   <rect x="28" y="64" width="176" height="44" rx="5" class="fill-bg line-teal"/>
-  <text x="116" y="83" text-anchor="middle" class="svg-ink-bold">工艺开发与流片实测</text>
-  <text x="116" y="100" text-anchor="middle" class="svg-small">测试结构表征、统计偏差</text>
+  <text x="116" y="83" text-anchor="middle" class="svg-ink-bold">制作测试器件</text>
+  <text x="116" y="100" text-anchor="middle" class="svg-small">测量不同弯道的损耗</text>
   <rect x="28" y="118" width="176" height="44" rx="5" class="fill-bg line-teal"/>
-  <text x="116" y="137" text-anchor="middle" class="svg-ink-bold">器件物理仿真与参数提取</text>
-  <text x="116" y="154" text-anchor="middle" class="svg-small">TCAD / 电磁求解器标定</text>
+  <text x="116" y="137" text-anchor="middle" class="svg-ink-bold">用实测数据校准仿真</text>
+  <text x="116" y="154" text-anchor="middle" class="svg-small">确定模型的适用范围</text>
   <path d="M218 98 H254 m-6 -5 6 5 -6 5" class="arrow-teal"/>
   <rect x="256" y="20" width="206" height="156" rx="8" class="fill-blue line-blue"/>
   <text x="359" y="48" text-anchor="middle" class="svg-title">PDK（工艺设计套件）</text>
-  <text x="359" y="68" text-anchor="middle" class="svg-small">平台的设计接口</text>
+  <text x="359" y="68" text-anchor="middle" class="svg-small">交付给设计方的文件</text>
   <rect x="270" y="80" width="178" height="24" rx="4" class="fill-bg line-blue"/>
   <text x="359" y="96" text-anchor="middle" class="svg-ink-small">器件库与紧凑模型</text>
   <rect x="270" y="110" width="178" height="24" rx="4" class="fill-bg line-blue"/>
-  <text x="359" y="126" text-anchor="middle" class="svg-ink-small">PCell 版图与工艺层定义</text>
+  <text x="359" y="126" text-anchor="middle" class="svg-ink-small">版图模板与图层定义</text>
   <rect x="270" y="140" width="178" height="24" rx="4" class="fill-bg line-blue"/>
-  <text x="359" y="156" text-anchor="middle" class="svg-ink-small">DRC 几何规则 / LVS 网表校验</text>
+  <text x="359" y="156" text-anchor="middle" class="svg-ink-small">版图检查规则</text>
   <path d="M462 98 H498 m-6 -5 6 5 -6 5" class="arrow-blue"/>
   <rect x="500" y="20" width="246" height="156" rx="8" class="fill-panel line-gray"/>
-  <text x="623" y="48" text-anchor="middle" class="svg-title">芯片设计方（EDA 流程）</text>
+  <text x="623" y="48" text-anchor="middle" class="svg-title">设计团队（使用 EDA 工具）</text>
   <rect x="514" y="64" width="218" height="44" rx="5" class="fill-blue line-blue"/>
-  <text x="623" y="83" text-anchor="middle" class="svg-ink-bold">电路 / 光电链路与系统仿真</text>
-  <text x="623" y="100" text-anchor="middle" class="svg-small">复用紧凑模型高效评估指标</text>
+  <text x="623" y="83" text-anchor="middle" class="svg-ink-bold">仿真比较不同走线</text>
+  <text x="623" y="100" text-anchor="middle" class="svg-small">估算整条光路的损耗</text>
   <rect x="514" y="118" width="218" height="44" rx="5" class="fill-amber line-amber"/>
-  <text x="623" y="137" text-anchor="middle" class="svg-ink-bold">版图生成、物理验证与定制仿真</text>
-  <text x="623" y="154" text-anchor="middle" class="svg-small">仅对非标准新器件回落底层物理仿真</text>
+  <text x="623" y="137" text-anchor="middle" class="svg-ink-bold">生成版图并检查</text>
+  <text x="623" y="154" text-anchor="middle" class="svg-small">核对波导间距和端口连接</text>
   <path d="M623 176 V202 H116 V182 m-5 7 5 -7 5 7" class="arrow dashed"/>
-  <text x="370" y="218" text-anchor="middle" class="svg-small">设计完成后交付版图（Tape-out），由平台方制造并返回实测数据</text>
+  <text x="370" y="218" text-anchor="middle" class="svg-small">虚线表示设计团队把最终版图交给晶圆厂制造</text>
 </svg>

@@ -26,15 +26,15 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
 </style>
   <rect x="12" y="28" width="144" height="196" rx="8" class="fill-gray line-gray"/>
   <text x="84" y="56" text-anchor="middle" class="svg-title">上游基础支撑</text>
-  <text x="84" y="88" text-anchor="middle" class="svg-small">衬底 / 外延 / 特气</text>
+  <text x="84" y="88" text-anchor="middle" class="svg-small">衬底、外延片与气体</text>
   <text x="84" y="114" text-anchor="middle" class="svg-small">光刻 / 刻蚀 / 沉积设备</text>
-  <text x="84" y="140" text-anchor="middle" class="svg-small">EDA 软件与复用 IP</text>
+  <text x="84" y="140" text-anchor="middle" class="svg-small">EDA 软件与 IP 核</text>
   <text x="84" y="166" text-anchor="middle" class="svg-small">工艺量测与测试机台</text>
-  <text x="84" y="204" text-anchor="middle" class="svg-badge">决定工艺与制造边界</text>
+  <text x="84" y="204" text-anchor="middle" class="svg-badge">提供材料、设备和工具</text>
   <path d="M156 80 H180 m-5 -4 5 4 -5 4" class="arrow"/>
   <path d="M156 176 H180 m-5 -4 5 4 -5 4" class="arrow"/>
   <rect x="182" y="14" width="416" height="104" rx="8" class="fill-panel line-blue dashed"/>
-  <text x="196" y="34" class="svg-badge">模式 A：专业化分工（先进数字芯片、公开硅光/InP 代工）</text>
+  <text x="196" y="34" class="svg-badge">专业化分工 · 设计、制造与封测分别由不同企业承担</text>
   <rect x="194" y="46" width="114" height="58" rx="6" class="fill-blue line-blue"/>
   <text x="251" y="71" text-anchor="middle" class="svg-title">Fabless</text>
   <text x="251" y="90" text-anchor="middle" class="svg-small">无晶圆厂设计</text>
@@ -47,16 +47,16 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
   <text x="529" y="71" text-anchor="middle" class="svg-title">OSAT</text>
   <text x="529" y="90" text-anchor="middle" class="svg-small">独立封装与测试</text>
   <rect x="182" y="132" width="416" height="106" rx="8" class="fill-panel line-teal dashed"/>
-  <text x="196" y="152" class="svg-badge-teal">模式 B：垂直整合 IDM（模拟、功率及部分专用光电器件常见）</text>
+  <text x="196" y="152" class="svg-badge-teal">垂直整合 · IDM 自己设计和制造，也可把封测交给其他企业</text>
   <rect x="194" y="164" width="392" height="60" rx="6" class="fill-teal line-teal"/>
   <line x1="324" y1="164" x2="324" y2="224" class="line-teal dashed"/>
   <line x1="458" y1="164" x2="458" y2="224" class="line-teal dashed"/>
-  <text x="259" y="189" text-anchor="middle" class="svg-title">材料与器件设计</text>
-  <text x="259" y="208" text-anchor="middle" class="svg-small">与工艺深度联调</text>
-  <text x="391" y="189" text-anchor="middle" class="svg-title">自有产线（Fab）</text>
-  <text x="391" y="208" text-anchor="middle" class="svg-small">定制外延与加工</text>
+  <text x="259" y="189" text-anchor="middle" class="svg-title">产品设计</text>
+  <text x="259" y="208" text-anchor="middle" class="svg-small">与制造团队协作</text>
+  <text x="391" y="189" text-anchor="middle" class="svg-title">自有晶圆厂（Fab）</text>
+  <text x="391" y="208" text-anchor="middle" class="svg-small">晶圆加工</text>
   <text x="522" y="189" text-anchor="middle" class="svg-title">封测与产品交付</text>
-  <text x="522" y="208" text-anchor="middle" class="svg-small">自有或委外（含 fab-lite）</text>
+  <text x="522" y="208" text-anchor="middle" class="svg-small">自有或委外</text>
   <path d="M598 80 H622 m-5 -4 5 4 -5 4" class="arrow"/>
   <path d="M598 176 H622 m-5 -4 5 4 -5 4" class="arrow"/>
   <rect x="624" y="28" width="124" height="196" rx="8" class="fill-amber line-amber"/>

@@ -44,7 +44,7 @@ function validate({ id, config: { minUm, maxUm, stepUm, defaultUm, materials, tr
 function render(lab, fallback) {
   const { id, title, config, assumptions } = lab;
   const { minUm, maxUm, stepUm, defaultUm, materials = defaultMaterials,
-    transitionLabel = '存在电子跃迁', noTransitionLabel = '未发生带间跃迁' } = config;
+    transitionLabel = '能跨过带隙', noTransitionLabel = '能量不足以跨过带隙' } = config;
   const energy = (factor / defaultUm).toFixed(3);
   return `<div class="lab" data-component="photon-energy-v1" data-factor="${factor}">
     <div class="lab-fallback">${fallback}</div>

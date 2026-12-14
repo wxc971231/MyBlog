@@ -228,13 +228,13 @@ async function main() {
     assert.equal(await page.locator('a[data-ref="chapter-02"]').count(), 0);
     assert(await page.locator('span[data-ref="chapter-02"]').first().isVisible());
     const images = await page.locator('article figure img').all();
-    assert.equal(images.length, 15);
+    assert.equal(images.length, 28);
     for (const image of images) {
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(el => el.decode());
       assert(await image.evaluate(el => el.naturalWidth > 0));
     }
-    const figureLink = page.locator('#fig-three-devices .figure-link');
+    const figureLink = page.locator('#fig-device-principles .figure-link');
     const preview = page.getByRole('dialog', { name: '插图预览' });
     await figureLink.scrollIntoViewIfNeeded();
     const readingState = () => page.evaluate(() => ({ url: location.href, scroll: scrollY, history: history.length }));
@@ -242,10 +242,10 @@ async function main() {
     await figureLink.click();
     await preview.waitFor({ timeout: 3000 });
     assert.equal(await preview.locator('img').getAttribute('src'), await figureLink.getAttribute('href'));
-    assert.match(await preview.innerText(), /三类基本功能器件原理剖面/);
+    assert.match(await preview.innerText(), /四种典型器件的工作原理/);
     await preview.getByRole('button', { name: '返回正文' }).click();
     await preview.waitFor({ state: 'hidden' });
-    await page.waitForFunction(() => document.activeElement === document.querySelector('#fig-three-devices .figure-link'));
+    await page.waitForFunction(() => document.activeElement === document.querySelector('#fig-device-principles .figure-link'));
     assert.deepEqual(await readingState(), beforePreview);
     await figureLink.press('Enter');
     await preview.waitFor();
@@ -297,25 +297,32 @@ async function main() {
     assert.equal(await page.locator('.lab-fallback').isVisible(), true);
     assert.equal(await page.locator('article').isVisible(), true);
     await page.emulateMedia({ media: 'screen' });
-    console.log('PASS chapter anchors, logical links, 15 decoded SVGs with dark background, text and strokes; auto/light/dark, saved theme, print CSS');
+    console.log('PASS chapter anchors, logical links, 28 decoded SVGs with dark background, text and strokes; auto/light/dark, saved theme, print CSS');
 
     assert.equal(await page.locator('[data-energy]').innerText(), '0.124 eV');
     assert.match(await page.locator('[data-result]').innerText(), /^不满足/);
-    assert.equal(await page.locator('[data-transition-label]').textContent(), '未发生带间跃迁');
+    assert.equal(await page.locator('[data-transition-label]').textContent(), '能量不足以跨过带隙');
     assert.equal(await page.locator('[data-transition]').getAttribute('visibility'), 'hidden');
     await page.locator('[data-material]').selectOption('HgCdTe');
     assert.equal(await page.locator('[data-gap-value]').innerText(), '0.120 eV');
     assert.match(await page.locator('[data-result]').innerText(), /^满足/);
-    assert.equal(await page.locator('[data-transition-label]').textContent(), '存在电子跃迁');
+    assert.equal(await page.locator('[data-transition-label]').textContent(), '能跨过带隙');
     assert.equal(await page.locator('[data-transition]').getAttribute('visibility'), 'visible');
     await page.getByRole('button', { name: '光通信 1.55 μm' }).click();
     assert.equal(await page.locator('[data-energy]').innerText(), '0.800 eV');
     await page.locator('[data-material]').selectOption('InGaAs');
     assert.match(await page.locator('[data-result]').innerText(), /^满足/);
-    assert.equal(await page.locator('[data-transition-label]').textContent(), '存在电子跃迁');
+    assert.equal(await page.locator('[data-transition-label]').textContent(), '能跨过带隙');
     await page.locator('[data-material]').selectOption('Si');
     assert.equal(await page.locator('[data-wavelength]').innerText(), '0.55 μm');
     assert.equal(await page.getByRole('button', { name: '可见光 0.55 μm' }).getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-transition]').getAttribute('visibility'), 'visible');
+    await page.getByRole('button', { name: '光通信 1.55 μm' }).click();
+    assert.equal(await page.locator('[data-transition]').getAttribute('visibility'), 'hidden');
+    await page.locator('[data-material]').selectOption('Ge');
+    assert.equal(await page.locator('[data-wavelength]').innerText(), '1.55 μm');
+    assert.equal(await page.locator('[data-transition]').getAttribute('visibility'), 'visible');
+    await page.locator('[data-material]').selectOption('Si');
     await page.getByRole('button', { name: '长波红外 10 μm' }).click();
     assert.match(await page.locator('[data-result]').innerText(), /^不满足/);
     assert.equal(await page.locator('[data-material]').inputValue(), 'Si');
@@ -330,6 +337,17 @@ async function main() {
     await page.locator('[data-material]').selectOption('HgCdTe');
     assert.equal(await page.locator('[data-wavelength]').innerText(), '10.00 μm');
     await page.locator('[data-slider]').focus();
+    for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight');
+    for (const [wavelength, energy, visibility] of [
+      ['10.30 μm', '0.1204 eV', 'visible'],
+      ['10.35 μm', '0.1198 eV', 'hidden']
+    ]) {
+      assert.equal(await page.locator('[data-wavelength]').innerText(), wavelength);
+      assert.equal(await page.locator('[data-energy]').innerText(), energy);
+      assert.equal(await page.locator('[data-wave-energy]').textContent(), energy);
+      assert.equal(await page.locator('[data-transition]').getAttribute('visibility'), visibility);
+      await page.keyboard.press('ArrowRight');
+    }
     for (const [input, energy] of [['Home', '3.100 eV'], ['End', '0.089 eV']]) {
       await page.keyboard.press(input);
       assert.equal(await page.locator('[data-energy]').innerText(), energy);
@@ -415,7 +433,7 @@ async function main() {
     assert.equal(hash(page), mobileHash);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.locator('#term-band-gap a').click();
-    assert.equal(hash(page), '#material-systems');
+    assert.equal(hash(page), '#band-gap-and-wavelength');
     const bandGap = page.locator('article a[data-ref="term:band-gap"]').first();
     const definition = page.getByRole('tooltip');
     await bandGap.hover();
@@ -460,12 +478,12 @@ async function main() {
     assert.equal(hash(plain), '#term-band-gap');
     await plain.locator('#term-band-gap a').click();
     assert.equal(new URL(plain.url()).pathname, chapter);
-    assert.equal(hash(plain), '#material-systems');
-    await plain.locator('#fig-three-devices .figure-link').click();
-    assert.equal(new URL(plain.url()).pathname, chapter + 'figures/three-devices.svg');
+    assert.equal(hash(plain), '#band-gap-and-wavelength');
+    await plain.locator('#fig-device-principles .figure-link').click();
+    assert.equal(new URL(plain.url()).pathname, chapter + 'figures/device-principles.svg');
     await go(plain, chapter + '#summary');
     assert.equal(await plain.locator('article #summary').count(), 1);
-    assert.match(await plain.locator('#h-ai-engineering-coordinates').innerText(), /本章小结与 AI 切入坐标/);
+    assert.match(await plain.locator('#h-ai-engineering-coordinates').innerText(), /本章小结与 AI 项目对接/);
     await plain.locator('article a[href="#ref-06"]').first().click();
     assert.equal(hash(plain), '#ref-06');
     assert.match(await plain.locator('#ref-06').innerText(), /Ting et al/);

@@ -46,8 +46,8 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
   const nodes = DomUtils.findAll(DomUtils.isTag, parseDocument(html).children);
   const ids = new Set(nodes.map(node => node.attribs.id));
   const { terms } = require('../course-src/photonic-eda/chapters/chapter-01/chapter.json');
-  assert.equal(terms.length, 54);
-  assert.equal((page(result, 'glossary/index.html').match(/<dt>/g) || []).length, 54);
+  assert.equal(terms.length, 101);
+  assert.equal((page(result, 'glossary/index.html').match(/<dt>/g) || []).length, terms.length);
   for (const { id, anchor, name, definition } of terms) {
     const links = nodes.filter(node => node.attribs['data-ref'] === `term:${id}`);
     assert(links.length > 0 && links.every(node => node.name === 'a'
@@ -56,7 +56,7 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
       && node.attribs['data-term-definition'] === definition), `missing inline definition for ${id}`);
     assert(ids.has(anchor), anchor);
   }
-  for (let i = 1; i <= 11; i++) {
+  for (let i = 1; i <= 25; i++) {
     const anchor = `ref-${String(i).padStart(2, '0')}`;
     assert(ids.has(anchor), `reference ${i}`);
     assert(nodes.some(node => node.name === 'a' && node.attribs.href === `#${anchor}`), anchor);
@@ -69,16 +69,25 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
   for (const id of ['wafer-vs-node', 'ai-engineering-coordinates', 's1-7', 's1-10']) {
     assert(ids.has(id), id);
   }
-  for (const [id, number] of [
-    ['materials-and-devices', '1.1'], ['wafer-die-package', '1.2'], ['module-board-system', '1.3']
+  const map = page(result, 'chapter-01/figures/chapter-01-map.svg').toString();
+  for (const heading of nodes.filter(node => node.name === 'h3' && /^\d+\.\d+ /.test(DomUtils.textContent(node)))) {
+    const title = DomUtils.textContent(heading);
+    assert(map.includes('>' + title + '</text>'), title);
+  }
+  for (const [id, title] of [
+    ['materials-and-devices', '1.1 材料与器件'],
+    ['wafer-die-package', '1.2 晶圆、裸片与封装'],
+    ['module-board-system', '1.3 模组、板卡与整机']
   ]) {
+    assert(map.includes('>' + title + '</text>'), title);
+    assert(nodes.some(node => node.name === 'h3' && node.attribs.id === id && DomUtils.textContent(node) === title), id);
     const links = nodes.filter(node => node.name === 'a' && node.attribs.href === '#' + id);
     assert.equal(links.length, 2, id);
-    assert(links.every(link => DomUtils.textContent(link).startsWith(number + ' ')), id);
+    assert(links.every(link => DomUtils.textContent(link) === title), id);
   }
   const figures = result.pages.filter(({ path }) => path.endsWith('.svg'));
-  assert.equal(figures.length, 15);
-  assert.equal(new Set(nodes.filter(node => node.name === 'img' && node.attribs.src).map(node => node.attribs.src)).size, 15);
+  assert.equal(figures.length, 28);
+  assert.equal(new Set(nodes.filter(node => node.name === 'img' && node.attribs.src).map(node => node.attribs.src)).size, 28);
   assert.equal((html.match(/<fieldset disabled>/g) || []).length, 9);
   const questionIds = new Set(nodes.filter(node => node.attribs.type === 'radio').map(node => node.attribs.name));
   assert.equal(questionIds.size, 9);
@@ -95,23 +104,78 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
     && item.text.includes('Webb')));
 });
 
-test('the desktop outline opens through second-level headings while the mobile outline stays folded', t => {
-  const copy = fixture(t);
-  const file = path.join(copy, chapter, 'content.html');
-  const content = fs.readFileSync(file, 'utf8');
-  fs.writeFileSync(file, content.replace(/(<h3 id="materials-and-devices">.*?<\/h3>)/,
-    '$1<h4 id="outline-depth-fixture">三级小节</h4>'));
-  const doc = parseDocument(page(buildCourse(copy), 'chapter-01/index.html'));
+test('the three product examples follow the same axes as the comparison figure and checklist', () => {
+  const result = buildCourse(root);
+  const doc = parseDocument(page(result, 'chapter-01/index.html'));
+  const section = DomUtils.findOne(node => node.attribs.id === 'three-product-archetypes', doc.children);
+  const axes = ['物理结构', '分工与工艺', '仿真验证', '封装瓶颈'];
+  const chart = page(result, 'chapter-01/figures/three-routes-comparison.svg').toString();
+  for (const axis of axes) assert(chart.includes('>' + axis + '</text>'), axis);
+  for (const id of ['case-gpu', 'case-ir-fpa', 'case-siph']) {
+    const heading = section.children.find(node => node.attribs?.id === id);
+    const intro = DomUtils.nextElementSibling(heading);
+    assert.equal(intro.name, 'p', id);
+    let figure = DomUtils.nextElementSibling(intro);
+    while (figure.name === 'p' || figure.name === 'span') figure = DomUtils.nextElementSibling(figure);
+    assert.equal(figure.name, 'figure', id);
+    const list = DomUtils.nextElementSibling(figure);
+    assert.equal(list.name, 'ul', id);
+    const labels = DomUtils.findAll(node => node.name === 'strong', list.children);
+    assert.deepEqual(labels.map(node => DomUtils.textContent(node).replace(/。$/, '')), axes);
+  }
+  const rows = DomUtils.findAll(node => node.name === 'tr', section.children);
+  assert.deepEqual(rows.slice(1).map(row => DomUtils.textContent(row.children.find(DomUtils.isTag))), axes);
+});
+
+test('nested chapter sections each have a collapsed branch in both outlines', () => {
+  const doc = parseDocument(page(buildCourse(root), 'chapter-01/index.html'));
   const branches = panel => DomUtils.findAll(node => node.attribs.class === 'toc-branch', panel.children);
   const desktop = DomUtils.findOne(node => node.attribs.id === 'chapter-directory', doc.children);
   const mobile = DomUtils.findOne(node => node.attribs.class === 'mobile-toc', doc.children);
   const open = node => Object.hasOwn(node.attribs, 'open');
-  const desktopBranches = branches(desktop);
-  const nested = desktopBranches.find(node => node.children.some(child => child.name === 'summary'
-    && child.children.some(link => link.attribs?.href === '#materials-and-devices')));
-  assert.ok(nested, 'missing third-level heading branch');
-  assert.equal(open(nested), false);
-  assert(desktopBranches.filter(branch => branch !== nested).every(open));
+  const headings = DomUtils.findAll(node => node.name === 'h4', doc.children);
+  const sections = {
+    'materials-and-devices': [
+      ['material-properties', '1.1.1 材料的导电性与光学性质'],
+      ['device-functions', '1.1.2 器件的分类与工作原理']
+    ],
+    'wafer-die-package': [
+      ['device-integration', '1.2.1 从器件到芯片'],
+      ['wafer-to-package', '1.2.2 从晶圆到封装']
+    ],
+    'material-systems': [
+      ['semiconductor-families', '2.2.1 半导体材料的分类与用途'],
+      ['band-gap-and-wavelength', '2.2.2 带隙与光电材料的选择']
+    ],
+    'technology-platforms': [
+      ['platform-capabilities', '2.3.1 工艺平台与典型产品'],
+      ['wafer-vs-node', '2.3.2 晶圆尺寸、制程节点与器件尺度']
+    ],
+    'eda-and-pdk': [
+      ['device-and-circuit-simulation', '4.1.1 从一个弯道到整条光路'],
+      ['layout-verification', '4.1.2 从版图检查到流片交付']
+    ],
+    'wafer-fabrication-basics': [
+      ['wafer-operations', '4.2.1 晶圆上的五类加工操作'],
+      ['wafer-traceability', '4.2.2 从加工记录到测试结果']
+    ]
+  };
+  for (const panel of [desktop, mobile]) {
+    const collapsed = new Set();
+    for (const [parent, children] of Object.entries(sections)) {
+      const branch = branches(panel).find(node => node.children.some(child => child.name === 'summary'
+        && child.children.some(link => link.attribs?.href === '#' + parent)));
+      assert.ok(branch, parent);
+      collapsed.add(branch);
+      assert.equal(open(branch), false);
+      const links = DomUtils.findAll(node => node.name === 'a', branch.children);
+      for (const [id, title] of children) {
+        assert(headings.some(node => node.attribs.id === id && DomUtils.textContent(node) === title), title);
+        assert(links.some(node => node.attribs.href === '#' + id && DomUtils.textContent(node) === title), title);
+      }
+    }
+    if (panel === desktop) assert(branches(desktop).filter(node => !collapsed.has(node)).every(open));
+  }
   assert(branches(mobile).every(branch => !open(branch)));
 });
 
@@ -124,7 +188,7 @@ test('categorized terms appear under their glossary heading with links to chapte
   const entry = DomUtils.findOne(node => node.attribs.id === 'term-chiplet', category.parent.children);
   assert.ok(entry, 'missing chiplet under its category');
   const link = DomUtils.findOne(node => node.name === 'a', entry.children);
-  assert.equal(link.attribs.href, '../chapter-01/#wafer-die-package');
+  assert.equal(link.attribs.href, '../chapter-01/#wafer-to-package');
   const processCategory = nodes.find(node => node.name === 'h2' && DomUtils.textContent(node) === '制造工艺与产线体系');
   assert.ok(processCategory, 'missing process glossary category');
   const processIds = DomUtils.findAll(node => node.name === 'div' && node.attribs.id?.startsWith('term-'), processCategory.parent.children)
@@ -155,7 +219,7 @@ test('the glossary appears as Appendix A and has desktop and mobile category out
   }
   const doc = parseDocument(page(result, 'glossary/index.html'));
   const headings = DomUtils.findAll(node => node.name === 'h2', doc.children);
-  assert.equal(headings.length, 6);
+  assert.equal(headings.length, 7);
   assert(headings.every(node => node.attribs.id), 'category headings need jump targets');
   for (const outline of [
     node => node.attribs.id === 'chapter-directory',
@@ -174,8 +238,8 @@ test('the energy diagram includes both configured transition labels', () => {
   const doc = parseDocument(page(result, 'chapter-01/index.html'));
   const label = DomUtils.findOne(node => Object.hasOwn(node.attribs, 'data-transition-label'), doc.children);
   assert.ok(label, 'missing energy diagram label');
-  assert.equal(label.attribs['data-transition-label'], '存在电子跃迁');
-  assert.equal(label.attribs['data-no-transition-label'], '未发生带间跃迁');
+  assert.equal(label.attribs['data-transition-label'], '能跨过带隙');
+  assert.equal(label.attribs['data-no-transition-label'], '能量不足以跨过带隙');
 });
 
 test('the photon experiment exposes a teaching wavelength for each material', () => {
@@ -250,7 +314,9 @@ test('a future experiment preserves its static fallback and generates local TeX 
   fs.appendFileSync(path.join(copy, chapter, 'content.html'), '<p><span class="math">\\(E=hc/\\lambda\\)</span></p>');
   const result = buildCourse(copy);
   const html = page(result, 'chapter-01/index.html');
-  assert.match(html, /<div data-lab="photon-energy">/);
+  const fallback = DomUtils.findOne(node => node.attribs['data-lab'] === 'photon-energy', parseDocument(html).children);
+  assert.equal(fallback.attribs.id, 'photon-energy-lab');
+  assert.match(DomUtils.textContent(fallback), /静态对照/);
   assert.doesNotMatch(html, /class="lab-controls"/);
   assert.match(html, /class="katex"/);
   assert(page(result, 'assets/katex/fonts/KaTeX_Main-Regular.woff2'));

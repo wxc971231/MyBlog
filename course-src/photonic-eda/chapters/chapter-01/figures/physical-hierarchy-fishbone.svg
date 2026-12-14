@@ -65,7 +65,7 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
   <text x="524" y="168" text-anchor="middle" class="svg-title">4. 封装芯片</text>
   <path d="M524 190 V228" class="arrow"/>
   <rect x="460" y="228" width="128" height="54" rx="6" class="fill-bg line-blue"/>
-  <text x="524" y="250" text-anchor="middle" class="svg-ink-small">IC / PIC 芯片</text>
+  <text x="524" y="250" text-anchor="middle" class="svg-ink-small">已封装的 IC / PIC</text>
   <text x="524" y="269" text-anchor="middle" class="svg-small">制冷型 FPA 组件</text>
   <path d="M670 134 V96" class="arrow"/>
   <rect x="606" y="42" width="128" height="52" rx="6" class="fill-panel line-amber"/>

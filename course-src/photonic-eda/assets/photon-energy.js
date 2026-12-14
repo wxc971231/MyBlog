@@ -14,9 +14,12 @@
       const gap = Number(material.selectedOptions[0].dataset.gap);
       const energy = factor / wavelength;
       const enough = energy >= gap;
+      // Adjacent wavelengths can straddle the gap but round to the same reading.
+      const digits = energy.toFixed(3) === gap.toFixed(3) ? 4 : 3;
+      const energyText = `${energy.toFixed(digits)} eV`;
       find('[data-wavelength]').textContent = `${wavelength.toFixed(2)} μm`;
-      find('[data-energy]').textContent = `${energy.toFixed(3)} eV`;
-      find('[data-wave-energy]').textContent = `${energy.toFixed(3)} eV`;
+      find('[data-energy]').textContent = energyText;
+      find('[data-wave-energy]').textContent = energyText;
       find('[data-gap-value]').textContent = `${gap.toFixed(3)} eV`;
       for (const button of presets) {
         button.setAttribute('aria-pressed', Number(button.dataset.wave) === wavelength);
@@ -24,8 +27,8 @@
       transition.setAttribute('visibility', enough ? 'visible' : 'hidden');
       label.textContent = enough ? label.dataset.transitionLabel : label.dataset.noTransitionLabel;
       find('[data-result]').textContent = enough
-        ? '满足带间光吸收门槛：光子能量足以把价带电子激发到导带（发生电子跃迁），材料能吸收该波段光并产生光电流，可用于感光探测。'
-        : '不满足带间光吸收门槛：光子能量低于带隙，无法激发电子跃迁，材料对该波段透明，无法直接感光探测。';
+        ? '满足带间光吸收的能量条件。光子有足够的能量把电子从价带推到导带，实际能吸收多少光还要看材料和器件结构。'
+        : '不满足带间光吸收的能量条件。单个光子的能量低于示例带隙，无法靠这种方式把电子从价带推到导带。';
     }
     slider.addEventListener('input', render);
     material.addEventListener('change', () => {

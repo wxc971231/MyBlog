@@ -1,0 +1,77 @@
+<svg viewBox="0 0 880 278" role="img" aria-label="三种硅基工艺的典型器件结构" xmlns="http://www.w3.org/2000/svg">
+  <title>三种硅基工艺的典型器件结构</title>
+  <desc>晶体管用栅极控制沟道电流。硅波导引导光转弯。加速度计中的质量块通过弹性梁连接到两端的固定支座上。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.small{font-size:14px;fill:#526174}
+.panel{fill:#f5f8fc}
+.line{fill:none;stroke:#60758d;stroke-width:1.6}
+.frame{fill:#e6ecf3;stroke:#72869f;stroke-width:1.5}
+.blue{fill:#1f5ca8;font-weight:650}
+.teal{fill:#116e65;font-weight:650}
+.gold{fill:#915915;font-weight:650}
+.b{fill:#e8f1fe;stroke:#6a95c9;stroke-width:1.5}
+.g{fill:#fcf0d9;stroke:#bd914e;stroke-width:1.5}
+.bl{fill:none;stroke:#336dad;stroke-width:2}
+.guide{fill:none;stroke:#578e88;stroke-width:18}
+.beam{fill:none;stroke:#ffffff;stroke-width:2}
+.gl{fill:none;stroke:#ac7020;stroke-width:2}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .small{fill:#b9c8d9}
+  .panel{fill:#223041}
+  .line{stroke:#aebbc9}
+  .frame{fill:#33465e;stroke:#aebbc9}
+  .blue{fill:#8bbcff}
+  .teal{fill:#7cd7c8}
+  .gold{fill:#edc27b}
+  .b{fill:#223b59;stroke:#8bbcff}
+  .g{fill:#443622;stroke:#edc27b}
+  .bl{stroke:#8bbcff}
+  .guide{stroke:#7cd7c8}
+  .beam{stroke:#1a2431}
+  .gl{stroke:#edc27b}
+}
+  </style>
+  <rect class="panel" x="10" y="6" width="278" height="264" rx="7"/>
+  <text x="149" y="35" text-anchor="middle" class="title">CMOS 工艺</text>
+  <text x="149" y="65" text-anchor="middle" class="blue">晶体管 · 剖面</text>
+  <text x="149" y="249" text-anchor="middle" class="title">控制电流的通断</text>
+  <rect class="panel" x="301" y="6" width="278" height="264" rx="7"/>
+  <text x="440" y="35" text-anchor="middle" class="title">硅光工艺</text>
+  <text x="440" y="65" text-anchor="middle" class="teal">弯曲波导 · 俯视</text>
+  <text x="440" y="249" text-anchor="middle" class="title">引导光沿弯道传播</text>
+  <rect class="panel" x="592" y="6" width="278" height="264" rx="7"/>
+  <text x="731" y="35" text-anchor="middle" class="title">微机电工艺（MEMS）</text>
+  <text x="731" y="65" text-anchor="middle" class="gold">加速度计 · 俯视</text>
+  <text x="731" y="249" text-anchor="middle" class="title">感知加速度</text>
+  <rect class="b" x="37" y="159" width="224" height="52"/>
+  <rect class="blue" x="45" y="159" width="54" height="23"/>
+  <rect class="blue" x="199" y="159" width="54" height="23"/>
+  <rect class="frame" x="99" y="150" width="100" height="9"/>
+  <rect class="b" x="104" y="112" width="90" height="38" rx="2"/>
+  <text x="149" y="137" text-anchor="middle">栅极</text>
+  <path class="bl" d="M149 83V112 M72 120V159 M226 120V159 M99 165H199"/>
+  <text x="72" y="109" text-anchor="middle" class="small">源极</text>
+  <text x="226" y="109" text-anchor="middle" class="small">漏极</text>
+  <path class="line" d="M149 187V168"/>
+  <text x="149" y="204" text-anchor="middle" class="small">沟道</text>
+  <path class="guide" d="M326 104H391C448 104 432 184 489 184H554"/>
+  <path class="beam" d="M344 104H376m-7 -5 7 5 -7 5"/>
+  <path class="beam" d="M501 184H536m-7 -5 7 5 -7 5"/>
+  <text x="357" y="88" text-anchor="middle" class="small">光输入</text>
+  <text x="522" y="212" text-anchor="middle" class="small">光输出</text>
+  <text x="509" y="110" text-anchor="middle" class="teal">硅波导</text>
+  <path class="line" d="M492 117H469L448 134"/>
+  <rect class="frame" x="624" y="111" width="18" height="71" rx="2"/>
+  <rect class="frame" x="820" y="111" width="18" height="71" rx="2"/>
+  <path class="gl" d="M642 131H654V115H666V144H678V131H690 M642 166H654V150H666V180H678V166H690 M820 131H808V115H796V144H784V131H772 M820 166H808V150H796V180H784V166H772"/>
+  <rect class="g" x="690" y="104" width="82" height="85" rx="4"/>
+  <text x="731" y="151" text-anchor="middle">质量块</text>
+  <path class="line" d="M666 112V98 M713 207H749 M720 202L713 207L720 212 M742 202L749 207L742 212"/>
+  <text x="666" y="91" text-anchor="middle" class="small">弹性梁</text>
+  <text x="790" y="212" text-anchor="middle" class="small">位移</text>
+</svg>

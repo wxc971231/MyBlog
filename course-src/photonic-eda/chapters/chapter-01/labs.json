@@ -10,8 +10,8 @@
         "maxUm": 14,
         "stepUm": 0.05,
         "defaultUm": 10.0,
-        "transitionLabel": "存在电子跃迁",
-        "noTransitionLabel": "未发生带间跃迁",
+        "transitionLabel": "能跨过带隙",
+        "noTransitionLabel": "能量不足以跨过带隙",
         "materials": [
           {
             "id": "Si",
@@ -45,7 +45,7 @@
           }
         ]
       },
-      "assumptions": "E(eV)=1.239841984/λ(μm)。图中“存在电子跃迁”即光子将价带电子激发至导带（发生带间光吸收、可感光）；本示意仅判断能否跨过带隙门槛，不计算具体吸收效率。"
+      "assumptions": "E(eV)=1.239841984/λ(μm)。图中比较单个光子的能量与示例带隙，只判断带间光吸收的能量条件。箭头表示电子可能从价带跃迁到导带。"
     }
   ]
 }

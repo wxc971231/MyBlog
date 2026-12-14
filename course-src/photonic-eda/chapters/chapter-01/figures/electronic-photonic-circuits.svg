@@ -1,0 +1,73 @@
+<svg viewBox="0 0 880 342" role="img" aria-label="驱动芯片用金属线连接晶体管，硅光芯片用波导连接光器件，两者通过调制器的电极相连" xmlns="http://www.w3.org/2000/svg">
+  <title>驱动芯片和硅光发射芯片内部的信号路径</title>
+  <desc>上方，驱动芯片将数据信号放大，输出电信号接至下方调制器的电极。下方，连续光沿波导通过调制器，携带数据后由耦合器输出。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:18px;font-weight:650}
+.ic{fill:#f1f6fd;stroke:#799dcc;stroke-width:1.5}
+.pic{fill:#eef7f5;stroke:#6ba39c;stroke-width:1.5}
+.metal{fill:none;stroke:#326bac;stroke-width:3}
+.pad{fill:#d3e5fc;stroke:#467ab5;stroke-width:1.5}
+.gate{fill:#537fba}
+.blue{fill:#1f5ca8;font-weight:650}
+.teal{fill:#146b63;font-weight:650}
+.guide{fill:none;stroke:#44877e;stroke-width:8}
+.tip{fill:#44877e}
+.arrow{fill:none;stroke:#ffffff;stroke-width:2}
+.light{fill:none;stroke:#b2701b;stroke-width:3.5}
+.amber{fill:#925614;font-weight:650}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .ic{fill:#202f43;stroke:#7299c8}
+  .pic{fill:#1e3636;stroke:#659d94}
+  .pad{fill:#28486d;stroke:#8bbcff}
+  .metal{stroke:#8bbcff}
+  .blue,.gate{fill:#8bbcff}
+  .teal,.tip{fill:#7cd7c8}
+  .guide{stroke:#7cd7c8}
+  .arrow{stroke:#131a23}
+  .light{stroke:#edc27b}
+  .amber{fill:#edc27b}
+}
+  </style>
+  <rect class="ic" x="136" y="9" width="602" height="119" rx="7"/>
+  <text class="title" x="155" y="34">驱动芯片 · 电子集成电路（IC）</text>
+  <g text-anchor="middle">
+    <text class="blue" x="70" y="60">数据信号</text>
+    <path class="metal" d="M13 86H34V75H53V86H72V75H105V86H251 M205 80L213 86L205 92"/>
+    <g transform="translate(251 65)">
+      <rect class="pad" width="100" height="42" rx="3"/>
+      <path class="gate" d="M10 7H20V35H10Z M28 7H38V35H28Z M46 7H56V35H46Z M64 7H74V35H64Z M82 7H92V35H82Z"/>
+    </g>
+    <g transform="translate(512 65)">
+      <rect class="pad" width="100" height="42" rx="3"/>
+      <path class="gate" d="M10 7H20V35H10Z M28 7H38V35H28Z M46 7H56V35H46Z M64 7H74V35H64Z M82 7H92V35H82Z"/>
+    </g>
+    <text x="301" y="60">晶体管组</text>
+    <text x="562" y="60">晶体管组</text>
+    <path class="metal" d="M351 86H384L398 72H466L480 86H512 M427 66L435 72L427 78"/>
+    <text class="blue" x="431" y="106">金属线</text>
+    <path class="metal" d="M612 86H650V57H669V86H688V57H721V86H802V161H451V186"/>
+    <text class="blue" x="626" y="152">放大后的驱动电信号</text>
+  </g>
+
+  <rect class="pic" x="136" y="187" width="602" height="146" rx="7"/>
+  <text class="title" x="155" y="215">硅光芯片 · 光子集成电路（PIC）</text>
+  <path class="metal" d="M451 185V222 M445 214L451 222L457 214"/>
+  <rect class="pad" x="394" y="224" width="114" height="9" rx="2"/>
+  <rect class="pad" x="394" y="252" width="114" height="9" rx="2"/>
+  <text class="blue" x="521" y="236">电极</text>
+  <path class="guide" d="M136 266H305C352 266 348 242 390 242H512C555 242 551 266 598 266H675 M305 266C352 266 348 290 390 290H512C555 290 551 266 598 266"/>
+  <path class="tip" d="M674 262L738 254V278L674 270Z"/>
+  <path class="arrow" d="M193 266H238 M231 263L238 266L231 269 M613 266H651 M644 263L651 266L644 269"/>
+  <path class="light" d="M15 266H133 M125 260L133 266L125 272 M741 266H862 M854 260L862 266L854 272"/>
+  <g text-anchor="middle">
+    <text class="amber" x="70" y="250">连续光</text>
+    <text class="teal" x="216" y="300">波导</text>
+    <text x="451" y="319">电光调制器</text>
+    <text x="696" y="300">耦合器</text>
+    <text class="amber" x="804" y="250">携带数据的光</text>
+  </g>
+</svg>

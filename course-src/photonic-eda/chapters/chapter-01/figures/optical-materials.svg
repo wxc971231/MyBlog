@@ -1,0 +1,47 @@
+<svg viewBox="0 0 820 196" role="img" aria-label="按 1.55 μm 波长下的光吸收强弱划分的芯片材料" xmlns="http://www.w3.org/2000/svg">
+  <title>按 1.55 μm 波长下的光吸收强弱划分的芯片材料</title>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;fill:#172437}
+.header{font-size:16px;fill:#526174;font-weight:650}
+.bold{font-weight:650}
+.note{font-size:16px;fill:#0b645c}
+.branch{stroke:#6e92bc;fill:none;stroke-width:1.6}
+.group{fill:#eaf1fb;stroke:#1f5ca8;stroke-width:1.4}
+.example{fill:#f6f8fb;stroke:#bdc9da;stroke-width:1}
+.material{fill:#e4f2ef}
+@media(prefers-color-scheme:dark){
+ svg{background:#1a2431}
+ text{fill:#e2eaf4}
+ .header{fill:#aebbc9}
+ .note{fill:#7cd7c8}
+ .branch{stroke:#8bbcff}
+ .group{fill:#22364f;stroke:#8bbcff}
+ .example{fill:#253141;stroke:#536981}
+ .material{fill:#1e3c3a}
+}
+</style>
+  <text x="78" y="29" text-anchor="middle" class="header">光吸收强弱</text>
+  <text x="282" y="29" text-anchor="middle" class="header">代表材料</text>
+  <text x="616" y="29" text-anchor="middle" class="header">典型用途（波长 1.55 μm）</text>
+
+  <path class="branch" d="M140 89H157 M157 66V112 M157 66H174 M157 112H174"/>
+  <rect class="group" x="14" y="47" width="126" height="84" rx="6"/>
+  <text x="77" y="95" text-anchor="middle" class="bold">吸收弱</text>
+  <rect class="example" x="174" y="47" width="220" height="38" rx="6"/>
+  <text x="284" y="72" text-anchor="middle">硅、氮化硅</text>
+  <rect class="material" x="424" y="47" width="382" height="38" rx="6"/>
+  <text x="440" y="72" class="note">做波导芯层，让光沿通道传播</text>
+  <rect class="example" x="174" y="93" width="220" height="38" rx="6"/>
+  <text x="284" y="118" text-anchor="middle">二氧化硅</text>
+  <rect class="material" x="424" y="93" width="382" height="38" rx="6"/>
+  <text x="440" y="118" class="note">做波导包层，帮助把光限制在芯层附近</text>
+
+  <path class="branch" d="M140 163H174"/>
+  <rect class="group" x="14" y="144" width="126" height="38" rx="6"/>
+  <text x="77" y="169" text-anchor="middle" class="bold">吸收较强</text>
+  <rect class="example" x="174" y="144" width="220" height="38" rx="6"/>
+  <text x="284" y="169" text-anchor="middle">锗</text>
+  <rect class="material" x="424" y="144" width="382" height="38" rx="6"/>
+  <text x="440" y="169" class="note">做光探测器的吸收层，把光信号转成电信号</text>
+</svg>

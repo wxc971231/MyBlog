@@ -1,0 +1,35 @@
+<svg viewBox="0 0 820 168" role="img" aria-label="片上波导纵剖面与光的传播方向" xmlns="http://www.w3.org/2000/svg">
+  <title>片上波导纵剖面与光的传播方向</title>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;fill:#172437}
+.bold{font-weight:650}
+.note{font-size:16px;fill:#0b645c}
+.group{fill:#eaf1fb;stroke:#1f5ca8;stroke-width:1.4}
+.example{fill:#f6f8fb;stroke:#bdc9da;stroke-width:1}
+.material{fill:#e4f2ef}
+.light{fill:none;stroke:#0b7469;stroke-width:3}
+@media(prefers-color-scheme:dark){
+ svg{background:#1a2431}
+ text{fill:#e2eaf4}
+ .note{fill:#7cd7c8}
+ .group{fill:#22364f;stroke:#8bbcff}
+ .example{fill:#253141;stroke:#536981}
+ .material{fill:#1e3c3a}
+ .light{stroke:#7cd7c8}
+}
+</style>
+  <g transform="translate(14,14)">
+    <rect class="example" width="792" height="140" rx="7"/>
+    <text x="24" y="35" class="bold">片上波导纵剖面</text>
+    <text x="24" y="71" class="note">芯层和包层吸收的光越少，传输损耗就越低。</text>
+    <text x="24" y="104" class="note">芯层的折射率比包层高，光主要沿芯层传播。</text>
+    <rect class="group" x="378" y="14" width="390" height="112" rx="4"/>
+    <path class="material" d="M379 49H767V91H379Z"/>
+    <text x="573" y="38" text-anchor="middle">包层 · 折射率较低</text>
+    <text x="396" y="76" class="bold">芯层 · 折射率较高</text>
+    <text x="573" y="116" text-anchor="middle">包层 · 折射率较低</text>
+    <text x="573" y="76" class="note">光</text>
+    <path class="light" d="M601 70H743 M732 62L743 70L732 78"/>
+  </g>
+</svg>

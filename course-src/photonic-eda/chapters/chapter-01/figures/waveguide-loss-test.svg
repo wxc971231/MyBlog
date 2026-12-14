@@ -1,0 +1,78 @@
+<svg viewBox="0 0 880 333" role="img" aria-label="不同长度的波导与对应的总损耗（教学示例）" xmlns="http://www.w3.org/2000/svg">
+  <title>不同长度的波导与对应的总损耗（教学示例）</title>
+  <desc>长度为 1、2 和 3 厘米的测试波导，总损耗分别为 2.4、2.8 和 3.2 分贝。斜率为每厘米 0.4 分贝，固定损耗为 2 分贝。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.small{font-size:14px;fill:#526174}
+.panel{fill:#f4f7fb}
+.rule{fill:none;stroke:#c5d2e0;stroke-width:1.2}
+.line{fill:none;stroke:#61758d;stroke-width:1.6}
+.blue{fill:#1f5ca8;font-weight:650}
+.gold{fill:#925614;font-weight:650}
+.g{fill:#fcf0d9;stroke:#bd914e;stroke-width:1.5}
+.guide{fill:none;stroke:#468780;stroke-width:7}
+.light{fill:none;stroke:#a76a19;stroke-width:3}
+.data{fill:none;stroke:#326bac;stroke-width:2.5}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .small{fill:#b9c8d9}
+  .panel{fill:#223041}
+  .rule{stroke:#455a72}
+  .line{stroke:#aebbc9}
+  .blue{fill:#8bbcff}
+  .gold{fill:#edc27b}
+  .g{fill:#443622;stroke:#edc27b}
+  .guide{stroke:#7cd7c8}
+  .light{stroke:#edc27b}
+  .data{stroke:#8bbcff}
+}
+  </style>
+  <rect x="7" y="7" width="425" height="277" rx="7" class="panel"/>
+  <text x="219" y="36" text-anchor="middle" class="title">同样的耦合器，不同长度的波导</text>
+  <rect x="34" y="70" width="20" height="26" rx="2" class="g"/>
+  <path class="guide" d="M54 83h69"/>
+  <rect x="123" y="70" width="20" height="26" rx="2" class="g"/>
+  <text x="88.5" y="70" text-anchor="middle" class="small">1 cm</text>
+  <text x="370" y="89" text-anchor="middle" class="blue">2.4 dB</text>
+  <rect x="34" y="134" width="20" height="26" rx="2" class="g"/>
+  <path class="guide" d="M54 147h138"/>
+  <rect x="192" y="134" width="20" height="26" rx="2" class="g"/>
+  <text x="123.0" y="134" text-anchor="middle" class="small">2 cm</text>
+  <text x="370" y="153" text-anchor="middle" class="blue">2.8 dB</text>
+  <rect x="34" y="198" width="20" height="26" rx="2" class="g"/>
+  <path class="guide" d="M54 211h207"/>
+  <rect x="261" y="198" width="20" height="26" rx="2" class="g"/>
+  <text x="157.5" y="198" text-anchor="middle" class="small">3 cm</text>
+  <text x="370" y="217" text-anchor="middle" class="blue">3.2 dB</text>
+  <rect x="55" y="257" width="17" height="14" rx="2" class="g"/>
+  <text x="81" y="270" text-anchor="start" class="small">两端耦合器</text>
+  <path class="guide" d="M240 264H278"/>
+  <text x="289" y="270" text-anchor="start" class="small">测试波导</text>
+  <text x="658" y="36" text-anchor="middle" class="title">总损耗随波导长度的变化</text>
+  <text x="458" y="63" text-anchor="start" class="small">损耗（dB）</text>
+  <path class="rule" d="M519 219H849"/>
+  <text x="504" y="224" text-anchor="end" class="small">2.0</text>
+  <text x="519" y="247" text-anchor="middle" class="small">0</text>
+  <path class="rule" d="M519 174H849"/>
+  <text x="504" y="179" text-anchor="end" class="small">2.4</text>
+  <text x="623" y="247" text-anchor="middle" class="small">1</text>
+  <path class="rule" d="M519 129H849"/>
+  <text x="504" y="134" text-anchor="end" class="small">2.8</text>
+  <text x="727" y="247" text-anchor="middle" class="small">2</text>
+  <path class="rule" d="M519 84H849"/>
+  <text x="504" y="89" text-anchor="end" class="small">3.2</text>
+  <text x="831" y="247" text-anchor="middle" class="small">3</text>
+  <path class="line" d="M519 73V228H850"/>
+  <path class="data" d="M519 219L831 84"/>
+  <circle cx="623" cy="174" r="5" class="blue"/>
+  <circle cx="727" cy="129" r="5" class="blue"/>
+  <circle cx="831" cy="84" r="5" class="blue"/>
+  <path class="light" d="M623 174H727V129"/>
+  <text x="675" y="197" text-anchor="middle" class="gold">1 cm</text>
+  <text x="740" y="157" text-anchor="start" class="gold">0.4 dB</text>
+  <text x="675" y="272" text-anchor="middle" class="small">波导长度（cm）</text>
+  <text x="440" y="316" text-anchor="middle" class="title">长度每增加 1 cm，总损耗增加 0.4 dB。</text>
+</svg>

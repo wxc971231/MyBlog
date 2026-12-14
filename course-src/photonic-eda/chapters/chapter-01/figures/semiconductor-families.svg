@@ -1,0 +1,94 @@
+<svg viewBox="0 0 880 327" role="img" aria-label="半导体材料常用的元素与传统族号" xmlns="http://www.w3.org/2000/svg">
+  <title>半导体材料常用的元素与传统族号</title>
+  <desc>从元素所在的列读出族号。镓和铟属于 III 族，氮、磷、砷、锑属于 V 族。汞和镉属于 II 族，碲属于 VI 族。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.small{font-size:14px;fill:#526174}
+.panel{fill:#f5f8fc}
+.rule{fill:none;stroke:#c8d5e3;stroke-width:1.2}
+.line{fill:none;stroke:#60758d;stroke-width:1.6}
+.blue{fill:#1f5ca8;font-weight:650}
+.teal{fill:#116e65;font-weight:650}
+.gold{fill:#915915;font-weight:650}
+.b{fill:#e8f1fe;stroke:#6a95c9;stroke-width:1.5}
+.t{fill:#e3f3ef;stroke:#54958c;stroke-width:1.5}
+.g{fill:#fcf0d9;stroke:#bd914e;stroke-width:1.5}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .small{fill:#b9c8d9}
+  .panel{fill:#223041}
+  .rule{stroke:#455a72}
+  .line{stroke:#aebbc9}
+  .blue{fill:#8bbcff}
+  .teal{fill:#7cd7c8}
+  .gold{fill:#edc27b}
+  .b{fill:#223b59;stroke:#8bbcff}
+  .t{fill:#1e3c3a;stroke:#7cd7c8}
+  .g{fill:#443622;stroke:#edc27b}
+}
+  </style>
+  <text x="254" y="26" text-anchor="middle" class="title">元素周期表节选 · 传统族号</text>
+  <text x="697" y="26" text-anchor="middle" class="title">组成元素与材料家族</text>
+  <text x="54" y="62" text-anchor="middle" class="gold">II 族</text>
+  <rect class="panel" x="9" y="73" width="90" height="36" rx="4"/>
+  <rect class="panel" x="9" y="116" width="90" height="36" rx="4"/>
+  <rect class="panel" x="9" y="159" width="90" height="36" rx="4"/>
+  <rect class="g" x="9" y="202" width="90" height="36" rx="4"/>
+  <text x="54" y="226" text-anchor="middle" class="title">Cd 镉</text>
+  <rect class="g" x="9" y="245" width="90" height="36" rx="4"/>
+  <text x="54" y="269" text-anchor="middle" class="title">Hg 汞</text>
+  <text x="154" y="62" text-anchor="middle" class="teal">III 族</text>
+  <rect class="panel" x="109" y="73" width="90" height="36" rx="4"/>
+  <rect class="panel" x="109" y="116" width="90" height="36" rx="4"/>
+  <rect class="t" x="109" y="159" width="90" height="36" rx="4"/>
+  <text x="154" y="183" text-anchor="middle" class="title">Ga 镓</text>
+  <rect class="t" x="109" y="202" width="90" height="36" rx="4"/>
+  <text x="154" y="226" text-anchor="middle" class="title">In 铟</text>
+  <rect class="panel" x="109" y="245" width="90" height="36" rx="4"/>
+  <text x="254" y="62" text-anchor="middle" class="blue">IV 族</text>
+  <rect class="b" x="209" y="73" width="90" height="36" rx="4"/>
+  <text x="254" y="97" text-anchor="middle" class="title">C 碳</text>
+  <rect class="b" x="209" y="116" width="90" height="36" rx="4"/>
+  <text x="254" y="140" text-anchor="middle" class="title">Si 硅</text>
+  <rect class="b" x="209" y="159" width="90" height="36" rx="4"/>
+  <text x="254" y="183" text-anchor="middle" class="title">Ge 锗</text>
+  <rect class="panel" x="209" y="202" width="90" height="36" rx="4"/>
+  <rect class="panel" x="209" y="245" width="90" height="36" rx="4"/>
+  <text x="354" y="62" text-anchor="middle" class="teal">V 族</text>
+  <rect class="t" x="309" y="73" width="90" height="36" rx="4"/>
+  <text x="354" y="97" text-anchor="middle" class="title">N 氮</text>
+  <rect class="t" x="309" y="116" width="90" height="36" rx="4"/>
+  <text x="354" y="140" text-anchor="middle" class="title">P 磷</text>
+  <rect class="t" x="309" y="159" width="90" height="36" rx="4"/>
+  <text x="354" y="183" text-anchor="middle" class="title">As 砷</text>
+  <rect class="t" x="309" y="202" width="90" height="36" rx="4"/>
+  <text x="354" y="226" text-anchor="middle" class="title">Sb 锑</text>
+  <rect class="panel" x="309" y="245" width="90" height="36" rx="4"/>
+  <text x="454" y="62" text-anchor="middle" class="gold">VI 族</text>
+  <rect class="panel" x="409" y="73" width="90" height="36" rx="4"/>
+  <rect class="panel" x="409" y="116" width="90" height="36" rx="4"/>
+  <rect class="panel" x="409" y="159" width="90" height="36" rx="4"/>
+  <rect class="g" x="409" y="202" width="90" height="36" rx="4"/>
+  <text x="454" y="226" text-anchor="middle" class="title">Te 碲</text>
+  <rect class="panel" x="409" y="245" width="90" height="36" rx="4"/>
+  <path class="rule" d="M515 44V281"/>
+  <text x="604" y="78" text-anchor="middle" class="blue">Si</text>
+  <path class="line" d="M674 72H710m-7 -5 7 5 -7 5"/>
+  <text x="793" y="78" text-anchor="middle" class="title">IV 族元素</text>
+  <path class="rule" d="M538 102H865"/>
+  <text x="604" y="138" text-anchor="middle" class="teal">In + P</text>
+  <path class="line" d="M674 132H710m-7 -5 7 5 -7 5"/>
+  <text x="793" y="138" text-anchor="middle" class="title">III-V 族</text>
+  <path class="rule" d="M538 162H865"/>
+  <text x="604" y="198" text-anchor="middle" class="gold">Hg + Cd + Te</text>
+  <path class="line" d="M674 192H710m-7 -5 7 5 -7 5"/>
+  <text x="793" y="198" text-anchor="middle" class="title">II-VI 族</text>
+  <path class="rule" d="M538 222H865"/>
+  <text x="604" y="258" text-anchor="middle" class="blue">Si + C</text>
+  <path class="line" d="M674 252H710m-7 -5 7 5 -7 5"/>
+  <text x="793" y="258" text-anchor="middle" class="title">IV-IV 族</text>
+  <text x="440" y="311" text-anchor="middle" class="small">同色的列可以配对读族号。例如，铟在 III 族，磷在 V 族，磷化铟属于 III-V 族。</text>
+</svg>

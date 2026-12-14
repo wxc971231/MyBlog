@@ -25,7 +25,7 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
 }
 </style>
   <!-- Incoming IR radiation -->
-  <text x="246" y="19" text-anchor="middle" class="svg-title">入射中/长波红外辐射（经杜瓦光学窗口）</text>
+  <text x="246" y="19" text-anchor="middle" class="svg-title">红外辐射从杜瓦窗口进入</text>
   <path d="M66 28V56 m-5 -6 5 6 5 -6 M156 28V56 m-5 -6 5 6 5 -6 M246 28V56 m-5 -6 5 6 5 -6 M336 28V56 m-5 -6 5 6 5 -6 M426 28V56 m-5 -6 5 6 5 -6" class="arrow-amber"/>
 
   <!-- Platform boundary panels (drawn first so connectors sit cleanly on top) -->
@@ -33,11 +33,11 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
   <rect x="24" y="204" width="444" height="110" rx="7" class="fill-panel line-blue dashed"/>
 
   <!-- Upper Platform: Compound IR Detector -->
-  <text x="246" y="77" text-anchor="middle" class="svg-badge-amber">上方裸片：化合物红外产线（IDM 深度定制）</text>
+  <text x="246" y="77" text-anchor="middle" class="svg-badge-amber">上层裸片 · 红外探测阵列</text>
   <rect x="36" y="84" width="420" height="22" rx="3" class="fill-gray line-gray"/>
   <text x="246" y="99" text-anchor="middle" class="svg-ink-small">生长衬底（可减薄或去除）</text>
   <rect x="36" y="108" width="420" height="44" rx="3" class="fill-amber line-amber"/>
-  <text x="246" y="125" text-anchor="middle" class="svg-ink-bold">HgCdTe 窄带隙红外吸收层（像元阵列）</text>
+  <text x="246" y="125" text-anchor="middle" class="svg-ink-bold">碲镉汞红外吸收层（像元阵列）</text>
 
   <path d="M468 95H496" class="arrow"/>
   <text x="504" y="99" class="svg-small">化合物生长衬底</text>
@@ -68,8 +68,8 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
     <circle cx="417" cy="182" r="10" class="fill-amber line-amber"/>
   </g>
   <path d="M456 182H496" class="arrow"/>
-  <text x="504" y="178" class="svg-ink-bold">微米级铟凸点逐像元压焊</text>
-  <text x="504" y="195" class="svg-small">底部填充胶缓解深冷热应力</text>
+  <text x="504" y="178" class="svg-ink-bold">铟凸点连接上下两层</text>
+  <text x="504" y="195" class="svg-small">填充材料可缓解热应力</text>
 
   <!-- Lower Platform: Silicon CMOS ROIC -->
   <g>
@@ -80,15 +80,15 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
     <rect x="384" y="212" width="66" height="20" class="fill-blue line-blue"/>
   </g>
   <rect x="36" y="234" width="420" height="34" rx="3" class="fill-blue line-blue"/>
-  <text x="246" y="255" text-anchor="middle" class="svg-ink-bold">硅基 ROIC 模拟与混合信号读出电路</text>
+  <text x="246" y="255" text-anchor="middle" class="svg-ink-bold">硅基读出集成电路（ROIC）</text>
   <rect x="36" y="270" width="420" height="20" rx="3" class="fill-gray line-gray"/>
   <text x="246" y="284" text-anchor="middle" class="svg-ink-small">硅衬底</text>
-  <text x="246" y="306" text-anchor="middle" class="svg-badge">下方裸片：硅基 CMOS 产线（Foundry 代工）</text>
+  <text x="246" y="306" text-anchor="middle" class="svg-badge">下层裸片 · 硅读出电路</text>
 
   <path d="M468 222H496 M468 251H496 M468 280H496" class="arrow"/>
   <text x="504" y="226" class="svg-small">ROIC 像元积分读出单元</text>
   <text x="504" y="255" class="svg-small">逐像元放大与信号读出</text>
-  <text x="504" y="284" class="svg-small">整体封装于深冷真空杜瓦</text>
+  <text x="504" y="284" class="svg-small">在杜瓦内低温工作</text>
 
   <!-- Output -->
   <path d="M246 314V340 m-5 -6 5 6 5 -6" class="arrow-blue"/>

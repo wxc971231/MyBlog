@@ -1,0 +1,91 @@
+<svg viewBox="0 0 664 484" role="img" aria-label="条形波导、Y 形分束器、光栅耦合器与微环滤波器的结构和光路" xmlns="http://www.w3.org/2000/svg">
+  <title>四种无源光器件的结构与光路</title>
+  <desc>箭头指示光的传播方向。光栅耦合器从侧面观察，其他三种器件从上方观察。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.panel{fill:#f6f8fb;stroke:#c6d3e2;stroke-width:1}
+.action{fill:#1f5ca8;font-size:16px;font-weight:650}
+.device{font-size:16px;font-weight:650}
+.summary{font-size:15px;font-weight:650}
+.label{fill:#526174;font-size:13px}
+.guide{stroke:#3c847c;stroke-width:14;fill:none}
+.clad{fill:#eaf1fb;stroke:#6e92bc;stroke-width:1}
+.core{fill:#3c847c}
+.beam{fill:none;stroke:#ffffff;stroke-width:2.2}
+.light{fill:none;stroke:#97611c;stroke-width:2.4}
+.leader{fill:none;stroke:#64748a;stroke-width:1.2}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .panel{fill:#202d3e;stroke:#536981}
+  .action{fill:#8bbcff}
+  .label{fill:#b6c5d6}
+  .guide{stroke:#79bbb2}
+  .clad{fill:#22364f;stroke:#8bbcff}
+  .core{fill:#79bbb2}
+  .beam{stroke:#131a23}
+  .light{stroke:#edc27b}
+  .leader{stroke:#aebbc9}
+}
+  </style>
+  <g transform="translate(8,8)">
+    <rect class="panel" width="318" height="228" rx="10"/>
+    <text x="19" y="28" class="action">导光</text>
+    <text x="298" y="28" text-anchor="end" class="device">条形波导</text>
+    <path class="guide" d="M26 149H82C155 149 163 80 236 80H292"/>
+    <path class="beam" d="M37 149H73 M68 145L73 149L68 153 M145 126L173 103 M166 103L173 103L172 110 M245 80H281 M276 76L281 80L276 84"/>
+    <text x="26" y="131" class="label">输入</text>
+    <text x="292" y="62" text-anchor="end" class="label">输出</text>
+    <text x="94" y="78" text-anchor="middle">弯曲的波导</text>
+    <path class="leader" d="M94 86V98L132 123"/>
+    <text x="159" y="214" text-anchor="middle" class="summary">光沿着一条连续的通道转弯</text>
+  </g>
+  <g transform="translate(338,8)">
+    <rect class="panel" width="318" height="228" rx="10"/>
+    <text x="19" y="28" class="action">分光</text>
+    <text x="298" y="28" text-anchor="end" class="device">Y 形分束器</text>
+    <path class="guide" d="M26 117H105C169 117 174 78 237 78H292 M105 117C169 117 174 156 237 156H292"/>
+    <path class="beam" d="M37 117H82 M77 113L82 117L77 121 M241 78H281 M276 74L281 78L276 82 M241 156H281 M276 152L281 156L276 160"/>
+    <text x="26" y="99" class="label">输入</text>
+    <text x="292" y="60" text-anchor="end" class="label">输出 1</text>
+    <text x="292" y="182" text-anchor="end" class="label">输出 2</text>
+    <text x="110" y="73" text-anchor="middle">波导分支</text>
+    <path class="leader" d="M110 81V91L139 103"/>
+    <text x="159" y="214" text-anchor="middle" class="summary">一路光分到两条支路中</text>
+  </g>
+  <g transform="translate(8,248)">
+    <rect class="panel" width="318" height="228" rx="10"/>
+    <text x="19" y="28" class="action">耦合</text>
+    <text x="298" y="28" text-anchor="end" class="device">光栅耦合器</text>
+    <text x="19" y="53" class="label">侧视图</text>
+    <rect class="clad" x="26" y="151" width="266" height="22" rx="2"/>
+    <path class="core" d="M26 136H132V144H140V136H148V144H156V136H164V144H172V136H180V144H188V136H196V144H204V136H212V144H220V136H228V151H26Z"/>
+    <path class="beam" d="M38 144H111 M106 140L111 144L106 148"/>
+    <g transform="translate(191,98) rotate(16)">
+      <rect class="clad" x="-27" y="-56" width="54" height="56"/>
+      <rect class="core" x="-9" y="-56" width="18" height="56"/>
+      <path class="beam" d="M0 -5V-48 M-4 -43L0 -48L4 -43"/>
+      <path class="light" d="M-29 46L-8 6 M0 39V6 M-4 11L0 6L4 11 M29 32L8 6"/>
+    </g>
+    <text x="247" y="78">光纤</text>
+    <text x="26" y="123" class="label">片上波导</text>
+    <text x="249" y="123">光栅</text>
+    <path class="leader" d="M245 119H236L221 132"/>
+    <text x="159" y="214" text-anchor="middle" class="summary">光栅把片上波导中的光引向光纤</text>
+  </g>
+  <g transform="translate(338,248)">
+    <rect class="panel" width="318" height="228" rx="10"/>
+    <text x="19" y="28" class="action">滤波</text>
+    <text x="298" y="28" text-anchor="end" class="device">微环滤波器</text>
+    <path class="guide" d="M26 61H292 M26 160H292"/>
+    <circle class="guide" cx="159" cy="110.5" r="32"/>
+    <path class="beam" d="M37 160H83 M78 156L83 160L78 164 M239 160H281 M276 156L281 160L276 164 M100 61H37 M42 57L37 61L42 65"/>
+    <path class="beam" d="M183 132A32 32 0 0 0 184 91 M183 98L184 91L191 93 M135 89A32 32 0 0 0 134 130 M135 123L134 130L127 128"/>
+    <text x="26" y="91" class="label">选出的波长</text>
+    <text x="26" y="144" class="label">多波长输入</text>
+    <text x="292" y="144" text-anchor="end" class="label">其余波长</text>
+    <text x="159" y="115" text-anchor="middle">微环</text>
+    <text x="159" y="214" text-anchor="middle" class="summary">特定波长的光经微环转入另一条波导</text>
+  </g>
+</svg>

@@ -1,0 +1,107 @@
+<svg viewBox="0 0 664 518" role="img" aria-label="左列为电控电和电控光，右列为电转光和光转电" xmlns="http://www.w3.org/2000/svg">
+  <title>四种典型器件的工作原理：电控电、电转光、电控光和光转电</title>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:15px;font-weight:650;fill:#172437}
+.svg-small{font-size:13px;fill:#526174}
+.svg-ink-small{font-size:13px;fill:#172437}
+.svg-ink-bold{font-size:13px;font-weight:650;fill:#172437}
+.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
+.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
+.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+.panel{fill:#f6f8fb;stroke:#c6d3e2;stroke-width:1}
+.action{fill:#1f5ca8;font-size:16px;font-weight:650}
+.device{fill:#172437;font-size:16px;font-weight:650}
+.guide{fill:none;stroke:#0b7469;stroke-width:4}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  .panel{fill:#202d3e;stroke:#536981}
+  .device{fill:#e2eaf4}
+  .action{fill:#8bbcff}
+  .guide{stroke:#7cd7c8}
+  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
+  .svg-small{fill:#a4b4c6}
+  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
+  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
+}
+</style>
+  <text x="167" y="25" text-anchor="middle" class="device">信号控制</text>
+  <text x="497" y="25" text-anchor="middle" class="device">光电转换</text>
+  <g transform="translate(8,42)">
+    <rect class="panel" width="318" height="228" rx="10"/>
+  <text x="19" y="28" text-anchor="start" class="action">电控电</text>
+  <text x="298" y="28" text-anchor="end" class="device">场效应晶体管</text>
+    <g transform="translate(41,32)">
+    <rect x="18" y="104" width="200" height="54" class="fill-gray line-gray"/>
+    <rect x="28" y="104" width="44" height="22" class="fill-blue line-blue"/>
+    <rect x="164" y="104" width="44" height="22" class="fill-blue line-blue"/>
+    <rect x="78" y="92" width="80" height="12" class="fill-amber line-amber"/>
+    <rect x="78" y="72" width="80" height="20" class="fill-gray line-gray"/>
+    <path d="M50 104V48 M118 72V38 M186 104V48" class="arrow"/>
+    <text x="50" y="40" text-anchor="middle" class="svg-title">源极</text>
+    <text x="118" y="30" text-anchor="middle" class="svg-title">栅极</text>
+    <text x="186" y="40" text-anchor="middle" class="svg-title">漏极</text>
+    <path d="M72 115H164" class="line-blue dashed" fill="none" stroke-width="3"/>
+    <text x="118" y="142" text-anchor="middle" class="svg-small">导电沟道</text>
+    </g>
+  <text x="159" y="214" text-anchor="middle" class="svg-title">栅极电压控制沟道电流</text>
+  </g>
+  <g transform="translate(338,42)">
+    <rect class="panel" width="318" height="228" rx="10"/>
+  <text x="19" y="28" text-anchor="start" class="action">电转光</text>
+  <text x="298" y="28" text-anchor="end" class="device">半导体激光器</text>
+    <g transform="translate(41,32)">
+    <rect x="18" y="74" width="124" height="28" class="fill-gray line-gray"/>
+    <rect x="18" y="102" width="124" height="22" class="fill-amber line-amber"/>
+    <rect x="18" y="124" width="124" height="28" class="fill-gray line-gray"/>
+    <text x="80" y="117" text-anchor="middle" class="svg-small">发光区</text>
+    <path d="M18 74V152 M142 74V152" class="line-blue" stroke-width="3"/>
+    <text x="80" y="63" text-anchor="middle" class="svg-small">反射端面</text>
+    <path d="M48 59H18V70 M112 59H142V70" class="arrow"/>
+    <path d="M80 28V48 m-4 -5 4 5 4 -5" class="arrow"/>
+    <text x="114" y="38" class="svg-small">电流注入</text>
+    <path d="M142 113H220 M142 113l76 -16 M142 113l76 16" class="line-amber" stroke-width="2.8" fill="none"/>
+    <text x="190" y="88" text-anchor="middle" class="svg-small">激光输出</text>
+    </g>
+  <text x="159" y="214" text-anchor="middle" class="svg-title">注入电流，产生激光</text>
+  </g>
+  <g transform="translate(8,282)">
+    <rect class="panel" width="318" height="228" rx="10"/>
+  <text x="19" y="28" text-anchor="start" class="action">电控光</text>
+  <text x="298" y="28" text-anchor="end" class="device">电光调制器</text>
+    <g transform="translate(41,32)">
+    <path class="guide" d="M-9 103H24C48 103 45 74 70 74H166C191 74 188 103 212 103H245 M24 103C48 103 45 132 70 132H166C191 132 188 103 212 103"/>
+    <rect x="75" y="56" width="86" height="11" rx="2" class="fill-blue line-blue"/>
+    <rect x="75" y="81" width="86" height="11" rx="2" class="fill-blue line-blue"/>
+    <path d="M118 30V51 m-4 -5 4 5 4 -5" class="arrow-blue"/>
+    <text x="118" y="23" class="svg-title" text-anchor="middle">电信号</text>
+    <text x="118" y="111" class="svg-small" text-anchor="middle">改变上支路的光相位</text>
+    <text x="8" y="84" class="svg-small" text-anchor="middle">连续光</text>
+    <text x="227" y="84" class="svg-small" text-anchor="middle">调制光</text>
+    <path class="arrow-amber" d="M-26 103H10 m-6 -5 6 5 -6 5 M227 103H262 m-6 -5 6 5 -6 5"/>
+    <text x="35" y="149" class="svg-small" text-anchor="middle">分光</text>
+    <text x="201" y="149" class="svg-small" text-anchor="middle">合光</text>
+    </g>
+  <text x="159" y="214" text-anchor="middle" class="svg-title">电信号改变输出光的强度</text>
+  </g>
+  <g transform="translate(338,282)">
+    <rect class="panel" width="318" height="228" rx="10"/>
+  <text x="19" y="28" text-anchor="start" class="action">光转电</text>
+  <text x="298" y="28" text-anchor="end" class="device">光电二极管</text>
+    <g transform="translate(21,32)">
+    <rect x="36" y="80" width="146" height="27" class="fill-blue line-blue"/>
+    <rect x="36" y="107" width="146" height="24" class="fill-panel line-gray dashed"/>
+    <rect x="36" y="131" width="146" height="27" class="fill-teal line-teal"/>
+    <text x="109" y="99" text-anchor="middle" class="svg-title">N 区</text>
+    <text x="109" y="124" text-anchor="middle" class="svg-small">耗尽区</text>
+    <text x="109" y="150" text-anchor="middle" class="svg-title">P 区</text>
+    <path d="M54 30 l26 42 m-9 -4 9 4 -1 -10 M90 30 l26 42 m-9 -4 9 4 -1 -10" class="line-amber" fill="none" stroke-width="2.6"/>
+    <text x="72" y="22" text-anchor="middle" class="svg-small">入射光</text>
+    <path d="M182 96h24v46h-24" class="arrow"/>
+    <text x="211" y="123" class="svg-small">光电流</text>
+    </g>
+  <text x="159" y="214" text-anchor="middle" class="svg-title">吸收入射光，产生光电流</text>
+  </g>
+</svg>

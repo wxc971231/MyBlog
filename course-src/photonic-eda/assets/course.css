@@ -1,3 +1,11 @@
+/* Prefer full-width Chinese quotation marks without changing Latin text or digits. */
+@font-face {
+  font-family: "Chinese Quotes";
+  src: local("PingFang SC Regular"), local("PingFangSC-Regular"),
+       local("Microsoft YaHei"), local("Noto Sans CJK SC"), local("Source Han Sans SC");
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
 :root {
   color-scheme: light;
   --paper: #fff;
@@ -44,7 +52,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.82 system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font: 16px/1.82 "Chinese Quotes", system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   overflow-wrap: break-word;
 }
 a { color: var(--accent); text-underline-offset: .18em; }
@@ -325,6 +333,23 @@ table { width: 100%; min-width: 390px; border-collapse: collapse; font-size: .9r
 th, td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 th { background: var(--panel); font-weight: 650; }
 tbody tr:last-child td { border-bottom: 0; }
+.product-checklist :is(th, td) { vertical-align: middle; }
+.product-checklist th { white-space: nowrap; }
+.product-checklist tbody tr:last-child th { border-bottom: 0; }
+@media screen {
+  .product-checklist { min-width: 40rem; }
+  .product-checklist th:first-child { position: sticky; left: 0; }
+  .wafer-records { min-width: 32rem; }
+  .wafer-records :is(th, td):first-child { width: 23%; }
+}
+.detector-bands :is(th, td) { text-align: center; vertical-align: middle; }
+.detector-bands th:is(:first-child, :nth-last-child(-n+2)) { white-space: nowrap; }
+.detector-bands :is(th, td):nth-last-child(4) { white-space: nowrap; }
+@media screen and (max-width: 580px) {
+  .detector-bands { min-width: 0; font-size: .85rem; }
+  .detector-bands :is(th, td) { padding: .5rem .17rem; }
+  .detector-bands :is(th, td):nth-last-child(4) { white-space: normal; min-width: 3.1em; text-wrap: balance; }
+}
 .process {
   display: grid;
   grid-template-columns: minmax(90px, 155px) minmax(0, 1fr);
@@ -412,6 +437,28 @@ legend { max-width: 100%; padding: 0 .3rem; font-weight: 650; }
   .directory-panel > summary { min-height: 2.25rem; margin-bottom: 0; }
   .directory-resize { display: none; }
   main { padding: 1.4rem 1rem 3rem; }
+}
+
+/* Keep the whole map in the article, but let readers pan the enlarged map. */
+@media screen and (max-width: 900px) {
+  .figure-preview:has(> img[src$="/chapter-01-map.svg"]) {
+    overflow: auto;
+    overscroll-behavior: contain;
+    grid-template-columns: max-content;
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+  .figure-preview:has(> img[src$="/chapter-01-map.svg"]) .figure-preview-bar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: calc(100vw - var(--preview-gutter) - 2px);
+    background: var(--paper);
+  }
+  .figure-preview > img[src$="/chapter-01-map.svg"] {
+    width: min(250vw, 68rem);
+    height: auto;
+  }
 }
 
 @media (max-width: 580px) {

@@ -1,6 +1,6 @@
-<svg viewBox="0 0 880 364" role="img" aria-label="打开外壳的光模块发射端俯视图，标出从激光器到光纤的光路和两处损耗排查位置" xmlns="http://www.w3.org/2000/svg">
-  <title>硅光模块发射端的光路与损耗</title>
-  <desc>模块内的激光器位于硅光芯片外。连续光沿波导进入电光调制器，加载电信号携带的数据后，经芯片边缘的耦合器进入输出光纤。</desc>
+<svg viewBox="0 0 880 364" role="img" aria-label="打开外壳的光模块发射端俯视图，标出驱动芯片、调制器上支路的移相器和从激光器到光纤的光路" xmlns="http://www.w3.org/2000/svg">
+  <title>硅光模块发射端的电信号与光信号</title>
+  <desc>模块内的激光器位于硅光芯片外。电光调制器上支路的两条电极之间是移相器的作用区域。调制后的光经芯片边缘的耦合器进入输出光纤。</desc>
   <style>
 svg{background:#ffffff}
 text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
@@ -15,6 +15,10 @@ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto S
 .blue{fill:#1f5ca8;font-weight:650}
 .chip{fill:#e4f2ef;stroke:#478982;stroke-width:1.7}
 .guide{fill:none;stroke:#3c847c;stroke-width:8}
+.phase{fill:none;stroke:#7450ad;stroke-width:8}
+.phase-line{fill:none;stroke:#69449e;stroke-width:1.9}
+.phase-label{fill:#69449e;font-weight:700}
+.phase-point{fill:#ffffff;stroke:#69449e;stroke-width:2}
 .core{fill:#3c847c}
 .teal{fill:#146b63;font-weight:650}
 .laser{fill:#fcf0da;stroke:#b1843e;stroke-width:1.5}
@@ -37,6 +41,10 @@ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto S
   .blue{fill:#8bbcff}
   .chip{fill:#1e3c3a;stroke:#79bbb2}
   .guide,.inside{stroke:#79bbb2}
+  .phase{stroke:#bea1ed}
+  .phase-line{stroke:#d5baff}
+  .phase-label{fill:#d5baff}
+  .phase-point{fill:#1e2736;stroke:#d5baff}
   .core{fill:#79bbb2}
   .teal{fill:#7cd7c8}
   .laser{fill:#443622;stroke:#dbb671}
@@ -72,6 +80,10 @@ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto S
   <rect class="driver" x="412" y="131" width="88" height="8" rx="2"/>
   <rect class="driver" x="412" y="155" width="88" height="8" rx="2"/>
   <path class="data" d="M456 84V126 M450 119L456 126L462 119"/>
+  <path class="phase" d="M412 147H500"/>
+  <path class="phase-line" d="M496 147L524 119H545"/>
+  <circle class="phase-point" cx="496" cy="147" r="3.5"/>
+  <text x="552" y="125" class="title phase-label">移相器</text>
   <text x="331" y="222" text-anchor="middle">波导</text>
   <text x="456" y="226" text-anchor="middle" class="title">电光调制器</text>
   <text x="566" y="152" text-anchor="middle" class="teal">调制光</text>
@@ -94,8 +106,8 @@ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto S
   <!-- Two checks, anchored to the relevant sections of the path -->
   <path class="inside" d="M304 244V252H589V244 M355 252V296"/>
   <path class="interface" d="M616 244V252H724V244 M670 252V296"/>
-  <text x="355" y="318" text-anchor="middle" class="title teal">片内损耗</text>
-  <text x="355" y="344" text-anchor="middle">分别测量光通过波导和调制器时的损耗</text>
-  <text x="670" y="318" text-anchor="middle" class="title amber">输出耦合损耗</text>
-  <text x="670" y="344" text-anchor="middle">检查耦合器与光纤是否对准</text>
+  <text x="355" y="318" text-anchor="middle" class="title teal">电控光</text>
+  <text x="355" y="344" text-anchor="middle">驱动电压改变两路光的相位差</text>
+  <text x="670" y="318" text-anchor="middle" class="title amber">光输出</text>
+  <text x="670" y="344" text-anchor="middle">耦合器把光送入光纤</text>
 </svg>

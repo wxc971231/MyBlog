@@ -1,5 +1,5 @@
-<svg viewBox="0 0 920 326" role="img" aria-label="从材料到整机系统的6级物理层级鱼骨图，上方为关键工艺转化环节，下方为典型实体与延伸概念" xmlns="http://www.w3.org/2000/svg">
-  <title>从材料到系统：光电产品 6 级物理层级鱼骨图</title><style>
+<svg viewBox="0 0 920 326" role="img" aria-label="从材料到整机的六个物理层级，上方列出各层的加工或装配环节，下方给出实例。" xmlns="http://www.w3.org/2000/svg">
+  <title>从材料到整机的六个物理层级</title><style>
 svg{background:#ffffff}
 text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 .svg-title{font-size:14.5px;font-weight:650;fill:#172437}
@@ -24,8 +24,8 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
   .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
 }
 </style>
-  <text x="20" y="24" class="svg-badge-teal">▲ 上方分支：相邻层级间的关键转化工艺与制造环节</text>
-  <text x="20" y="312" class="svg-badge-amber">▼ 下方分支：各层级对应的典型实体、形态与延伸概念</text>
+  <text x="20" y="24" class="svg-badge-teal">▲ 各层的关键工艺与装配环节</text>
+  <text x="20" y="312" class="svg-badge-amber">▼ 各层的典型实例</text>
   <path d="M18 164 H898 m-10 -7 10 7 -10 7" class="arrow-blue" stroke-width="2.4"/>
   <path d="M86 134 V96" class="arrow"/>
   <rect x="22" y="42" width="128" height="52" rx="6" class="fill-panel line-teal"/>
@@ -35,8 +35,8 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
   <text x="86" y="168" text-anchor="middle" class="svg-title">1. 材料</text>
   <path d="M86 190 V228" class="arrow"/>
   <rect x="22" y="228" width="128" height="54" rx="6" class="fill-bg line-teal"/>
-  <text x="86" y="250" text-anchor="middle" class="svg-ink-small">Si / GaAs / InP</text>
-  <text x="86" y="269" text-anchor="middle" class="svg-small">HgCdTe / SiN</text>
+  <text x="86" y="250" text-anchor="middle" class="svg-ink-small">硅、砷化镓、磷化铟</text>
+  <text x="86" y="269" text-anchor="middle" class="svg-small">碲镉汞、氮化硅</text>
   <path d="M232 134 V96" class="arrow"/>
   <rect x="168" y="42" width="128" height="52" rx="6" class="fill-panel line-teal"/>
   <text x="232" y="63" text-anchor="middle" class="svg-ink-bold">微纳制造工艺</text>
@@ -49,42 +49,42 @@ text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang
   <text x="232" y="269" text-anchor="middle" class="svg-small">激光器 / 波导</text>
   <path d="M378 134 V96" class="arrow"/>
   <rect x="314" y="42" width="128" height="52" rx="6" class="fill-panel line-blue"/>
-  <text x="378" y="63" text-anchor="middle" class="svg-ink-bold">晶圆加工与划片</text>
-  <text x="378" y="82" text-anchor="middle" class="svg-small">Wafer / 良率筛选</text>
+  <text x="378" y="63" text-anchor="middle" class="svg-ink-bold">晶圆测试与划片</text>
+  <text x="378" y="82" text-anchor="middle" class="svg-small">筛选合格裸片</text>
   <rect x="316" y="136" width="124" height="54" rx="8" class="fill-blue line-blue"/>
   <text x="378" y="168" text-anchor="middle" class="svg-title">3. 裸片 / 芯粒</text>
   <path d="M378 190 V228" class="arrow"/>
   <rect x="314" y="228" width="128" height="54" rx="6" class="fill-bg line-blue"/>
-  <text x="378" y="250" text-anchor="middle" class="svg-ink-small">单芯片 Die / ROIC</text>
-  <text x="378" y="269" text-anchor="middle" class="svg-small">模块化 Chiplet</text>
+  <text x="378" y="250" text-anchor="middle" class="svg-ink-small">处理器裸片</text>
+  <text x="378" y="269" text-anchor="middle" class="svg-small">计算芯粒</text>
   <path d="M524 134 V96" class="arrow"/>
   <rect x="460" y="42" width="128" height="52" rx="6" class="fill-panel line-blue"/>
-  <text x="524" y="63" text-anchor="middle" class="svg-ink-bold">电光封装与集成</text>
-  <text x="524" y="82" text-anchor="middle" class="svg-small">互连 / 光耦合 / 气密</text>
+  <text x="524" y="63" text-anchor="middle" class="svg-ink-bold">光电封装与集成</text>
+  <text x="524" y="82" text-anchor="middle" class="svg-small">连接电路与光路</text>
   <rect x="462" y="136" width="124" height="54" rx="8" class="fill-blue line-blue"/>
   <text x="524" y="168" text-anchor="middle" class="svg-title">4. 封装芯片</text>
   <path d="M524 190 V228" class="arrow"/>
   <rect x="460" y="228" width="128" height="54" rx="6" class="fill-bg line-blue"/>
-  <text x="524" y="250" text-anchor="middle" class="svg-ink-small">已封装的 IC / PIC</text>
-  <text x="524" y="269" text-anchor="middle" class="svg-small">制冷型 FPA 组件</text>
+  <text x="524" y="250" text-anchor="middle" class="svg-ink-small">电子芯片、光子芯片</text>
+  <text x="524" y="269" text-anchor="middle" class="svg-small">红外探测器组件</text>
   <path d="M670 134 V96" class="arrow"/>
   <rect x="606" y="42" width="128" height="52" rx="6" class="fill-panel line-amber"/>
-  <text x="670" y="63" text-anchor="middle" class="svg-ink-bold">板级贴装与装调</text>
-  <text x="670" y="82" text-anchor="middle" class="svg-small">PCB / 光学准直</text>
+  <text x="670" y="63" text-anchor="middle" class="svg-ink-bold">电路板装配</text>
+  <text x="670" y="82" text-anchor="middle" class="svg-small">光纤对准与固定</text>
   <rect x="608" y="136" width="124" height="54" rx="8" class="fill-amber line-amber"/>
   <text x="670" y="168" text-anchor="middle" class="svg-title">5. 模组与板卡</text>
   <path d="M670 190 V228" class="arrow"/>
   <rect x="606" y="228" width="128" height="54" rx="6" class="fill-bg line-amber"/>
-  <text x="670" y="250" text-anchor="middle" class="svg-ink-small">高速光模块 / 机芯</text>
+  <text x="670" y="250" text-anchor="middle" class="svg-ink-small">光模块、红外机芯</text>
   <text x="670" y="269" text-anchor="middle" class="svg-small">GPU 加速卡</text>
   <path d="M816 134 V96" class="arrow"/>
   <rect x="752" y="42" width="128" height="52" rx="6" class="fill-panel line-amber"/>
-  <text x="816" y="63" text-anchor="middle" class="svg-ink-bold">系统集成与算法</text>
+  <text x="816" y="63" text-anchor="middle" class="svg-ink-bold">整机与系统集成</text>
   <text x="816" y="82" text-anchor="middle" class="svg-small">软硬件协同验证</text>
   <rect x="754" y="136" width="124" height="54" rx="8" class="fill-amber line-amber"/>
   <text x="816" y="168" text-anchor="middle" class="svg-title">6. 整机与系统</text>
   <path d="M816 190 V228" class="arrow"/>
   <rect x="752" y="228" width="128" height="54" rx="6" class="fill-bg line-amber"/>
-  <text x="816" y="250" text-anchor="middle" class="svg-ink-small">数据中心 / 热像仪</text>
-  <text x="816" y="269" text-anchor="middle" class="svg-small">激光雷达整机</text>
+  <text x="816" y="250" text-anchor="middle" class="svg-ink-small">热像仪、服务器</text>
+  <text x="816" y="269" text-anchor="middle" class="svg-small">计算集群</text>
 </svg>

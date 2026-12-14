@@ -28,10 +28,10 @@ text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto S
   <text x="65" y="87" text-anchor="middle" class="title">设计</text>
   <text x="233" y="75" text-anchor="middle" class="blue">器件版图与参数</text>
   <text x="233" y="98" text-anchor="middle">仿真和样片测试结果</text>
-  <text x="487" y="75" text-anchor="middle" class="gold">筛选低损耗走线</text>
+  <text x="487" y="75" text-anchor="middle" class="gold">筛选调制器设计</text>
   <text x="487" y="98" text-anchor="middle">用代理模型加快搜索</text>
   <text x="740" y="75" text-anchor="middle" class="teal">未参与建模的新设计</text>
-  <text x="740" y="98" text-anchor="middle">仿真预测与实测损耗</text>
+  <text x="740" y="98" text-anchor="middle">带宽、消光比与损耗</text>
   <text x="65" y="161" text-anchor="middle" class="title">制造</text>
   <text x="233" y="149" text-anchor="middle" class="blue">机台日志</text>
   <text x="233" y="172" text-anchor="middle">晶圆线宽抽测值</text>

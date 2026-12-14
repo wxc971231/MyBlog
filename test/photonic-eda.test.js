@@ -46,7 +46,7 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
   const nodes = DomUtils.findAll(DomUtils.isTag, parseDocument(html).children);
   const ids = new Set(nodes.map(node => node.attribs.id));
   const { terms } = require('../course-src/photonic-eda/chapters/chapter-01/chapter.json');
-  assert.equal(terms.length, 101);
+  assert.equal(terms.length, 112);
   assert.equal((page(result, 'glossary/index.html').match(/<dt>/g) || []).length, terms.length);
   for (const { id, anchor, name, definition } of terms) {
     const links = nodes.filter(node => node.attribs['data-ref'] === `term:${id}`);
@@ -56,7 +56,7 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
       && node.attribs['data-term-definition'] === definition), `missing inline definition for ${id}`);
     assert(ids.has(anchor), anchor);
   }
-  for (let i = 1; i <= 25; i++) {
+  for (let i = 1; i <= 33; i++) {
     const anchor = `ref-${String(i).padStart(2, '0')}`;
     assert(ids.has(anchor), `reference ${i}`);
     assert(nodes.some(node => node.name === 'a' && node.attribs.href === `#${anchor}`), anchor);
@@ -86,8 +86,8 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
     assert(links.every(link => DomUtils.textContent(link) === title), id);
   }
   const figures = result.pages.filter(({ path }) => path.endsWith('.svg'));
-  assert.equal(figures.length, 28);
-  assert.equal(new Set(nodes.filter(node => node.name === 'img' && node.attribs.src).map(node => node.attribs.src)).size, 28);
+  assert.equal(figures.length, 30);
+  assert.equal(new Set(nodes.filter(node => node.name === 'img' && node.attribs.src).map(node => node.attribs.src)).size, 30);
   assert.equal((html.match(/<fieldset disabled>/g) || []).length, 9);
   const questionIds = new Set(nodes.filter(node => node.attribs.type === 'radio').map(node => node.attribs.name));
   assert.equal(questionIds.size, 9);
@@ -104,7 +104,69 @@ test('the final chapter resolves its registered terms and leaves exactly the fut
     && item.text.includes('Webb')));
 });
 
-test('the three product examples follow the same axes as the comparison figure and checklist', () => {
+test('chapter term labels and aliases can find the glossary definition and its return anchor in search', () => {
+  const result = buildCourse(root);
+  const index = JSON.parse(page(result, 'search.json'));
+  const doc = parseDocument(page(result, 'chapter-01/index.html'));
+  const links = DomUtils.findAll(node => node.attribs['data-ref']?.startsWith('term:'), doc.children);
+  const { terms } = require('../course-src/photonic-eda/chapters/chapter-01/chapter.json');
+  const normalize = value => value.normalize('NFKC').toLowerCase();
+  for (const { id, name, anchor, aliases = [] } of terms) {
+    const entry = index.find(item => item.label === name && item.path === 'chapter-01/#' + anchor);
+    assert.ok(entry, id);
+    const fields = [entry.label, entry.text, entry.tokens].map(normalize);
+    const labels = links.filter(link => link.attribs['data-ref'] === 'term:' + id)
+      .map(link => DomUtils.textContent(link).split('（')[0].trim());
+    for (const query of new Set([...labels, ...aliases])) {
+      const words = normalize(query).split(/\s+/);
+      assert(words.every(word => fields.some(field => field.includes(word))), `${query} should find ${name}`);
+    }
+  }
+});
+
+test('the electro-optic modulator item introduces the interferometer, phase shifter and modulator together', () => {
+  const doc = parseDocument(page(buildCourse(root), 'chapter-01/index.html'));
+  const item = DomUtils.findOne(node => node.attribs.id === 'module-transmitter', doc.children);
+  assert.equal(item.name, 'li');
+  const links = DomUtils.findAll(node => node.name === 'a', item.children);
+  assert.deepEqual(links.map(node => node.attribs['data-ref']),
+    ['term:electro-optic-modulator', 'term:mzi', 'term:phase-shifter', 'term:mzm']);
+});
+
+test('chapter examples are labelled in reading order and contain their supporting figures', () => {
+  const doc = parseDocument(page(buildCourse(root), 'chapter-01/index.html'));
+  const cases = DomUtils.findAll(node => node.attribs.class === 'case-study', doc.children);
+  for (const example of cases) {
+    const label = example.children.find(DomUtils.isTag);
+    assert.equal(label.attribs.class, 'case-label');
+    assert.equal(DomUtils.textContent(label), example.attribs['aria-label'].replace(' · ', ''));
+  }
+  for (const id of ['modulator-models', 'waveguide-measurement', 'modulator-options']) {
+    assert(cases.some(node => node.attribs.id === id), id);
+  }
+  for (const id of ['fig-electronic-photonic-circuits', 'fig-model-pdk-bridge']) {
+    const figure = DomUtils.findOne(node => node.attribs.id === id, doc.children);
+    assert.equal(figure.parent.name, 'section', id);
+  }
+  const captions = DomUtils.findAll(node => node.name === 'figcaption', doc.children);
+  const numbers = captions.map(node => DomUtils.textContent(node).split(' ')[0]);
+  assert.deepEqual(numbers, ['图0', '图1', '图2a', '图2b', ...Array.from({ length: 26 }, (_, i) => '图' + (i + 3))]);
+  for (const id of ['fig-optical-module-tx', 'fig-modulator-simulation', 'fig-waveguide-loss-test']) {
+    assert(cases.some(node => DomUtils.findOne(child => child.attribs.id === id, node.children)), id);
+  }
+});
+
+test('the cross-team checklist is a standalone list of five questions', () => {
+  const doc = parseDocument(page(buildCourse(root), 'chapter-01/index.html'));
+  const heading = DomUtils.findOne(node => node.attribs.id === 'cross-team-checklist', doc.children);
+  const intro = DomUtils.findOne(node => node.name === 'p', heading.parent.children.slice(heading.parent.children.indexOf(heading) + 1));
+  const list = DomUtils.nextElementSibling(intro);
+  assert.equal(list.name, 'ol');
+  assert.equal(list.parent, heading.parent);
+  assert.equal(list.children.filter(node => node.name === 'li').length, 5);
+});
+
+test('the three product routes follow the same axes as the comparison figure and checklist', () => {
   const result = buildCourse(root);
   const doc = parseDocument(page(result, 'chapter-01/index.html'));
   const section = DomUtils.findOne(node => node.attribs.id === 'three-product-archetypes', doc.children);
@@ -152,7 +214,7 @@ test('nested chapter sections each have a collapsed branch in both outlines', ()
       ['wafer-vs-node', '2.3.2 晶圆尺寸、制程节点与器件尺度']
     ],
     'eda-and-pdk': [
-      ['device-and-circuit-simulation', '4.1.1 从一个弯道到整条光路'],
+      ['device-and-circuit-simulation', '4.1.1 从器件仿真到光电联合仿真'],
       ['layout-verification', '4.1.2 从版图检查到流片交付']
     ],
     'wafer-fabrication-basics': [
@@ -193,8 +255,8 @@ test('categorized terms appear under their glossary heading with links to chapte
   assert.ok(processCategory, 'missing process glossary category');
   const processIds = DomUtils.findAll(node => node.name === 'div' && node.attribs.id?.startsWith('term-'), processCategory.parent.children)
     .map(node => node.attribs.id);
-  assert.deepEqual(processIds.slice(0, 5), [
-    'term-process-recipe', 'term-process-flow', 'term-production-line', 'term-technology-platform', 'term-process-model'
+  assert.deepEqual(processIds.slice(0, 6), [
+    'term-unit-process', 'term-process-recipe', 'term-process-flow', 'term-production-line', 'term-technology-platform', 'term-process-model'
   ]);
 });
 

@@ -1,0 +1,90 @@
+<svg viewBox="0 0 880 302" role="img" aria-label="磷化铟基激光器、碲镉汞探测阵列和微测辐射热计的结构及制造方式" xmlns="http://www.w3.org/2000/svg">
+  <title>发光与红外探测器件的三种制造方式</title>
+  <desc>左图在磷化铟衬底上逐层生长发光结构。中图将碲镉汞探测阵列的每个像元连接到硅读出芯片。右图在硅读出电路上方制作悬空的热敏薄膜。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.small{font-size:14px;fill:#526174}
+.panel{fill:#f5f8fc}
+.line{fill:none;stroke:#60758d;stroke-width:1.5}
+.contact{fill:#72869f}
+.base{fill:#e8f1fe;stroke:#6a95c9;stroke-width:1.5}
+.green{fill:#dbefeb;stroke:#578e88;stroke-width:1.5}
+.film{fill:#fcf0d9;stroke:#bd914e;stroke-width:1.5}
+.blue{fill:#1f5ca8;font-weight:650}
+.teal{fill:#116e65;font-weight:650}
+.gold{fill:#915915;font-weight:650}
+.light{stroke:#b47415;fill:none;stroke-width:2.4}
+.current{stroke:#336dad;fill:none;stroke-width:2}
+.support{stroke:#60758d;fill:none;stroke-width:4}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .small{fill:#b9c8d9}
+  .panel{fill:#223041}
+  .line,.support{stroke:#aebbc9}
+  .contact{fill:#aebbc9}
+  .base{fill:#223b59;stroke:#8bbcff}
+  .green{fill:#1d4846;stroke:#7cd7c8}
+  .film{fill:#443622;stroke:#edc27b}
+  .blue{fill:#8bbcff}
+  .teal{fill:#7cd7c8}
+  .gold{fill:#edc27b}
+  .light{stroke:#edc27b}
+  .current{stroke:#8bbcff}
+}
+  </style>
+  <rect class="panel" x="10" y="6" width="278" height="288" rx="7"/>
+  <rect class="panel" x="301" y="6" width="278" height="288" rx="7"/>
+  <rect class="panel" x="592" y="6" width="278" height="288" rx="7"/>
+
+  <text text-anchor="middle" x="149" y="36" class="title">磷化铟基激光器</text>
+  <text text-anchor="middle" x="149" y="62" class="blue">电流驱动发光</text>
+  <text text-anchor="middle" x="89" y="96" class="small">电流</text>
+  <path class="current" d="M121 78V106 M115 99L121 106L127 99"/>
+  <rect class="contact" x="60" y="109" width="122" height="8" rx="2"/>
+  <rect class="green" x="34" y="117" width="174" height="22"/>
+  <rect class="film" x="34" y="139" width="174" height="26"/>
+  <text text-anchor="middle" x="121" y="157">发光层</text>
+  <rect class="green" x="34" y="165" width="174" height="16"/>
+  <rect class="base" x="34" y="181" width="174" height="34"/>
+  <text text-anchor="middle" x="121" y="203">磷化铟衬底</text>
+  <rect class="contact" x="60" y="215" width="122" height="6" rx="2"/>
+  <path class="light" d="M160 152H270 M261 145L270 152L261 159"/>
+  <text text-anchor="middle" x="244" y="138" class="gold">激光</text>
+  <text text-anchor="middle" x="149" y="255" class="title">在衬底上逐层生长</text>
+  <text text-anchor="middle" x="149" y="279" class="small">磷化铟光电子工艺</text>
+
+  <text text-anchor="middle" x="440" y="36" class="title">碲镉汞探测阵列</text>
+  <text text-anchor="middle" x="440" y="62" class="teal">吸收红外光，产生电流</text>
+  <text text-anchor="middle" x="440" y="89" class="small">红外光</text>
+  <path class="light" d="M370 94V114 M364 107L370 114L376 107 M440 94V114 M434 107L440 114L446 107 M510 94V114 M504 107L510 114L516 107"/>
+  <rect class="green" x="337" y="120" width="66" height="32" rx="2"/>
+  <rect class="green" x="407" y="120" width="66" height="32" rx="2"/>
+  <rect class="green" x="477" y="120" width="66" height="32" rx="2"/>
+  <text text-anchor="middle" x="370" y="141">像元</text>
+  <text text-anchor="middle" x="440" y="141">像元</text>
+  <text text-anchor="middle" x="510" y="141">像元</text>
+  <rect class="contact" x="362" y="153" width="16" height="27" rx="5"/>
+  <rect class="contact" x="432" y="153" width="16" height="27" rx="5"/>
+  <rect class="contact" x="502" y="153" width="16" height="27" rx="5"/>
+  <text text-anchor="middle" x="475" y="172" class="small">铟凸点</text>
+  <rect class="base" x="337" y="181" width="206" height="34"/>
+  <text text-anchor="middle" x="440" y="203">硅读出芯片</text>
+  <text text-anchor="middle" x="440" y="255" class="title">分开制造，逐点连接</text>
+  <text text-anchor="middle" x="440" y="279" class="small">探测阵列工艺与 CMOS 工艺</text>
+
+  <text text-anchor="middle" x="731" y="36" class="title">微测辐射热计</text>
+  <text text-anchor="middle" x="731" y="62" class="gold">薄膜吸热，电阻变化</text>
+  <text text-anchor="middle" x="731" y="89" class="small">红外光</text>
+  <path class="light" d="M687 94V114 M681 107L687 114L693 107 M731 94V114 M725 107L731 114L737 107 M775 94V114 M769 107L775 114L781 107"/>
+  <path class="support" d="M642 182V134H664 M798 134H820V182"/>
+  <rect class="film" x="664" y="120" width="134" height="28" rx="2"/>
+  <text text-anchor="middle" x="731" y="139">热敏薄膜</text>
+  <text text-anchor="middle" x="731" y="171" class="small">隔热空隙</text>
+  <rect class="base" x="628" y="181" width="206" height="34"/>
+  <text text-anchor="middle" x="731" y="203">硅读出电路</text>
+  <text text-anchor="middle" x="731" y="255" class="title">在电路上方制作悬膜</text>
+  <text text-anchor="middle" x="731" y="279" class="small">CMOS 工艺与 MEMS 工艺</text>
+</svg>

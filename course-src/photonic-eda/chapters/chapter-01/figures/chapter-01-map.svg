@@ -46,7 +46,7 @@ text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft Y
       <rect class="sub-blue" x="415" y="33" width="250" height="30" rx="6"/>
       <text class="item" x="426" y="53">1.1 材料与器件</text>
       <rect class="summary-card" x="698" y="33" width="326" height="30" rx="6"/>
-      <text class="summary" x="710" y="53">在光模块里，硅波导传光，锗探测器接收光。</text>
+      <text class="summary" x="710" y="53">在光模块里，调制器用电信号控制光。</text>
     </g>
     <g>
       <path class="connector" d="M665 85H698"/>
@@ -119,7 +119,7 @@ text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft Y
       <rect class="sub-teal" x="415" y="359" width="250" height="30" rx="6"/>
       <text class="item" x="426" y="379">4.1 设计侧的仿真与版图验证</text>
       <rect class="summary-card" x="698" y="359" width="326" height="30" rx="6"/>
-      <text class="summary" x="710" y="379">用器件模型估算损耗，用规则检查版图。</text>
+      <text class="summary" x="710" y="379">用光电联合仿真比较方案，再检查版图。</text>
     </g>
     <g>
       <path class="connector" d="M665 411H698"/>
@@ -171,7 +171,7 @@ text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft Y
       <rect class="sub-amber" x="415" y="601" width="250" height="30" rx="6"/>
       <text class="item" x="426" y="621">6.1 从测试结果选择 AI 任务</text>
       <rect class="summary-card" x="698" y="601" width="326" height="30" rx="6"/>
-      <text class="summary" x="710" y="621">依据能调整的参数和能取得的数据选任务。</text>
+      <text class="summary" x="710" y="621">用仿真筛选设计，用实测验证节电效果。</text>
     </g>
     <g>
       <path class="connector" d="M665 653H698"/>

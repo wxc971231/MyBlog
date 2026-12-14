@@ -167,6 +167,10 @@ async function main() {
     for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [360, 800]]) {
       await page.setViewportSize({ width, height });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px overflow`);
+      assert(await page.locator('.case-study').evaluateAll(groups =>
+        groups.length > 0 && groups.every(el => el.scrollWidth <= el.clientWidth + 1)), 'case contents fit the page');
+      assert(await page.locator('#modulator-options .table-wrap').evaluate(el =>
+        el.scrollWidth <= el.clientWidth + 1), 'all design options and measurements fit the screen');
       assert.equal(await page.locator('.directory-right').isVisible(), width >= 1200);
       assert.equal(await page.locator('.mobile-toc').isVisible(), width < 1200);
       if (width >= 1200) {
@@ -228,7 +232,7 @@ async function main() {
     assert.equal(await page.locator('a[data-ref="chapter-02"]').count(), 0);
     assert(await page.locator('span[data-ref="chapter-02"]').first().isVisible());
     const images = await page.locator('article figure img').all();
-    assert.equal(images.length, 28);
+    assert.equal(images.length, 30);
     for (const image of images) {
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(el => el.decode());
@@ -263,6 +267,9 @@ async function main() {
     for (const theme of ['light', 'dark']) {
       await page.locator('#theme-control').click();
       assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+      const caseColor = await page.locator('#modulator-models').evaluate(el => getComputedStyle(el).backgroundColor);
+      const noteColor = await page.locator('.note').first().evaluate(el => getComputedStyle(el).backgroundColor);
+      assert.notEqual(caseColor, noteColor, 'case and note styles differ in ' + theme);
     }
     for (const image of images) {
       const filename = (await image.getAttribute('src')).split('/').at(-1);
@@ -297,7 +304,7 @@ async function main() {
     assert.equal(await page.locator('.lab-fallback').isVisible(), true);
     assert.equal(await page.locator('article').isVisible(), true);
     await page.emulateMedia({ media: 'screen' });
-    console.log('PASS chapter anchors, logical links, 28 decoded SVGs with dark background, text and strokes; auto/light/dark, saved theme, print CSS');
+    console.log('PASS chapter anchors, logical links, 30 decoded SVGs with dark background, text and strokes; auto/light/dark, saved theme, print CSS');
 
     assert.equal(await page.locator('[data-energy]').innerText(), '0.124 eV');
     assert.match(await page.locator('[data-result]').innerText(), /^不满足/);

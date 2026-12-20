@@ -1,0 +1,155 @@
+<svg viewBox="0 0 980 442" role="img" aria-label="完整的光电产品选型领域本体图，分区展示应用需求与产品方案、光电器件的六类核心属性与配套依赖、性能测量记录与知识溯源证据，以及工程约束校验关系" xmlns="http://www.w3.org/2000/svg">
+  <title>光电产品选型领域本体总览</title>
+  <desc>汇总前五节逐步建立的知识结构：顶部为应用需求、产品方案与光电器件；中左区通过中央主干连接器件的类别、功能、材料、平台、波段和配套依赖；中右区展开性能测量记录、性能指标、测试条件、资料证据与商业成熟度；底部汇总产品方案、光谱波段、测试条件与成熟度证据的工程约束校验。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.zone{fill:#fafcff;stroke:#d0dbe8;stroke-width:1.1}
+.ent{fill:#eaf1fb;stroke:#2d6ab8;stroke-width:1.5}
+.cat{fill:#e4f2ef;stroke:#187a6e;stroke-width:1.2}
+.val{fill:#f6f8fb;stroke:#8fa2b8;stroke-width:1.1}
+.rule{fill:#fdf4e3;stroke:#b57a1e;stroke-width:1.5}
+.evid{fill:#f1ecfc;stroke:#6e59c4;stroke-width:1.4}
+.edge{fill:none;stroke:#5c718a;stroke-width:1.5}
+.edge-dash{fill:none;stroke:#9a6518;stroke-width:1.5;stroke-dasharray:5 3}
+.ah{fill:#5c718a}
+.ah-warn{fill:#9a6518}
+.zh{font-size:12.5px;font-weight:700;fill:#526174}
+.bold{font-weight:700}
+.ev-t{font-weight:700;fill:#523ea8}
+.warn{font-weight:700;fill:#965d14}
+.rel{font-size:11.5px;fill:#4d6076}
+.muted{font-size:12px;fill:#526174}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .zone{fill:#17202b;stroke:#3b4d63}
+  .ent{fill:#1e334d;stroke:#8bbcff}
+  .cat{fill:#1b3634;stroke:#6cc7b9}
+  .val{fill:#1f2a38;stroke:#6e839c}
+  .rule{fill:#382b18;stroke:#dfae65}
+  .evid{fill:#2a2342;stroke:#a89ae6}
+  .edge{stroke:#93a7be}
+  .edge-dash{stroke:#dfae65}
+  .ah{fill:#93a7be}
+  .ah-warn{fill:#dfae65}
+  .zh{fill:#a4b4c6}
+  .ev-t{fill:#c4b8f5}
+  .warn{fill:#edc27b}
+  .rel{fill:#aebecd}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Top Spine: Demand -> Product Plan -> Device -->
+  <rect class="ent" x="36" y="18" width="164" height="44" rx="8"/>
+  <text class="bold" x="118" y="45" text-anchor="middle">应用需求</text>
+
+  <line class="edge" x1="200" y1="40" x2="256" y2="40"/>
+  <polygon class="ah" points="255,36 264,40 255,44"/>
+  <text class="rel" x="231" y="32" text-anchor="middle">限定目标</text>
+
+  <rect class="ent" x="264" y="18" width="176" height="44" rx="8"/>
+  <text class="bold" x="352" y="45" text-anchor="middle">产品方案</text>
+
+  <line class="edge" x1="440" y1="40" x2="508" y2="40"/>
+  <polygon class="ah" points="507,36 516,40 507,44"/>
+  <text class="rel" x="477" y="32" text-anchor="middle">包含 / 组合</text>
+
+  <rect class="ent" x="516" y="18" width="224" height="44" rx="8"/>
+  <text class="bold" x="628" y="45" text-anchor="middle">光电器件（核心实体）</text>
+
+  <!-- Zero-crossing outer route: Product Plan -> Engineering Constraints via left gutter x=16 -->
+  <path class="edge-dash" d="M352 62V78H16V366H320"/>
+  <polygon class="ah-warn" points="319,362 328,366 319,370"/>
+  <text class="rel" x="176" y="73" text-anchor="middle">须满足工程约束</text>
+
+  <!-- Zone 1 (Left): Device Classification & Dependencies (Sections 1-2) -->
+  <rect class="zone" x="36" y="106" width="420" height="206" rx="9"/>
+  <text class="zh" x="48" y="128">器件分类与配套依赖（1–2 节）</text>
+
+  <!-- Clean central vertical spine inside Zone 1 (x=246), zero crossings -->
+  <path class="edge" d="M572 62V92H246V270"/>
+  <path class="edge" d="M230 169H262 M230 215H262 M230 270H262"/>
+  <text class="rel" x="410" y="86" text-anchor="middle">结构化属性与依赖</text>
+
+  <rect class="cat" x="52" y="152" width="178" height="34" rx="6"/>
+  <text x="141" y="174" text-anchor="middle">属于 → 器件类别</text>
+  <rect class="cat" x="262" y="152" width="178" height="34" rx="6"/>
+  <text x="351" y="174" text-anchor="middle">承担 → 光学功能</text>
+
+  <rect class="cat" x="52" y="198" width="178" height="34" rx="6"/>
+  <text x="141" y="220" text-anchor="middle">采用 → 材料体系</text>
+  <rect class="cat" x="262" y="198" width="178" height="34" rx="6"/>
+  <text x="351" y="220" text-anchor="middle">制造于 → 工艺平台</text>
+
+  <rect class="val" x="52" y="246" width="178" height="48" rx="6"/>
+  <text class="bold" x="141" y="266" text-anchor="middle">工作于 → 光谱波段</text>
+  <text class="muted" x="141" y="285" text-anchor="middle">发射波长 / 响应范围</text>
+
+  <rect class="ent" x="262" y="246" width="178" height="48" rx="7"/>
+  <text class="bold" x="351" y="266" text-anchor="middle">依赖 → 配套器件</text>
+  <text class="muted" x="351" y="285" text-anchor="middle">光源 · 驱动 · 镜头</text>
+
+  <!-- Zone 2 (Right): Measurement Records & Provenance (Sections 4-5) -->
+  <rect class="zone" x="476" y="106" width="488" height="206" rx="9"/>
+  <text class="zh" x="492" y="128">测量记录与知识溯源（4–5 节）</text>
+
+  <line class="edge" x1="704" y1="62" x2="704" y2="140"/>
+  <polygon class="ah" points="700,139 704,148 708,139"/>
+  <text class="rel" x="740" y="92" text-anchor="middle">具有记录</text>
+
+  <rect class="evid" x="608" y="148" width="192" height="36" rx="7"/>
+  <text class="ev-t" x="704" y="171" text-anchor="middle">[记录] 性能测量记录</text>
+
+  <path class="edge" d="M704 184V198 M558 198H868 M558 198V210 M704 198V210 M868 198V210"/>
+
+  <rect class="val" x="494" y="210" width="128" height="42" rx="5"/>
+  <text class="bold" x="558" y="229" text-anchor="middle">描述 → 指标数值</text>
+  <text class="muted" x="558" y="246" text-anchor="middle">名称 · 数值 · 单位</text>
+
+  <rect class="rule" x="636" y="210" width="136" height="42" rx="6"/>
+  <text class="bold" x="704" y="229" text-anchor="middle">对应 → 测试条件</text>
+  <text class="muted" x="704" y="246" text-anchor="middle">温度 · 光圈 · 帧频</text>
+
+  <rect class="evid" x="786" y="210" width="164" height="34" rx="6"/>
+  <text class="ev-t" x="868" y="232" text-anchor="middle">来自 → 资料与证据</text>
+
+  <line class="edge-dash" x1="868" y1="244" x2="868" y2="258"/>
+  <polygon class="ah-warn" points="864,257 868,265 872,257"/>
+  <rect class="cat" x="786" y="265" width="164" height="34" rx="6"/>
+  <text class="bold" x="868" y="287" text-anchor="middle">支持 → 商业成熟度</text>
+
+  <!-- Bottom Zone: Engineering Constraints (3 clean non-crossing inputs with solid arrowheads) -->
+  <!-- 1. Spectral band -> Left side of Constraints (y=346) -->
+  <path class="edge-dash" d="M141 294V346H320"/>
+  <polygon class="ah-warn" points="319,342 328,346 319,350"/>
+
+  <!-- 2. Test conditions -> Straight down into top of Constraints (x=704) -->
+  <line class="edge-dash" x1="704" y1="252" x2="704" y2="322"/>
+  <polygon class="ah-warn" points="700,321 704,330 708,321"/>
+
+  <!-- 3. Maturity evidence -> Right side of Constraints (y=356) -->
+  <path class="edge-dash" d="M868 299V356H796"/>
+  <polygon class="ah-warn" points="797,352 788,356 797,360"/>
+
+  <rect class="rule" x="328" y="330" width="460" height="54" rx="8"/>
+  <text class="warn" x="558" y="353" text-anchor="middle">[规则] 工程约束与可比性校验</text>
+  <text class="muted" x="558" y="374" text-anchor="middle">波段–材料兼容 · 窗口介质透光 · 测试条件一致 · 交付证据达标</text>
+
+  <!-- Unified Legend Strip -->
+  <rect class="ent" x="16" y="406" width="16" height="14" rx="3"/>
+  <text class="muted" x="40" y="418">核心实体</text>
+  <rect class="cat" x="114" y="406" width="16" height="14" rx="3"/>
+  <text class="muted" x="138" y="418">类别/功能/材料/平台</text>
+  <rect class="val" x="276" y="406" width="16" height="14" rx="3"/>
+  <text class="muted" x="300" y="418">数值属性</text>
+  <rect class="rule" x="374" y="406" width="16" height="14" rx="3"/>
+  <text class="muted" x="398" y="418">条件与规则校验</text>
+  <rect class="evid" x="514" y="406" width="16" height="14" rx="3"/>
+  <text class="muted" x="538" y="418">测量记录与证据</text>
+  <line class="edge" x1="656" y1="413" x2="690" y2="413"/>
+  <text class="muted" x="698" y="418">事实关系</text>
+  <line class="edge-dash" x1="770" y1="413" x2="804" y2="413"/>
+  <text class="muted" x="812" y="418">校验或证据支持</text>
+</svg>

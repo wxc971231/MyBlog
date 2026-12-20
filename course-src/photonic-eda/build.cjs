@@ -5,11 +5,15 @@ const { join, dirname, posix } = require('node:path');
 const { parseDocument, DomUtils } = require('htmlparser2');
 const { escapeHtml, renderPage, renderQuiz } = require('./render.cjs');
 const { photonEnergy } = require('./photon-energy.cjs');
+const { photonicSelection } = require('./photonic-selection.cjs');
 
 const chapterId = /^chapter-\d{2,}$/;
 const identifier = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const figurePath = /^figures\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|jpe?g|webp|gif|avif)$/;
-const components = new Map([['photon-energy-v1', photonEnergy]]);
+const components = new Map([
+  ['photon-energy-v1', photonEnergy],
+  ['photonic-selection-v1', photonicSelection]
+]);
 const forbiddenTags = new Set([
   'base', 'body', 'button', 'embed', 'foreignobject', 'form', 'frame', 'frameset', 'head',
   'h1', 'html', 'iframe', 'input', 'link', 'meta', 'nav', 'object', 'script', 'style', 'title'
@@ -375,7 +379,17 @@ function renderContent(chapter, notices) {
       else notices.push(`${chapter.meta.id} 实验 ${lab} 暂用静态说明（${definition?.component || '未登记组件'}）`);
     } else if (node.name === 'img' && node.parent?.name === 'figure') {
       const { src, alt } = node.attribs;
-      const [link] = parseDocument(`<a class="figure-link" href="${escapeHtml(src)}" aria-label="查看原图：${escapeHtml(alt)}">${DomUtils.getOuterHTML(node)}</a>`,
+      let zoomAttrs = '';
+      if (src.endsWith('.svg')) {
+        const raw = chapter.assets.get(src)?.toString('utf8') || '';
+        const vb = /viewBox="\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+[\d.]+\s*"/.exec(raw);
+        if (vb) {
+          const width = Math.round(Number(vb[1]));
+          const textCount = (raw.match(/<text\b/g) || []).length;
+          zoomAttrs = ` data-zoom-width="${width}"${width >= 880 && textCount >= 22 ? ' data-zoom-default="original"' : ''}`;
+        }
+      }
+      const [link] = parseDocument(`<a class="figure-link" href="${escapeHtml(src)}"${zoomAttrs} aria-label="查看原图：${escapeHtml(alt)}">${DomUtils.getOuterHTML(node)}</a>`,
         htmlOptions).children;
       DomUtils.replaceElement(node, link);
     } else if (node.attribs.class?.split(/\s+/).includes('math')) {
@@ -437,7 +451,7 @@ function buildCourse(root) {
   for (const from of ['', 'glossary/', 'search/']) {
     add(`${from}index.html`, renderPage({ course, published, from, terms, relativeLink }));
   }
-  for (const asset of ['course.css', 'course.js', 'photon-energy.js']) {
+  for (const asset of ['course.css', 'course.js', 'photon-energy.js', 'photonic-selection.js']) {
     add(`assets/${asset}`, readFileSync(join(root, 'assets', asset)));
   }
   if (usesMath) {

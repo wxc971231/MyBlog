@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "labs": [
+    {
+      "id": "lidar-detector-selection",
+      "component": "photonic-selection-v1",
+      "title": "交互实验 · 调整项目条件",
+      "config": {
+        "wavelengthOptions": [905, 1550],
+        "defaultWavelengthNm": 1550,
+        "tempPresets": [
+          { "id": "room", "label": "室温", "minC": 20, "maxC": 30 },
+          { "id": "commercial", "label": "常规", "minC": 0, "maxC": 70 },
+          { "id": "wide", "label": "宽温", "minC": -40, "maxC": 85 }
+        ],
+        "defaultTempMinC": -40,
+        "defaultTempMaxC": 85,
+        "tempBounds": { "minC": -60, "maxC": 125 },
+        "stages": [
+          { "id": "research", "label": "技术预研" },
+          { "id": "prototype", "label": "原型验证" },
+          { "id": "production", "label": "近期量产" }
+        ],
+        "defaultStage": "production",
+        "defaultCandidateId": "C",
+        "wavelengthScale": { "minNm": 300, "maxNm": 1800 },
+        "candidates": [
+          {
+            "id": "A",
+            "name": "候选 A",
+            "material": "硅（Si）",
+            "functions": ["detection"],
+            "lambdaMinNm": 400,
+            "lambdaMaxNm": 1100,
+            "tempMinC": -40,
+            "tempMaxC": 85,
+            "maturity": "production",
+            "maturityLabel": "已量产",
+            "prototypeAvailable": true,
+            "hasDeliveryRecord": true,
+            "evidenceSources": ["产品规格书", "−40～85 ℃ 测试报告", "批次交付记录"]
+          },
+          {
+            "id": "B",
+            "name": "候选 B",
+            "material": "铟镓砷（InGaAs）",
+            "functions": ["detection"],
+            "lambdaMinNm": 900,
+            "lambdaMaxNm": 1700,
+            "tempMinC": 20,
+            "tempMaxC": 30,
+            "maturity": "lab-sample",
+            "maturityLabel": "实验样品",
+            "prototypeAvailable": false,
+            "hasDeliveryRecord": false,
+            "evidenceSources": ["学术论文", "20～30 ℃ 实验室探针测试"]
+          },
+          {
+            "id": "C",
+            "name": "候选 C",
+            "material": "铟镓砷（InGaAs）",
+            "functions": ["detection"],
+            "lambdaMinNm": 900,
+            "lambdaMaxNm": 1700,
+            "tempMinC": 0,
+            "tempMaxC": 70,
+            "maturity": "production",
+            "maturityLabel": "已量产",
+            "prototypeAvailable": true,
+            "hasDeliveryRecord": true,
+            "evidenceSources": ["商用规格书", "0～70 ℃ 测试报告", "批次交付记录"]
+          },
+          {
+            "id": "D",
+            "name": "候选 D",
+            "material": "铟镓砷（InGaAs）",
+            "functions": ["detection"],
+            "lambdaMinNm": 900,
+            "lambdaMaxNm": 1700,
+            "tempMinC": -40,
+            "tempMaxC": 85,
+            "maturity": "production",
+            "maturityLabel": "已量产",
+            "prototypeAvailable": true,
+            "hasDeliveryRecord": true,
+            "evidenceSources": ["商用规格书", "−40～85 ℃ 全温区测试报告", "批次交付记录"]
+          }
+        ]
+      },
+      "assumptions": "四款器件及参数均为教学假设。缺少某段温区的测试数据，只能说明还需核实这段温区的表现。"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+<svg viewBox="0 0 960 338" role="img" aria-label="激光雷达发射波长与探测器光谱响应范围的兼容校验结构，展示教学假设数据下硅探测器与铟镓砷探测器在 905 nm 和 1550 nm 下的初筛结果" xmlns="http://www.w3.org/2000/svg">
+  <title>激光雷达发射端与接收端的波长兼容校验</title>
+  <desc>左侧展示激光雷达本体中发射波长与探测器光谱响应范围接入兼容校验规则节点；右侧展示普通硅探测器（400–1100 nm）与铟镓砷探测器（900–1700 nm）在 905 nm 和 1550 nm 下的初筛结果。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.pane{fill:#fafcff;stroke:#cdd8e5;stroke-width:1.1}
+.ent{fill:#eaf1fb;stroke:#2d6ab8;stroke-width:1.4}
+.cat{fill:#e4f2ef;stroke:#187a6e;stroke-width:1.2}
+.val{fill:#f6f8fb;stroke:#8fa2b8;stroke-width:1.1}
+.rule{fill:#fdf4e3;stroke:#b57a1e;stroke-width:1.5}
+.pass{fill:#e4f2ef;stroke:#1f7a6e;stroke-width:1.2}
+.fail{fill:#fbe8e5;stroke:#c45c50;stroke-width:1.2}
+.edge{fill:none;stroke:#5c718a;stroke-width:1.4}
+.edge-dash{fill:none;stroke:#9a6518;stroke-width:1.5;stroke-dasharray:5 3}
+.ah{fill:#5c718a}
+.ah-warn{fill:#9a6518}
+.h{font-size:14px;font-weight:700;fill:#1f5ca8}
+.bold{font-weight:700}
+.ok{fill:#0e6b60;font-weight:700}
+.no{fill:#b0382e;font-weight:700}
+.warn{fill:#965d14;font-weight:700}
+.muted{font-size:12px;fill:#526174}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .pane{fill:#17202b;stroke:#3b4d63}
+  .ent{fill:#1e334d;stroke:#8bbcff}
+  .cat{fill:#1b3634;stroke:#6cc7b9}
+  .val{fill:#1f2a38;stroke:#6e839c}
+  .rule{fill:#382b18;stroke:#dfae65}
+  .pass{fill:#193634;stroke:#6cc7b9}
+  .fail{fill:#3a2220;stroke:#eb8f85}
+  .edge{stroke:#93a7be}
+  .edge-dash{stroke:#dfae65}
+  .ah{fill:#93a7be}
+  .ah-warn{fill:#dfae65}
+  .h{fill:#8bbcff}
+  .ok{fill:#7cd7c8}
+  .no{fill:#f39c94}
+  .warn{fill:#edc27b}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Left: Rule structure -->
+  <rect class="pane" x="14" y="14" width="430" height="278" rx="9"/>
+  <text class="h" x="32" y="40">1. 局部本体与兼容校验规则</text>
+
+  <rect class="ent" x="156" y="52" width="144" height="34" rx="7"/>
+  <text class="bold" x="228" y="74" text-anchor="middle">激光雷达系统</text>
+
+  <path class="edge" d="M228 86V100 M124 100H332 M124 100V110 M332 100V110"/>
+  <polygon class="ah" points="120,109 124,116 128,109"/>
+  <polygon class="ah" points="328,109 332,116 336,109"/>
+
+  <rect class="ent" x="48" y="116" width="152" height="34" rx="7"/>
+  <text class="bold" x="124" y="138" text-anchor="middle">发射端（激光器）</text>
+  <rect class="ent" x="256" y="116" width="152" height="34" rx="7"/>
+  <text class="bold" x="332" y="138" text-anchor="middle">接收端（探测器）</text>
+
+  <line class="edge" x1="124" y1="150" x2="124" y2="165"/>
+  <polygon class="ah" points="120,164 124,171 128,164"/>
+  <line class="edge" x1="332" y1="150" x2="332" y2="165"/>
+  <polygon class="ah" points="328,164 332,171 336,164"/>
+
+  <rect class="val" x="48" y="171" width="152" height="32" rx="5"/>
+  <text x="124" y="192" text-anchor="middle">发射波长 λ</text>
+  <rect class="val" x="256" y="171" width="152" height="32" rx="5"/>
+  <text x="332" y="192" text-anchor="middle">响应范围 [λmin, λmax]</text>
+
+  <!-- Clean vertical dashed drops to top edge of rule box (y=224), separate solid arrowheads -->
+  <line class="edge-dash" x1="124" y1="203" x2="124" y2="217"/>
+  <polygon class="ah-warn" points="120,216 124,224 128,216"/>
+  <line class="edge-dash" x1="332" y1="203" x2="332" y2="217"/>
+  <polygon class="ah-warn" points="328,216 332,224 336,216"/>
+
+  <rect class="rule" x="78" y="224" width="300" height="54" rx="7"/>
+  <text class="warn" x="228" y="247" text-anchor="middle">[规则] 数值区间兼容初筛</text>
+  <text class="muted" x="228" y="268" text-anchor="middle">校验 λmin ≤ λ ≤ λmax（再核对响应度与温区）</text>
+
+  <!-- Right: Teaching example execution -->
+  <rect class="pane" x="460" y="14" width="486" height="278" rx="9"/>
+  <text class="h" x="478" y="40">2. 初筛执行示意（教学假设响应范围）</text>
+
+  <!-- Silicon detector case -->
+  <rect class="cat" x="478" y="58" width="450" height="96" rx="7"/>
+  <text class="bold" x="494" y="82">候选 1：普通硅探测器</text>
+  <text class="muted" x="736" y="82">示例响应：400–1100 nm</text>
+
+  <rect class="pass" x="494" y="96" width="200" height="44" rx="6"/>
+  <text class="ok" x="594" y="116" text-anchor="middle">905 nm → 通过初筛</text>
+  <text class="muted" x="594" y="133" text-anchor="middle">落在 400–1100 nm 内</text>
+
+  <rect class="fail" x="712" y="96" width="200" height="44" rx="6"/>
+  <text class="no" x="812" y="116" text-anchor="middle">1550 nm → 排除</text>
+  <text class="muted" x="812" y="133" text-anchor="middle">超出 1100 nm 响应上限</text>
+
+  <!-- InGaAs detector case -->
+  <rect class="cat" x="478" y="170" width="450" height="104" rx="7"/>
+  <text class="bold" x="494" y="194">候选 2：铟镓砷（InGaAs）探测器</text>
+  <text class="muted" x="736" y="194">示例响应：900–1700 nm</text>
+
+  <rect class="pass" x="494" y="208" width="200" height="50" rx="6"/>
+  <text class="ok" x="594" y="229" text-anchor="middle">905 nm → 通过初筛</text>
+  <text class="muted" x="594" y="248" text-anchor="middle">仍须比较成本与灵敏度</text>
+
+  <rect class="pass" x="712" y="208" width="200" height="50" rx="6"/>
+  <text class="ok" x="812" y="229" text-anchor="middle">1550 nm → 通过初筛</text>
+  <text class="muted" x="812" y="248" text-anchor="middle">再核对 1550 nm 响应度</text>
+
+  <!-- Legend -->
+  <rect class="ent" x="14" y="308" width="16" height="14" rx="3"/>
+  <text class="muted" x="38" y="320">系统与器件实体</text>
+  <rect class="val" x="150" y="308" width="16" height="14" rx="3"/>
+  <text class="muted" x="174" y="320">提取的数值属性</text>
+  <rect class="rule" x="288" y="308" width="16" height="14" rx="3"/>
+  <text class="muted" x="312" y="320">兼容校验规则</text>
+  <line class="edge-dash" x1="416" y1="315" x2="452" y2="315"/>
+  <text class="muted" x="460" y="320">由确定性程序执行数值范围校验，缺项标记待补充</text>
+</svg>

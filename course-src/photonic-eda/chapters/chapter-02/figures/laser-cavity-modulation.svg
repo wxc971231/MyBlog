@@ -1,0 +1,106 @@
+<svg viewBox="0 0 980 302" role="img" aria-label="边发射激光器按反馈结构选波（FP 与 DFB）和按调制方式（直接调制与外调制 EML）两个分类维度的结构对比" xmlns="http://www.w3.org/2000/svg">
+  <title>边发射激光器的选波结构与调制方式对比</title>
+  <desc>左侧按谐振反馈结构对比 FP 端面反射多波长与 DFB 周期光栅单波长；右侧按调制方式对比直接改变激光电流的直调结构与将 DFB 和 EAM 单片集成的外调制 EML。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.grp-b{fill:#f4f8fe;stroke:#4b81c4;stroke-width:1.4}
+.grp-t{fill:#f1f9f7;stroke:#247d72;stroke-width:1.4}
+.card{fill:#ffffff;stroke:#bccad9;stroke-width:1.1}
+.t-b{font-size:14.5px;font-weight:700;fill:#1f5ca8}
+.t-t{font-size:14.5px;font-weight:700;fill:#0e6b60}
+.gain{fill:#f8dcad;stroke:#b3741c;stroke-width:1.1}
+.eam{fill:#d5efe9;stroke:#1f7a6e;stroke-width:1.1}
+.sub{fill:#cfd8e3;stroke:#7c8fa6;stroke-width:1}
+.mirror{stroke:#2d6ab8;stroke-width:3}
+.grating{fill:none;stroke:#1f5ca8;stroke-width:1.5}
+.beam{fill:none;stroke:#c93d32;stroke-width:2.2}
+.elec{fill:none;stroke:#0e6b60;stroke-width:1.8}
+.ah-r{fill:#c93d32}
+.ah-t{fill:#0e6b60}
+.bold{font-weight:700}
+.muted{fill:#526174;font-size:12px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .grp-b{fill:#19283b;stroke:#7eaef0}
+  .grp-t{fill:#172d2c;stroke:#6cc7b9}
+  .card{fill:#1e2937;stroke:#4c6078}
+  .t-b{fill:#8bbcff}
+  .t-t{fill:#7cd7c8}
+  .gain{fill:#523e1d;stroke:#dfae65}
+  .eam{fill:#1f433f;stroke:#6cc7b9}
+  .sub{fill:#314052;stroke:#677c94}
+  .mirror{stroke:#8bbcff}
+  .grating{stroke:#8bbcff}
+  .beam{stroke:#f2867c}
+  .elec{stroke:#7cd7c8}
+  .ah-r{fill:#f2867c}
+  .ah-t{fill:#7cd7c8}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Left group: Wavelength selection (FP vs DFB) -->
+  <rect class="grp-b" x="14" y="14" width="466" height="274" rx="10"/>
+  <text class="t-b" x="32" y="40">维度 1：按反馈结构选波（多波长 vs 单波长）</text>
+
+  <!-- FP -->
+  <rect class="card" x="30" y="54" width="434" height="102" rx="7"/>
+  <text class="bold" x="46" y="78">FP 激光器（两端解理面反馈）</text>
+  <text class="muted" x="46" y="100">仅靠前后腔面反射，输出多波长宽谱</text>
+  <text class="muted" x="46" y="122">结构简单，常用于中短距离链路</text>
+  <rect class="gain" x="288" y="84" width="110" height="26" rx="1"/>
+  <rect class="sub" x="288" y="110" width="110" height="18" rx="1"/>
+  <line class="mirror" x1="288" y1="82" x2="288" y2="112"/>
+  <line class="mirror" x1="398" y1="82" x2="398" y2="112"/>
+  <line class="beam" x1="400" y1="97" x2="440" y2="97"/>
+  <polygon class="ah-r" points="438,92 449,97 438,102"/>
+  <text class="muted" x="343" y="102" text-anchor="middle">发光区</text>
+
+  <!-- DFB -->
+  <rect class="card" x="30" y="168" width="434" height="104" rx="7"/>
+  <text class="bold" x="46" y="192">DFB 激光器（内置周期光栅反馈）</text>
+  <text class="muted" x="46" y="214">沿波导刻出周期光栅，选出单一波长</text>
+  <text class="muted" x="46" y="236">单色性好，用于长距通信与硅光光源</text>
+  <path class="grating" d="M292 198L298 192L304 198L310 192L316 198L322 192L328 198L334 192L340 198L346 192L352 198L358 192L364 198L370 192L376 198L382 192L388 198L394 192"/>
+  <rect class="gain" x="288" y="198" width="110" height="26" rx="1"/>
+  <rect class="sub" x="288" y="224" width="110" height="18" rx="1"/>
+  <line class="beam" x1="398" y1="211" x2="440" y2="211"/>
+  <polygon class="ah-r" points="438,206 449,211 438,216"/>
+  <text class="muted" x="343" y="216" text-anchor="middle">光栅单波长</text>
+
+  <!-- Right group: Modulation (Direct vs External EML) -->
+  <rect class="grp-t" x="500" y="14" width="466" height="274" rx="10"/>
+  <text class="t-t" x="518" y="40">维度 2：按调制方式加载数据（直调 vs 外调制）</text>
+
+  <!-- Direct modulation -->
+  <rect class="card" x="516" y="54" width="434" height="102" rx="7"/>
+  <text class="bold" x="530" y="78">直接调制（快速改变激光器电流）</text>
+  <text class="muted" x="530" y="100">高速信号直接驱动发光区开关光强</text>
+  <text class="muted" x="530" y="122">结构简洁，速率提高时易产生波长漂移</text>
+  <line class="elec" x1="828" y1="64" x2="828" y2="81"/>
+  <polygon class="ah-t" points="824,80 828,88 832,80"/>
+  <text class="muted" x="886" y="78" text-anchor="middle">高速电流</text>
+  <rect class="gain" x="774" y="88" width="110" height="26" rx="1"/>
+  <rect class="sub" x="774" y="114" width="110" height="18" rx="1"/>
+  <line class="beam" x1="884" y1="101" x2="928" y2="101"/>
+  <polygon class="ah-r" points="926,96 937,101 926,106"/>
+  <text class="muted" x="829" y="106" text-anchor="middle">FP / DFB</text>
+
+  <!-- EML -->
+  <rect class="card" x="516" y="168" width="434" height="104" rx="7"/>
+  <text class="bold" x="530" y="192">外调制集成：EML（DFB + EAM）</text>
+  <text class="muted" x="530" y="214">DFB 恒定发光，EAM 段独立高速开关</text>
+  <text class="muted" x="530" y="236">高速波长更稳，适合高速长距光模块</text>
+  <line class="elec" x1="864" y1="178" x2="864" y2="195"/>
+  <polygon class="ah-t" points="860,194 864,202 868,194"/>
+  <text class="muted" x="908" y="191" text-anchor="middle">调制电压</text>
+  <rect class="gain" x="774" y="202" width="64" height="26" rx="1"/>
+  <rect class="eam" x="838" y="202" width="54" height="26" rx="1"/>
+  <rect class="sub" x="774" y="228" width="118" height="18" rx="1"/>
+  <text class="bold" x="806" y="220" text-anchor="middle">DFB</text>
+  <text class="bold" x="865" y="220" text-anchor="middle">EAM</text>
+  <line class="beam" x1="892" y1="215" x2="928" y2="215"/>
+  <polygon class="ah-r" points="926,210 937,215 926,220"/>
+</svg>

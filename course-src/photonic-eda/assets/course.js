@@ -73,9 +73,40 @@
   function initFigurePreview() {
     const preview = get('figure-preview');
     if (typeof preview?.showModal !== 'function') return;
+    const stage = preview.querySelector('.figure-preview-stage');
     const image = preview.querySelector('img');
     const caption = preview.querySelector('p');
+    const zoomBtn = get('figure-preview-zoom');
     let opener;
+    let designWidth = 0;
+    let zoomMode = 'fit';
+
+    function applyZoom(mode) {
+      zoomMode = mode;
+      preview.dataset.zoom = mode;
+      if (mode === 'original' && designWidth > 0) {
+        preview.style.setProperty('--preview-img-width', `${designWidth}px`);
+      } else {
+        preview.style.removeProperty('--preview-img-width');
+      }
+      if (zoomBtn) {
+        zoomBtn.textContent = mode === 'original' ? '适应窗口' : '原始尺寸';
+        zoomBtn.setAttribute('aria-pressed', mode === 'original');
+      }
+      if (stage) {
+        stage.scrollLeft = 0;
+        stage.scrollTop = 0;
+      }
+    }
+
+    function updateZoomControls(preferOriginal) {
+      const stageWidth = stage?.clientWidth || window.innerWidth;
+      const canZoom = designWidth > stageWidth + 40;
+      if (zoomBtn) zoomBtn.hidden = !canZoom;
+      if (canZoom && preferOriginal) applyZoom('original');
+      else applyZoom('fit');
+    }
+
     for (const link of by('article .figure-link')) {
       const thumbnail = link.querySelector('img');
       link.setAttribute('aria-haspopup', 'dialog');
@@ -84,16 +115,32 @@
           || event.shiftKey || event.altKey || preview.open) return;
         event.preventDefault();
         opener = link;
+        const attrWidth = Number(link.dataset.zoomWidth);
+        designWidth = Number.isFinite(attrWidth) && attrWidth > 0 ? attrWidth : (thumbnail.naturalWidth || 0);
+        const preferOriginal = window.innerWidth <= 900 && link.dataset.zoomDefault === 'original';
         image.src = link.getAttribute('href');
         image.alt = thumbnail.alt;
         caption.textContent = link.closest('figure').querySelector('figcaption')?.textContent.trim() || thumbnail.alt;
         preview.showModal();
+        updateZoomControls(preferOriginal);
+        if (!designWidth) {
+          image.addEventListener('load', () => {
+            designWidth = image.naturalWidth || 0;
+            updateZoomControls(preferOriginal);
+          }, { once: true });
+        }
+      });
+    }
+    if (zoomBtn) {
+      zoomBtn.addEventListener('click', () => {
+        applyZoom(zoomMode === 'original' ? 'fit' : 'original');
       });
     }
     preview.addEventListener('click', event => {
       if (event.target === preview) preview.close();
     });
     preview.addEventListener('close', () => {
+      applyZoom('fit');
       if (!preview.open) opener?.focus({ preventScroll: true });
     });
   }

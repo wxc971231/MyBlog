@@ -1,0 +1,156 @@
+<svg viewBox="0 0 980 434" role="img" aria-label="高速光模块、车载激光雷达和红外热像仪三类产品中不同光电技术的组合与实际信号流向" xmlns="http://www.w3.org/2000/svg">
+  <title>三类典型光电产品中的技术组合</title>
+  <desc>高速光模块拆分为发射链路与接收链路并标明光纤接口；车载激光雷达明确标出脉冲发射、外部目标反射与接收回波；红外热像仪展示目标热辐射经红外镜头到焦平面和读出处理。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.row{fill:#f6f8fb;stroke:#c8d4e2;stroke-width:1.1}
+.prod{fill:#eaf1fb;stroke:#2d6ab8;stroke-width:1.3}
+.b1{fill:#fdf6e9;stroke:#b8802b;stroke-width:1.1}
+.b2{fill:#eaf1fb;stroke:#4b81c4;stroke-width:1.1}
+.b3{fill:#e4f2ef;stroke:#247d72;stroke-width:1.1}
+.b4{fill:#f1f4f8;stroke:#7b8ea5;stroke-width:1.1}
+.target{fill:#fbe8e5;stroke:#c45c50;stroke-width:1.1;stroke-dasharray:4 3}
+.arrow{fill:none;stroke:#5d728a;stroke-width:1.6}
+.arrow-r{fill:none;stroke:#c45c50;stroke-width:1.6;stroke-dasharray:4 3}
+.ah{fill:#5d728a}
+.ah-r{fill:#c45c50}
+.bold{font-weight:700;font-size:13.5px}
+.tag{font-size:12px;font-weight:700;fill:#1f5ca8}
+.tag-t{font-size:12px;font-weight:700;fill:#0e6b60}
+.muted{fill:#526174;font-size:12px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .row{fill:#18222e;stroke:#3e5168}
+  .prod{fill:#1e334d;stroke:#7eaef0}
+  .b1{fill:#362b1a;stroke:#dfae65}
+  .b2{fill:#1d314a;stroke:#7eaef0}
+  .b3{fill:#1a3634;stroke:#6cc7b9}
+  .b4{fill:#222d3b;stroke:#7c90a8}
+  .target{fill:#3b2321;stroke:#eb8f85}
+  .arrow{stroke:#95a8bf}
+  .arrow-r{stroke:#f08d85}
+  .ah{fill:#95a8bf}
+  .ah-r{fill:#f08d85}
+  .tag{fill:#8bbcff}
+  .tag-t{fill:#7cd7c8}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Row 1: Optical transceiver (Tx & Rx split) -->
+  <rect class="row" x="14" y="14" width="952" height="164" rx="9"/>
+  <rect class="prod" x="26" y="48" width="122" height="96" rx="7"/>
+  <text class="bold" x="87" y="86" text-anchor="middle">高速光模块</text>
+  <text class="muted" x="87" y="108" text-anchor="middle">收发两条独立光路</text>
+  <text class="muted" x="87" y="128" text-anchor="middle">1310 / 1550 nm</text>
+
+  <!-- Tx lane -->
+  <text class="tag" x="166" y="58">发射链路</text>
+  <rect class="b4" x="234" y="28" width="144" height="52" rx="6"/>
+  <text class="bold" x="306" y="50" text-anchor="middle">CMOS 驱动电芯片</text>
+  <text class="muted" x="306" y="71" text-anchor="middle">输出高速电信号</text>
+  <line class="arrow" x1="378" y1="54" x2="396" y2="54"/>
+  <polygon class="ah" points="395,50 404,54 395,58"/>
+
+  <rect class="b1" x="404" y="28" width="194" height="52" rx="6"/>
+  <text class="bold" x="501" y="50" text-anchor="middle">InP 激光器 + SOI/TFLN</text>
+  <text class="muted" x="501" y="71" text-anchor="middle">或 InP EML 单芯片发射</text>
+  <line class="arrow" x1="598" y1="54" x2="616" y2="54"/>
+  <polygon class="ah" points="615,50 624,54 615,58"/>
+
+  <rect class="b2" x="624" y="28" width="154" height="52" rx="6"/>
+  <text class="bold" x="701" y="50" text-anchor="middle">发射端耦合器</text>
+  <text class="muted" x="701" y="71" text-anchor="middle">送入外部光纤</text>
+  <line class="arrow" x1="778" y1="54" x2="808" y2="54"/>
+  <polygon class="ah" points="807,50 816,54 807,58"/>
+
+  <rect class="target" x="816" y="28" width="136" height="52" rx="6"/>
+  <text class="bold" x="884" y="59" text-anchor="middle">发射光纤 →</text>
+
+  <!-- Rx lane -->
+  <text class="tag-t" x="166" y="142">接收链路</text>
+  <rect class="target" x="234" y="112" width="144" height="52" rx="6"/>
+  <text class="bold" x="306" y="143" text-anchor="middle">← 接收光纤</text>
+  <line class="arrow" x1="378" y1="138" x2="396" y2="138"/>
+  <polygon class="ah" points="395,134 404,138 395,142"/>
+
+  <rect class="b2" x="404" y="112" width="194" height="52" rx="6"/>
+  <text class="bold" x="501" y="134" text-anchor="middle">片上合分波光路</text>
+  <text class="muted" x="501" y="155" text-anchor="middle">SOI / SiN 波导与滤波器</text>
+  <line class="arrow" x1="598" y1="138" x2="616" y2="138"/>
+  <polygon class="ah" points="615,134 624,138 615,142"/>
+
+  <rect class="b3" x="624" y="112" width="154" height="52" rx="6"/>
+  <text class="bold" x="701" y="134" text-anchor="middle">Ge / InGaAs 探测</text>
+  <text class="muted" x="701" y="155" text-anchor="middle">光信号转为电流</text>
+  <line class="arrow" x1="778" y1="138" x2="808" y2="138"/>
+  <polygon class="ah" points="807,134 816,138 807,142"/>
+
+  <rect class="b4" x="816" y="112" width="136" height="52" rx="6"/>
+  <text class="bold" x="884" y="134" text-anchor="middle">放大与 DSP</text>
+  <text class="muted" x="884" y="155" text-anchor="middle">恢复高速数据</text>
+
+  <!-- Row 2: LiDAR -->
+  <rect class="row" x="14" y="192" width="952" height="110" rx="9"/>
+  <rect class="prod" x="26" y="214" width="122" height="66" rx="7"/>
+  <text class="bold" x="87" y="242" text-anchor="middle">车载激光雷达</text>
+  <text class="muted" x="87" y="264" text-anchor="middle">905 / 1550 nm</text>
+
+  <rect class="b1" x="166" y="214" width="158" height="66" rx="6"/>
+  <text class="bold" x="245" y="241" text-anchor="middle">脉冲激光发射</text>
+  <text class="muted" x="245" y="262" text-anchor="middle">VCSEL / 光纤激光</text>
+  <line class="arrow" x1="324" y1="247" x2="340" y2="247"/>
+  <polygon class="ah" points="339,243 348,247 339,251"/>
+
+  <rect class="b2" x="348" y="214" width="132" height="66" rx="6"/>
+  <text class="bold" x="414" y="241" text-anchor="middle">准直与扫描</text>
+  <text class="muted" x="414" y="262" text-anchor="middle">透镜 / 转镜 / MEMS</text>
+  <line class="arrow" x1="480" y1="247" x2="496" y2="247"/>
+  <polygon class="ah" points="495,243 504,247 495,251"/>
+
+  <rect class="target" x="504" y="214" width="112" height="66" rx="6"/>
+  <text class="bold" x="560" y="241" text-anchor="middle">外部目标</text>
+  <text class="muted" x="560" y="262" text-anchor="middle">反射回波</text>
+  <line class="arrow-r" x1="616" y1="247" x2="632" y2="247"/>
+  <polygon class="ah-r" points="631,243 640,247 631,251"/>
+
+  <rect class="b3" x="640" y="214" width="150" height="66" rx="6"/>
+  <text class="bold" x="715" y="241" text-anchor="middle">回波接收探测</text>
+  <text class="muted" x="715" y="262" text-anchor="middle">硅 / InGaAs 雪崩探测</text>
+  <line class="arrow" x1="790" y1="247" x2="806" y2="247"/>
+  <polygon class="ah" points="805,243 814,247 805,251"/>
+
+  <rect class="b4" x="814" y="214" width="138" height="66" rx="6"/>
+  <text class="bold" x="883" y="241" text-anchor="middle">CMOS 计时处理</text>
+  <text class="muted" x="883" y="262" text-anchor="middle">算距离并生成点云</text>
+
+  <!-- Row 3: Thermal Camera -->
+  <rect class="row" x="14" y="316" width="952" height="104" rx="9"/>
+  <rect class="prod" x="26" y="335" width="122" height="66" rx="7"/>
+  <text class="bold" x="87" y="363" text-anchor="middle">红外热像仪</text>
+  <text class="muted" x="87" y="385" text-anchor="middle">MWIR / LWIR</text>
+
+  <rect class="target" x="166" y="335" width="174" height="66" rx="6"/>
+  <text class="bold" x="253" y="362" text-anchor="middle">目标自身热辐射</text>
+  <text class="muted" x="253" y="383" text-anchor="middle">无需外部或主动光源</text>
+  <line class="arrow-r" x1="340" y1="368" x2="360" y2="368"/>
+  <polygon class="ah-r" points="359,364 368,368 359,372"/>
+
+  <rect class="b2" x="368" y="335" width="174" height="66" rx="6"/>
+  <text class="bold" x="455" y="362" text-anchor="middle">红外透射镜头</text>
+  <text class="muted" x="455" y="383" text-anchor="middle">锗或硫系玻璃光学系统</text>
+  <line class="arrow" x1="542" y1="368" x2="562" y2="368"/>
+  <polygon class="ah" points="561,364 570,368 561,372"/>
+
+  <rect class="b3" x="570" y="335" width="184" height="66" rx="6"/>
+  <text class="bold" x="662" y="362" text-anchor="middle">红外焦平面阵列</text>
+  <text class="muted" x="662" y="383" text-anchor="middle">微测辐射热计或制冷 FPA</text>
+  <line class="arrow" x1="754" y1="368" x2="774" y2="368"/>
+  <polygon class="ah" points="773,364 782,368 773,372"/>
+
+  <rect class="b4" x="782" y="335" width="170" height="66" rx="6"/>
+  <text class="bold" x="867" y="362" text-anchor="middle">ROIC 与测温算法</text>
+  <text class="muted" x="867" y="383" text-anchor="middle">非均匀校正与热图输出</text>
+</svg>

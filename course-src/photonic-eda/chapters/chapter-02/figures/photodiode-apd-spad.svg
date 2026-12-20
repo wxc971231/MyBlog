@@ -1,0 +1,77 @@
+<svg viewBox="0 0 960 286" role="img" aria-label="普通光电二极管、雪崩光电二极管 APD 与单光子雪崩二极管 SPAD 的偏压状态与输出电信号波形对比" xmlns="http://www.w3.org/2000/svg">
+  <title>普通光电二极管、APD 与 SPAD 的输出信号区别</title>
+  <desc>对比普通光电二极管输出微弱模拟光电流、APD 在低于击穿电压下将弱光电流线性放大，以及 SPAD 在高于击穿电压的盖革模式下对单个光子输出数字雪崩脉冲。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.card{fill:#f6f8fb;stroke:#c2d0df;stroke-width:1.2}
+.title{font-size:15px;font-weight:700;fill:#1f5ca8}
+.title-t{font-size:15px;font-weight:700;fill:#0e6b60}
+.title-a{font-size:15px;font-weight:700;fill:#945e16}
+.plot{fill:#ffffff;stroke:#c8d5e3;stroke-width:1}
+.axis{fill:none;stroke:#8b9eb5;stroke-width:1.2}
+.wave-b{fill:none;stroke:#2d6ab8;stroke-width:2.2}
+.wave-t{fill:none;stroke:#0e6b60;stroke-width:2.2}
+.wave-a{fill:none;stroke:#b3741c;stroke-width:2.2}
+.photon{fill:none;stroke:#c94a3d;stroke-width:1.8}
+.bold{font-weight:700}
+.muted{fill:#526174;font-size:12px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .card{fill:#1a2431;stroke:#475b72}
+  .title{fill:#8bbcff}
+  .title-t{fill:#7cd7c8}
+  .title-a{fill:#edc27b}
+  .plot{fill:#1e2937;stroke:#4b5f78}
+  .axis{stroke:#7e92aa}
+  .wave-b{stroke:#8bbcff}
+  .wave-t{stroke:#7cd7c8}
+  .wave-a{stroke:#edc27b}
+  .photon{stroke:#f08d85}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- 1: Standard PD -->
+  <rect class="card" x="14" y="14" width="300" height="258" rx="9"/>
+  <text class="title" x="164" y="42" text-anchor="middle">普通光电二极管（PIN）</text>
+  <text class="muted" x="164" y="62" text-anchor="middle">低反偏压 · 无内部增益（M = 1）</text>
+
+  <rect class="plot" x="34" y="78" width="260" height="106" rx="6"/>
+  <path class="axis" d="M52 164H278 M52 164V94"/>
+  <path class="wave-b" d="M54 156H94L112 146L136 156H180L202 140L224 156H272"/>
+  <text class="muted" x="164" y="106" text-anchor="middle">输出电流与光强成正比</text>
+  <text class="muted" x="266" y="176" text-anchor="end">时间</text>
+
+  <text x="34" y="214">模拟输出，极弱光信号易被噪声淹没</text>
+  <text class="muted" x="34" y="238">主力指标：响应度（A/W）、带宽</text>
+
+  <!-- 2: APD -->
+  <rect class="card" x="330" y="14" width="300" height="258" rx="9"/>
+  <text class="title-t" x="480" y="42" text-anchor="middle">雪崩光电二极管（APD）</text>
+  <text class="muted" x="480" y="62" text-anchor="middle">略低于击穿电压 · 线性倍增</text>
+
+  <rect class="plot" x="350" y="78" width="260" height="106" rx="6"/>
+  <path class="axis" d="M368 164H594 M368 164V94"/>
+  <path class="wave-t" d="M370 156H410L428 118L452 156H496L518 104L540 156H588"/>
+  <text class="muted" x="480" y="106" text-anchor="middle">内部碰撞电离放大数十至上百倍</text>
+  <text class="muted" x="582" y="176" text-anchor="end">时间</text>
+
+  <text x="350" y="214">仍是模拟输出，大幅提升弱光灵敏度</text>
+  <text class="muted" x="350" y="238">常用于长距光通信与激光雷达接收</text>
+
+  <!-- 3: SPAD -->
+  <rect class="card" x="646" y="14" width="300" height="258" rx="9"/>
+  <text class="title-a" x="796" y="42" text-anchor="middle">单光子雪崩二极管（SPAD）</text>
+  <text class="muted" x="796" y="62" text-anchor="middle">高于击穿电压 · 盖革模式触发</text>
+
+  <rect class="plot" x="666" y="78" width="260" height="106" rx="6"/>
+  <path class="axis" d="M684 164H910 M684 164V94"/>
+  <path class="wave-a" d="M686 156H726V108H740V156H804V108H818V156H856V108H870V156H904"/>
+  <text class="muted" x="796" y="96" text-anchor="middle">单光子按一定概率触发脉冲 + 复位</text>
+  <text class="muted" x="898" y="176" text-anchor="end">时间</text>
+
+  <text x="666" y="214">数字计数与皮秒计时（需等死时间恢复）</text>
+  <text class="muted" x="666" y="238">专属指标：PDE、暗计数率 DCR</text>
+</svg>

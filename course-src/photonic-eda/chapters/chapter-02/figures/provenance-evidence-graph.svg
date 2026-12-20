@@ -1,0 +1,127 @@
+<svg viewBox="0 0 960 350" role="img" aria-label="性能结论的知识溯源与证据对比图：左侧为学术论文中的薄膜铌酸锂实验样品，右侧为具备封装规格、可靠性报告和交付记录的商用调制器型号" xmlns="http://www.w3.org/2000/svg">
+  <title>性能结论的知识溯源与证据对比</title>
+  <desc>对比实验室论文样品（150 GHz 带宽来自裸片探针测试和学术论文，仅支持前沿调研）与商用调制器型号（封装实测配合可靠性报告与交付记录，支持近期量产选型）在知识溯源上的差异。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.pane{fill:#fafcff;stroke:#cdd8e5;stroke-width:1.1}
+.ent{fill:#eaf1fb;stroke:#2d6ab8;stroke-width:1.4}
+.cat{fill:#e4f2ef;stroke:#187a6e;stroke-width:1.2}
+.val{fill:#f6f8fb;stroke:#8fa2b8;stroke-width:1.1}
+.rule{fill:#fdf4e3;stroke:#b57a1e;stroke-width:1.3}
+.evid{fill:#f1ecfc;stroke:#6e59c4;stroke-width:1.4}
+.edge{fill:none;stroke:#5c718a;stroke-width:1.4}
+.edge-dash{fill:none;stroke:#9a6518;stroke-width:1.4;stroke-dasharray:5 3}
+.ah{fill:#5c718a}
+.ah-warn{fill:#9a6518}
+.h-l{font-size:14px;font-weight:700;fill:#523ea8}
+.h-r{font-size:14px;font-weight:700;fill:#0e6b60}
+.bold{font-weight:700}
+.ev-t{font-weight:700;fill:#523ea8}
+.ok{font-weight:700;fill:#0e6b60}
+.warn{font-weight:700;fill:#965d14}
+.muted{font-size:12px;fill:#526174}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .pane{fill:#17202b;stroke:#3b4d63}
+  .ent{fill:#1e334d;stroke:#8bbcff}
+  .cat{fill:#1b3634;stroke:#6cc7b9}
+  .val{fill:#1f2a38;stroke:#6e839c}
+  .rule{fill:#382b18;stroke:#dfae65}
+  .evid{fill:#2a2342;stroke:#a89ae6}
+  .edge{stroke:#93a7be}
+  .edge-dash{stroke:#dfae65}
+  .ah{fill:#93a7be}
+  .ah-warn{fill:#dfae65}
+  .h-l{fill:#c4b8f5}
+  .h-r{fill:#7cd7c8}
+  .ev-t{fill:#c4b8f5}
+  .ok{fill:#7cd7c8}
+  .warn{fill:#edc27b}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Left: Lab paper device -->
+  <rect class="pane" x="14" y="14" width="458" height="292" rx="9"/>
+  <text class="h-l" x="32" y="40">记录 A：学术论文中的实验样品</text>
+
+  <rect class="ent" x="128" y="52" width="230" height="36" rx="7"/>
+  <text class="bold" x="243" y="75" text-anchor="middle">薄膜铌酸锂调制器（实验样品）</text>
+
+  <line class="edge" x1="243" y1="88" x2="243" y2="100"/>
+  <polygon class="ah" points="239,99 243,106 247,99"/>
+
+  <rect class="evid" x="128" y="106" width="230" height="34" rx="6"/>
+  <text class="ev-t" x="243" y="128" text-anchor="middle">[记录] 实测带宽 &gt; 150 GHz</text>
+
+  <path class="edge" d="M243 140V154 M100 154H386 M100 154V168 M243 154V168 M386 154V168"/>
+
+  <rect class="val" x="32" y="168" width="136" height="46" rx="5"/>
+  <text class="bold" x="100" y="188" text-anchor="middle">测试对象</text>
+  <text class="muted" x="100" y="206" text-anchor="middle">实验室样品</text>
+
+  <rect class="val" x="176" y="168" width="134" height="46" rx="5"/>
+  <text class="bold" x="243" y="188" text-anchor="middle">测试形态</text>
+  <text class="muted" x="243" y="206" text-anchor="middle">裸片探针测试</text>
+
+  <rect class="evid" x="318" y="168" width="136" height="46" rx="6"/>
+  <text class="ev-t" x="386" y="188" text-anchor="middle">资料来源</text>
+  <text class="muted" x="386" y="206" text-anchor="middle">学术论文</text>
+
+  <!-- Collector bracket gathering all 3 cards -> Conclusion -->
+  <path class="edge-dash" d="M100 214V226H386V214 M243 214V236"/>
+  <polygon class="ah-warn" points="239,235 243,242 247,235"/>
+
+  <rect class="rule" x="32" y="242" width="422" height="48" rx="6"/>
+  <text class="warn" x="243" y="263" text-anchor="middle">结论：适合前沿调研，尚缺少封装与交付证据</text>
+  <text class="muted" x="243" y="282" text-anchor="middle">近期量产选型默认不直接推荐</text>
+
+  <!-- Right: Commercial production model -->
+  <rect class="pane" x="488" y="14" width="458" height="292" rx="9"/>
+  <text class="h-r" x="506" y="40">记录 B：具备交付证据的商用型号</text>
+
+  <rect class="ent" x="602" y="52" width="230" height="36" rx="7"/>
+  <text class="bold" x="717" y="75" text-anchor="middle">商用高速调制器型号（量产件）</text>
+
+  <line class="edge" x1="717" y1="88" x2="717" y2="100"/>
+  <polygon class="ah" points="713,99 717,106 721,99"/>
+
+  <rect class="evid" x="602" y="106" width="230" height="34" rx="6"/>
+  <text class="ev-t" x="717" y="128" text-anchor="middle">[记录] 封装带宽与温区规格</text>
+
+  <path class="edge" d="M717 140V154 M574 154H860 M574 154V168 M717 154V168 M860 154V168"/>
+
+  <rect class="val" x="506" y="168" width="136" height="46" rx="5"/>
+  <text class="bold" x="574" y="188" text-anchor="middle">测试对象</text>
+  <text class="muted" x="574" y="206" text-anchor="middle">封装量产成品</text>
+
+  <rect class="evid" x="650" y="168" width="134" height="46" rx="6"/>
+  <text class="ev-t" x="717" y="188" text-anchor="middle">可靠性证据</text>
+  <text class="muted" x="717" y="206" text-anchor="middle">老化认证报告</text>
+
+  <rect class="evid" x="792" y="168" width="136" height="46" rx="6"/>
+  <text class="ev-t" x="860" y="188" text-anchor="middle">交付证据</text>
+  <text class="muted" x="860" y="206" text-anchor="middle">多批次出货记录</text>
+
+  <!-- Collector bracket gathering all 3 cards -> Conclusion -->
+  <path class="edge" d="M574 214V226H860V214 M717 214V236"/>
+  <polygon class="ah" points="713,235 717,242 721,235"/>
+
+  <rect class="cat" x="506" y="242" width="422" height="48" rx="6"/>
+  <text class="ok" x="717" y="263" text-anchor="middle">结论：具备近期量产候选资格，可进入工程复测</text>
+  <text class="muted" x="717" y="282" text-anchor="middle">仍须核对具体项目波段、温区与接口</text>
+
+  <!-- Legend -->
+  <rect class="ent" x="14" y="322" width="16" height="14" rx="3"/>
+  <text class="muted" x="38" y="334">器件实体</text>
+  <rect class="evid" x="116" y="322" width="16" height="14" rx="3"/>
+  <text class="muted" x="140" y="334">性能记录与证据来源</text>
+  <rect class="val" x="284" y="322" width="16" height="14" rx="3"/>
+  <text class="muted" x="308" y="334">对象与测试形态</text>
+  <rect class="rule" x="424" y="322" width="16" height="14" rx="3"/>
+  <text class="muted" x="448" y="334">证据受限结论</text>
+  <rect class="cat" x="556" y="322" width="16" height="14" rx="3"/>
+  <text class="muted" x="580" y="334">满足量产筛选条件</text>
+</svg>

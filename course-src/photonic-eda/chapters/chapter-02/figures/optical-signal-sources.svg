@@ -1,0 +1,101 @@
+<svg viewBox="0 0 960 276" role="img" aria-label="成像与测距中的三种信号来源：环境光反射、主动脉冲光回波和目标自身热辐射" xmlns="http://www.w3.org/2000/svg">
+  <title>成像与测距中的三种信号来源</title>
+  <desc>三幅简明光路图分别展示环境光经目标反射进入相机、设备主动发出脉冲激光经目标返回探测器，以及目标自身发出的红外热辐射直接进入热像仪。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.panel{fill:#f6f8fb;stroke:#c2d0df;stroke-width:1.2}
+.t-b{fill:#1f5ca8;font-size:15px;font-weight:700}
+.t-t{fill:#0e6b60;font-size:15px;font-weight:700}
+.t-a{fill:#945e16;font-size:15px;font-weight:700}
+.src{fill:#fdf0d1;stroke:#c48420;stroke-width:1.2}
+.obj{fill:#dce7f5;stroke:#5d8ec7;stroke-width:1.2}
+.obj-hot{fill:#fbe0dc;stroke:#c75548;stroke-width:1.2}
+.cam{fill:#e4f2ef;stroke:#1f7a6e;stroke-width:1.2}
+.ray-b{fill:none;stroke:#2d6ab8;stroke-width:2}
+.ray-t{fill:none;stroke:#0e6b60;stroke-width:2}
+.ray-r{fill:none;stroke:#c94a3d;stroke-width:1.9}
+.ah-b{fill:#2d6ab8}
+.ah-t{fill:#0e6b60}
+.ah-r{fill:#c94a3d}
+.bold{font-weight:700}
+.muted{fill:#526174;font-size:12px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .panel{fill:#1a2431;stroke:#475b72}
+  .t-b{fill:#8bbcff}
+  .t-t{fill:#7cd7c8}
+  .t-a{fill:#edc27b}
+  .src{fill:#45351a;stroke:#dfae65}
+  .obj{fill:#22364f;stroke:#7eaef0}
+  .obj-hot{fill:#422321;stroke:#eb8f85}
+  .cam{fill:#1b3634;stroke:#6cc7b9}
+  .ray-b{stroke:#8bbcff}
+  .ray-t{stroke:#7cd7c8}
+  .ray-r{stroke:#f08d85}
+  .ah-b{fill:#8bbcff}
+  .ah-t{fill:#7cd7c8}
+  .ah-r{fill:#f08d85}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- 1: Ambient reflection -->
+  <rect class="panel" x="14" y="14" width="300" height="248" rx="9"/>
+  <text class="t-b" x="164" y="42" text-anchor="middle">1. 环境光被目标反射</text>
+
+  <rect class="src" x="34" y="76" width="76" height="38" rx="19"/>
+  <text class="muted" x="72" y="100" text-anchor="middle">星 / 灯光</text>
+  <rect class="obj" x="136" y="132" width="58" height="44" rx="6"/>
+  <text class="bold" x="165" y="159" text-anchor="middle">目标</text>
+  <rect class="cam" x="226" y="76" width="68" height="42" rx="6"/>
+  <text class="bold" x="260" y="102" text-anchor="middle">相机</text>
+
+  <line class="ray-b" x1="94" y1="114" x2="129" y2="138"/>
+  <polygon class="ah-b" points="124,141 136,143 130,132"/>
+  <line class="ray-b" x1="194" y1="142" x2="221" y2="117"/>
+  <polygon class="ah-b" points="216,115 227,111 223,122"/>
+
+  <text x="34" y="210">典型设备：普通相机、微光相机</text>
+  <text class="muted" x="34" y="234">依赖环境照明；能否隔玻璃看工作波段</text>
+
+  <!-- 2: Active illumination -->
+  <rect class="panel" x="330" y="14" width="300" height="248" rx="9"/>
+  <text class="t-t" x="480" y="42" text-anchor="middle">2. 主动发射光经目标返回</text>
+
+  <rect class="cam" x="352" y="86" width="84" height="72" rx="6"/>
+  <text class="bold" x="394" y="114" text-anchor="middle">激光发射</text>
+  <text class="muted" x="394" y="142" text-anchor="middle">探测器接收</text>
+  <rect class="obj" x="540" y="98" width="66" height="50" rx="6"/>
+  <text class="bold" x="573" y="128" text-anchor="middle">目标</text>
+
+  <line class="ray-t" x1="436" y1="108" x2="530" y2="108"/>
+  <polygon class="ah-t" points="529,103 540,108 529,113"/>
+  <line class="ray-b" x1="540" y1="138" x2="446" y2="138"/>
+  <polygon class="ah-b" points="447,133 436,138 447,143"/>
+  <text class="muted" x="488" y="96" text-anchor="middle">发射脉冲</text>
+  <text class="muted" x="488" y="158" text-anchor="middle">返回回波</text>
+
+  <text x="350" y="210">典型设备：激光雷达、深度相机</text>
+  <text class="muted" x="350" y="234">测往返时间算距离，不受黑暗环境限制</text>
+
+  <!-- 3: Self thermal radiation (smooth infrared wave arrows, no dashed arrowheads) -->
+  <rect class="panel" x="646" y="14" width="300" height="248" rx="9"/>
+  <text class="t-a" x="796" y="42" text-anchor="middle">3. 目标自身发出热辐射</text>
+
+  <rect class="obj-hot" x="670" y="94" width="86" height="58" rx="6"/>
+  <text class="bold" x="713" y="120" text-anchor="middle">发热目标</text>
+  <text class="muted" x="713" y="140" text-anchor="middle">自身辐射</text>
+  <rect class="cam" x="838" y="94" width="86" height="58" rx="6"/>
+  <text class="bold" x="881" y="128" text-anchor="middle">热像仪</text>
+
+  <path class="ray-r" d="M758 112 Q766 105 774 112 T790 112 T806 112 T822 112 L829 112"/>
+  <polygon class="ah-r" points="827,107 838,112 827,117"/>
+  <path class="ray-r" d="M758 136 Q766 129 774 136 T790 136 T806 136 T822 136 L829 136"/>
+  <polygon class="ah-r" points="827,131 838,136 827,141"/>
+  <text class="muted" x="797" y="94" text-anchor="middle">中/长波红外</text>
+
+  <text x="666" y="210">典型设备：制冷 / 非制冷红外热像仪</text>
+  <text class="muted" x="666" y="234">全黑可用且可测温；中长波会被普通玻璃挡住</text>
+</svg>

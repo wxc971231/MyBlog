@@ -1,0 +1,794 @@
+<div class="case-study" id="kb-tag-confusion" role="group" aria-label="建库案例 · 为什么文本相关的产品不一定适合工程需求？">
+  <p class="case-label"><span>建库案例</span>为什么文本相关的产品不一定适合工程需求？</p>
+  <p class="chapter-lead">设想一支 AI 团队收集了几百份光电器件数据手册和代工平台资料，准备搭建一个辅助工程师选型的知识库。团队先把资料切分、向量化并接入大语言模型。测试时，工程师提出一个问题：“我们需要一颗能够接收 <span class="nowrap">1550 nm</span> 光信号的芯片，有哪些候选产品？”检索结果里同时出现了硅光接收芯片、<span class="nowrap">1550 nm</span> 半导体激光器、硅光调制器，以及一款用于激光雷达的单光子探测器。这些资料在字面上都与查询有关，但哪些真正适合这个需求？</p>
+  <p>回到资料本身，团队发现给产品打单选标签同样行不通：第一份“硅光接收芯片”手册同时涉及硅光工艺、锗探测器、<span class="nowrap">1.55 μm</span> 红外光和光纤通信。它究竟应该归入哪一类？产品名称、工作波长和光学功能之间是什么关系？</p>
+</div>
+
+<p>这颗芯片放不进单一抽屉，因为这些常见名称对应着不同的分类依据：“硅光”说明芯片采用的技术平台，“红外”说明它处理的光谱范围，“探测”说明它承担的功能，“光通信”说明它的应用领域。在光电行业里，一件产品往往同时带有多个技术标签。</p>
+
+<p>要让工程师和计算机都准确辨认这些标签，先得理顺光电技术体系本身的分类边界、器件关系、物理条件与交付证据。本章围绕这条行业主线展开，并在各节末尾借上面这支团队的选型知识库教学案例，展示如何一步步把光电行业知识表达为计算机能够检索、校验与推理的结构。</p>
+
+<figure id="fig-chapter-02-map">
+  <img src="figures/chapter-02-map.svg" alt="第 02 章光电技术体系及分类思维导图，从左向右展开六个一级标题、十七个二级标题及各小节概括。">
+  <figcaption>图0 本章思维导图</figcaption>
+</figure>
+
+<section id="optoelectronic-taxonomy" aria-labelledby="h-optoelectronic-taxonomy">
+  <h2 id="h-optoelectronic-taxonomy">1. 光电技术的分类</h2>
+  <p>行业报告和产品手册里的技术名词常常并排出现，却回答着不同的问题。理顺这些名词的关系，第一步是把常用的分类依据分开。</p>
+
+  <h3 id="optoelectronic-landscape">1.1 光电技术全景</h3>
+  <p>辨认一件陌生的光电产品或一项技术路线，工程上常用七个维度。前五个维度描述技术本身，后两个维度反映应用需求与交付能力。</p>
+
+  <div class="table-wrap">
+    <table class="taxonomy-dims">
+      <thead>
+        <tr>
+          <th scope="col">分类维度</th>
+          <th scope="col">回答的问题</th>
+          <th scope="col">常见说法举例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">光谱波段</th><td>处理什么波长的光</td><td>可见光、近红外、短波红外、长波红外</td></tr>
+        <tr><th scope="row">光学功能</th><td>对光做什么</td><td>发光、导光、分光、调制、放大、探测</td></tr>
+        <tr><th scope="row">工作原理</th><td>怎样实现这种功能</td><td>带间光吸收、泡克耳斯效应、热敏测温、雪崩倍增</td></tr>
+        <tr><th scope="row">材料体系</th><td>使用什么材料</td><td>硅、氮化硅、铌酸锂、砷化镓、<span class="nowrap">磷化铟</span>、<span class="nowrap">碲镉汞</span></td></tr>
+        <tr><th scope="row">工艺平台</th><td>通过什么制造技术实现</td><td>硅光、氮化硅、薄膜铌酸锂、<span class="nowrap">磷化铟</span>集成平台</td></tr>
+        <tr><th scope="row">应用场景</th><td>用于什么产品和需求</td><td>光纤通信、激光雷达、工业测温、夜间监控</td></tr>
+        <tr><th scope="row">商业成熟度</th><td>是否具备稳定交付能力</td><td>实验室演示、工程试产、规模量产</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>按光学功能划分，光电行业的大多数器件可以归入<strong>产生光</strong>、<strong>传输与处理光</strong>、<strong>探测光</strong>三条主线。这些器件既可以分立或阵列形态直接装进模组，也可以通过光子集成在芯片内部组合多种功能，再服务于具体应用，见图 1。</p>
+
+  <figure id="fig-optoelectronic-landscape">
+    <img src="figures/optoelectronic-landscape.svg" alt="光电技术全景图，左侧按产生光、传输与处理光、探测光分组，中间列出中文器件家族名称，实线表示分立或成像传感器直接进入应用，虚线表示通过可选的光子集成在片上组合多种功能后进入应用。">
+    <figcaption>图1 光电技术全景与功能组合关系。</figcaption>
+  </figure>
+
+  <p>对照图 1 判断两个技术名词的关系，常见有四种情形：</p>
+  <ul>
+    <li><strong>并列关系：</strong>在同一分类标准下处于同一层级，例如按光学功能并列的光源、调制器和探测器，或按出光方向并列的面发射和边发射激光器。</li>
+    <li><strong>从属关系：</strong>大类与小类之间的包含关系，例如硅光是<a data-ref="term:pic">光子集成电路（PIC）</a>的一种工艺平台，<a data-ref="term:microbolometer">微测辐射热计</a>是红外热探测器的一种常见实现。</li>
+    <li><strong>结构组合关系：</strong>一个复合器件或芯片由多种功能器件共同构成，例如电吸收调制激光器把激光器与调制器集成在同一颗芯片上，光子集成芯片把波导、调制器和探测器做到一起。</li>
+    <li><strong>交叉关系：</strong>同一材料或平台服务于多个应用，同一应用也可以采用多条路线。例如磷化铟既可以做独立通信激光器，也可以做光子集成芯片和短波红外探测器。</li>
+  </ul>
+
+  <aside class="note">
+    <p><strong>广义光电的外围范围：</strong>行业统计中的“光电产业”还包括新型显示（LCD、OLED、Micro-LED）、传统镜头与光机系统，以及大功率工业激光加工设备。其中 Micro-LED 在微米级发光芯片制备上与化合物光电子紧密相关，光纤和固体激光器常使用半导体激光器作为泵浦源。本书其余章节聚焦半导体光电子芯片、器件与集成系统，不对显示面板和传统几何光学展开。</p>
+  </aside>
+
+  <h3 id="spectral-bands">1.2 光谱波段</h3>
+  <p id="term-spectral-band-def">工程上按波长把光学辐射划分成若干区间，称为<a data-ref="term:spectral-band">光谱波段（Spectral Band）</a>。波长不仅决定了光的颜色或是否人眼可见，还会改变材料对光的吸收和透射表现，见图 2。</p>
+
+  <figure id="fig-optical-spectrum-map">
+    <img src="figures/optical-spectrum-map.svg" alt="紫外、可见光、近红外、短波红外、中波红外和长波红外的常用波长区间，标出约 1.1 微米硅带间吸收边、石英光纤通信窗口及约 2.5 至 3 微米普通玻璃透光截止界。">
+    <figcaption>图2 光电工程常用光谱波段与介质透光边界。</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="spectral-bands-table">
+      <thead>
+        <tr>
+          <th scope="col">波段</th>
+          <th scope="col">常用波长<span class="sub-unit">（μm）</span></th>
+          <th scope="col">典型应用</th>
+          <th scope="col">常见探测材料</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">紫外 <span class="abbr">UV</span></th>
+          <td><span class="nowrap">0.1–0.38</span></td>
+          <td>光刻、杀菌、电弧检测</td>
+          <td>碳化硅、氮化镓、紫外增强硅</td>
+        </tr>
+        <tr>
+          <th scope="row">可见光 <span class="abbr">VIS</span></th>
+          <td><span class="nowrap">0.38–0.78</span></td>
+          <td>手机与工业相机、机器视觉</td>
+          <td>硅（<a data-ref="term:cis">CMOS 图像传感器</a>等）</td>
+        </tr>
+        <tr id="term-nir-def">
+          <th scope="row"><a data-ref="term:nir">近红外 <span class="abbr">NIR</span></a></th>
+          <td><span class="nowrap">0.78–1.1</span></td>
+          <td>短距光互连、3D 感测、<span class="nowrap">905 nm</span> 激光雷达</td>
+          <td>硅（<a data-ref="term:photodiode">光电二极管</a>、雪崩探测芯片）</td>
+        </tr>
+        <tr id="term-swir-def">
+          <th scope="row"><a data-ref="term:swir">短波红外 <span class="abbr">SWIR</span></a></th>
+          <td><span class="nowrap">1.1–3</span><span class="cell-note">（商用相机常标 <span class="nowrap">0.9–1.7</span>）</span></td>
+          <td>光纤通信、<span class="nowrap">1550 nm</span> 激光雷达、透硅检测</td>
+          <td>铟镓砷（InGaAs）、锗（Ge）</td>
+        </tr>
+        <tr id="term-mwir-def">
+          <th scope="row"><a data-ref="term:mwir">中波红外 <span class="abbr">MWIR</span></a></th>
+          <td><span class="nowrap">3–5</span></td>
+          <td>高温目标探测、气体泄漏检测</td>
+          <td>锑化铟、<span class="nowrap">碲镉汞</span>、<a data-ref="term:type-ii-superlattice">二类超晶格</a></td>
+        </tr>
+        <tr id="term-lwir-def">
+          <th scope="row"><a data-ref="term:lwir">长波红外 <span class="abbr">LWIR</span></a></th>
+          <td><span class="nowrap">8–14</span></td>
+          <td>常温热成像、工业测温、全黑夜视</td>
+          <td><span class="nowrap">氧化钒</span> / 非晶硅热敏膜，或制冷<span class="nowrap">碲镉汞</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><a data-ref="chapter-01#band-gap-and-wavelength">第 01 章</a>已经说明，半导体材料的带隙会影响它能否吸收特定波长的光。室温下普通硅光电二极管的<a data-ref="term:interband-absorption">带间光吸收</a>长波边缘约在 <span class="nowrap">1.1 μm</span>。波长短于 <span class="nowrap">1.1 μm</span> 时，硅适合做探测器；波长进入 <span class="nowrap">1.31 μm</span> 或 <span class="nowrap">1.55 μm</span> 后，硅变得透光，更适合做<a data-ref="term:optical-waveguide">光波导</a>，探测任务常交给锗或铟镓砷。</p>
+
+  <p>更换工作波段后，需要重新核对的往往是整条光路。标准单模石英光纤在 <span class="nowrap">1.31 μm</span> 附近色散接近零、适合中短距离高速传输，在 <span class="nowrap">1.55 μm</span> 附近传输损耗最低（约 <span class="nowrap">0.2 dB/km</span>）且便于使用掺铒光纤放大器，因此中长距光通信光源主要围绕这两个波段设计。再看窗口和镜头材料：普通硅酸盐玻璃对可见光、近红外和大部分短波红外透光良好，但在约 <span class="nowrap">2.5–3 μm</span> 以上强烈吸收，因此 <span class="nowrap">3–5 μm</span> 和 <span class="nowrap">8–14 μm</span> 热像仪通常改用锗或硫系玻璃镜头。</p>
+
+  <aside class="note">
+    <p><strong>标准划分与工程习惯的区别：</strong>国际标准 ISO 20473 将可见光定为 <span class="nowrap">0.38–0.78 μm</span>，把红外分为近红外（<span class="nowrap">0.78–3 μm</span>）、中红外（<span class="nowrap">3–50 μm</span>）和远红外（<span class="nowrap">50–1000 μm</span>）<a href="#ref-01">[1]</a>。器件和热成像手册则更常按大气透射窗口与探测器边界细分出 NIR、SWIR、MWIR 和 LWIR。整理资料时直接记录具体微米或纳米数值范围，可以避免不同标准之间的同名混淆。</p>
+  </aside>
+
+  <h3 id="functions-and-platforms">1.3 光电功能与技术平台</h3>
+  <p>聚焦光电领域，可以把光学功能、典型器件、常用材料和对应制造技术整理成一张对照表：</p>
+
+  <div class="table-wrap">
+    <table class="function-platform-map">
+      <thead>
+        <tr>
+          <th scope="col">光学功能</th>
+          <th scope="col">典型器件</th>
+          <th scope="col">常用材料</th>
+          <th scope="col">常见制造平台或产线</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">发光</th>
+          <td><a data-ref="term:semiconductor-laser">半导体激光器</a>、LED</td>
+          <td>氮化镓、砷化镓、<span class="nowrap">磷化铟</span>基材料</td>
+          <td>化合物激光器与发光芯片产线</td>
+        </tr>
+        <tr>
+          <th scope="row">导光与无源处理</th>
+          <td><a data-ref="term:optical-waveguide">光波导</a>、<a data-ref="term:optical-splitter">分束器</a>、<a data-ref="term:optical-filter">滤波器</a>、<span class="nowrap"><a data-ref="term:optical-coupler">耦合器</a></span></td>
+          <td>硅、<a data-ref="term:silicon-nitride">氮化硅</a>、铌酸锂、<span class="nowrap">磷化铟</span></td>
+          <td><a data-ref="term:silicon-photonics">硅光</a>、氮化硅、薄膜铌酸锂、<span class="nowrap">磷化铟</span>集成</td>
+        </tr>
+        <tr>
+          <th scope="row">调制</th>
+          <td><a data-ref="term:electro-optic-modulator">电光调制器</a>、<a data-ref="term:eam">电吸收调制器</a></td>
+          <td>硅、铌酸锂（<span class="nowrap">LiNbO<sub>3</sub></span>）、<span class="nowrap">磷化铟</span>基材料</td>
+          <td>硅光、薄膜铌酸锂、<span class="nowrap">磷化铟</span>集成</td>
+        </tr>
+        <tr>
+          <th scope="row">放大</th>
+          <td><a data-ref="term:semiconductor-optical-amplifier">半导体光放大器</a></td>
+          <td><span class="nowrap">磷化铟</span>基材料</td>
+          <td><span class="nowrap">磷化铟</span>光电子与光子集成</td>
+        </tr>
+        <tr>
+          <th scope="row">探测与成像</th>
+          <td>光电二极管、雪崩探测芯片、<a data-ref="term:fpa">焦平面阵列</a>、<a data-ref="term:microbolometer">微测辐射热计</a></td>
+          <td>硅、锗、铟镓砷、锑化铟、<span class="nowrap">碲镉汞</span>、<span class="nowrap">氧化钒</span></td>
+          <td>CMOS 图像传感器、硅光、红外焦平面产线</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="case-study" id="kb-case-extraction" role="group" aria-label="建库案例 · 怎样让知识库识别一颗硅光接收芯片？">
+    <p class="case-label"><span>建库案例</span>怎样让知识库识别一颗硅光接收芯片？</p>
+    <p id="term-ontology-def">仅凭文本相似度检索，发射器件和接收器件可能同时进入候选结果。第一步改进是引入领域<a data-ref="term:ontology">本体（Ontology）</a>：先定义光电产品的概念层级与属性（工作波长、光学功能、工作原理、材料体系、制造平台、应用场景与成熟度），再把具体手册抽取成带属性的产品实例<a href="#ref-20">[20]</a>，见图 3。</p>
+
+    <figure id="fig-product-multidim-tags">
+      <img src="figures/product-multidim-tags.svg" alt="光电产品本体概念层级与硅光接收芯片 A 实例抽取对比图，左侧展示类别继承与实例关系，右侧按七维属性展开并区分手册事实、规则推断与待核实项。">
+      <figcaption>图3 本体概念层级与“硅光接收芯片 A”实例抽取对比。</figcaption>
+    </figure>
+
+    <p>从手册抽取实例时，需要把<strong>原文明确事实</strong>、<strong>依据明确的分类规则推断的结果</strong>和<strong>尚未披露的未知项</strong>分开标注，不能让语言模型按同类产品自动补全：</p>
+
+    <div class="table-wrap">
+      <table class="extraction-evidence-table">
+        <thead>
+          <tr>
+            <th scope="col">抽取字段</th>
+            <th scope="col">结果</th>
+            <th scope="col">依据与处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">工作波长</th><td><span class="nowrap">1550 nm</span></td><td>手册原文为 <span class="nowrap">1.55 μm</span>，入库时统一换算单位，避免按范围检索时漏掉不同单位写法</td></tr>
+          <tr><th scope="row">光学功能</th><td>导光、光电探测</td><td>手册明确说明（与工作波长、截止波长分开存储）</td></tr>
+          <tr><th scope="row">材料体系</th><td>硅波导 + <span class="nowrap">锗探测</span></td><td>手册明确说明，一份文档可同时记录多种材料</td></tr>
+          <tr><th scope="row">工作波段</th><td>短波红外</td><td>依据本章波段划分规则推断，标记为推断项</td></tr>
+          <tr><th scope="row">具体衬底与量产状态</th><td>待核实</td><td>手册未披露衬底结构与交付证据，保留未知状态</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>完成这一步结构化之后，知识库可以把开篇查询转化为两个明确筛选条件：<strong>工作波长覆盖 <span class="nowrap">1550 nm</span> 且具备光探测功能</strong>。这样立刻排除了只负责发光的激光器和只负责调制的硅光调制器；但光通信接收芯片和部分支持 <span class="nowrap">1550 nm</span> 的激光雷达探测器仍会同时满足条件，后续还需要结合器件关系与工程约束继续细分。</p>
+  </div>
+</section>
+
+<section id="photonic-integration" aria-labelledby="h-photonic-integration">
+  <h2 id="h-photonic-integration">2. 光子集成技术</h2>
+  <p>把波导、分束器、滤波器、调制器和探测器等多种光器件用半导体微纳加工工艺做在同一颗芯片上，是高速光通信、传感和量子光学的重要路线。</p>
+
+  <h3 id="pic-overview">2.1 光子集成电路</h3>
+  <p>早期光通信模块常把分立的激光器、调制器、波分复用器和探测器逐个封装，再用光纤连接。通道数量增加后，分立组装的体积、功耗和对准成本都会明显上升。</p>
+
+  <p><a data-ref="term:pic">光子集成电路（PIC）</a>把原本分散的多只光器件做到同一颗芯片上，用片上波导代替外部光纤互连。硅光是光子集成电路中产业规模最大的一条平台，但光子集成并不限于硅光。按波导芯层材料和衬底体系划分，行业里并行发展出硅光、氮化硅、薄膜铌酸锂和磷化铟四条常见平台。</p>
+
+  <h3 id="pic-platforms">2.2 常见的光子集成平台</h3>
+  <p>不同光子集成平台的差异，主要来自波导材料的光学性质以及工艺平台所能集成的器件种类。图 4 对照了四种平台的波导截面与常见片上功能，关键参数汇总在紧随其后的对照表中。</p>
+
+  <figure id="fig-pic-platforms">
+    <img src="figures/pic-platforms.svg" alt="硅光 SOI、氮化硅 SiN、薄膜铌酸锂 TFLN 与磷化铟 InP 四种光子集成平台的波导截面结构，以及各平台常见实现的片上功能。">
+    <figcaption>图4 四种常见光子集成平台的波导结构与片上功能。</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="pic-platform-specs">
+      <thead>
+        <tr>
+          <th scope="col">平台</th>
+          <th scope="col">芯层材料</th>
+          <th scope="col">折射率</th>
+          <th scope="col">透光波段<span class="sub-unit">（μm）</span></th>
+          <th scope="col">传输损耗<span class="sub-unit">（dB/cm）</span></th>
+          <th scope="col">主要片上功能</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">硅光 <span class="abbr">SOI</span></th>
+          <td>硅（Si）</td>
+          <td>约 <span class="nowrap">3.48</span></td>
+          <td><span class="nowrap">1.1</span> 以上</td>
+          <td>约 <span class="nowrap">0.5–2</span></td>
+          <td>无源波导、载流子调制、外延<span class="nowrap">锗探测</span></td>
+        </tr>
+        <tr>
+          <th scope="row">氮化硅 <span class="abbr">SiN</span></th>
+          <td><span class="nowrap">Si<sub>3</sub>N<sub>4</sub></span></td>
+          <td>约 <span class="nowrap">2.0</span></td>
+          <td>约 <span class="nowrap">0.4–2.3+</span></td>
+          <td>可低于 <span class="nowrap">0.1</span></td>
+          <td>超低损耗无源波导、热调谐</td>
+        </tr>
+        <tr>
+          <th scope="row">薄膜铌酸锂 <span class="abbr">TFLN</span></th>
+          <td><span class="nowrap">LiNbO<sub>3</sub></span></td>
+          <td>约 <span class="nowrap">2.1–2.2</span></td>
+          <td>约 <span class="nowrap">0.4–5</span></td>
+          <td>可低于 <span class="nowrap">0.1</span></td>
+          <td>低损耗波导、高速电光调制</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="nowrap">磷化铟</span> <span class="abbr">InP</span></th>
+          <td>InGaAsP 等</td>
+          <td>约 <span class="nowrap">3.2–3.4</span></td>
+          <td>约 <span class="nowrap">1.2–1.7</span></td>
+          <td>约 <span class="nowrap">1–3</span></td>
+          <td>波导、激光器、放大器、调制、探测</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="note">
+    <p><strong>参数口径说明：</strong>表中折射率和传输损耗均为 <span class="nowrap">1.55 μm</span> 通信波段附近的典型参考范围，具体数值会随波导截面厚度、沉积工艺（如厚膜与薄膜氮化硅）和晶圆厂工艺角而变化。同时应区分材料自身性质与平台工艺能力——例如硅材料本身在 <span class="nowrap">1.55 μm</span> 几乎不吸收，硅光平台的探测能力是通过产线外延锗层引入的。</p>
+  </aside>
+
+  <h4 id="platform-soi">2.2.1 硅光</h4>
+  <p>为什么一块几毫米见方的硅光芯片上能排布上千个光学元件？硅光建立在<a data-ref="term:soi">绝缘体上硅（SOI）</a>晶圆上，硅芯层折射率约 <span class="nowrap">3.48</span>，二氧化硅包层约 <span class="nowrap">1.44</span>，很大的折射率差能把光紧束在几百纳米宽的通道内，使波导转弯半径缩到微米级。</p>
+
+  <p>商用硅光平台可以直接复用 <span class="nowrap">200 mm</span> 和 <span class="nowrap">300 mm</span> <a data-ref="term:cmos">CMOS</a> 制造设备与成熟 <a data-ref="term:pdk">PDK</a>。设计师可以在同一颗芯片上集成无源光路、基于 <a data-ref="term:pn-junction">PN 结</a><a data-ref="term:carrier">载流子</a>耗尽的<a data-ref="term:optical-modulator">光调制器</a>，以及在硅上外延生长的锗<a data-ref="term:photodetector">光探测器</a><a href="#ref-02">[2]</a>，因此被广泛用于数据中心高速光模块。</p>
+
+  <p>硅光的限制来自硅材料本身的物理特性：硅属于<a data-ref="term:indirect-band-gap">间接带隙</a>半导体，不能高效自发光，发射端仍需接入化合物激光器；波长短于 <span class="nowrap">1.1 μm</span> 时硅会吸收光，不适合制作可见光波段的低损耗波导（这一吸收特性反而使硅适合用于可见光和近红外探测）；依靠移动载流子改变折射率也会附带光吸收，使器件难以同时提高单通道<a data-ref="term:modulation-bandwidth">调制带宽</a>并降低插入损耗。</p>
+
+  <h4 id="platform-sin">2.2.2 氮化硅</h4>
+  <p id="term-silicon-nitride-def">如果光需要在芯片上走很长一段路（例如几厘米的光延时线或窄线宽激光外腔），或者工作波长落在可见光区，硅波导的损耗和吸收就会成为障碍。<a data-ref="term:silicon-nitride">氮化硅（SiN）</a>（化学式 <span class="nowrap">Si<sub>3</sub>N<sub>4</sub></span>）正是用于解决这类需求的介质波导平台<a href="#ref-03">[3]</a>。</p>
+
+  <p>氮化硅与二氧化硅之间的折射率差比硅小，光场对侧壁粗糙度没那么敏感，厚膜低压化学气相沉积工艺可以把波导传输损耗压到 <span class="nowrap">0.1 dB/cm</span> 以下，部分平台可达到每米不到 <span class="nowrap">1 dB</span><a href="#ref-04">[4]</a><a href="#ref-05">[5]</a>。它从可见光到中红外保持透明，高光功率下不易产生明显非线性吸收，适用于窄线宽外腔、延时线、精密传感和量子光学路由。</p>
+
+  <p>氮化硅材料本身几乎没有高速电光效应，也不能直接制作激光器和光电二极管，片上调谐多依赖响应较慢的加热电极。许多 <span class="nowrap">200 / 300 mm</span> 代工线因此提供“氮化硅 + 硅光”多层共集成平台：低损耗长距离传输与合分波交给氮化硅层，高速调制和锗探测交给硅光层。</p>
+
+  <h4 id="platform-tfln">2.2.3 薄膜铌酸锂</h4>
+  <p id="term-tfln-def">当高速光通信单通道电光调制带宽向 <span class="nowrap">100 GHz</span> 附近推进时（对应更高的单波数据速率），硅调制器因载流子移动带来的附加吸收和带宽限制越来越突出。<a data-ref="term:tfln">薄膜铌酸锂（TFLN）</a>把单晶铌酸锂减薄到几百纳米贴合在氧化硅绝缘层上（也称 LNOI），换用另一种电光机制来兼顾高带宽与低损耗。</p>
+
+  <p id="term-pockels-effect-def">铌酸锂晶体具有显著的<a data-ref="term:pockels-effect">泡克耳斯效应（Pockels Effect）</a>：外加电场直接线性改变折射率，不需要注入或抽取自由载流子。因此薄膜铌酸锂波导既保持宽透光窗口和低传输损耗，又能实现更低的<a data-ref="term:voltage-swing">驱动电压</a>和超高速电光调制潜力，在高速光通信、相干传输和光频率梳方向受到关注<a href="#ref-06">[6]</a>。</p>
+
+  <p>它的制约集中在制造生态。铌酸锂化学性质稳定，刻蚀光滑波导侧壁的难度高于硅；当前常用晶圆尺寸多为 <span class="nowrap">4–6 英寸</span>（部分产线正在向 <span class="nowrap">8 英寸</span>演进），可供选择的开放代工平台和标准器件库仍然有限。它也不能原生制作激光器和探测器，仍需外部或异质光源配合。</p>
+
+  <h4 id="platform-inp">2.2.4 磷化铟</h4>
+  <p>有没有一种光子集成平台，能够在一颗芯片上同时实现发光、放大、调制和探测？磷化铟（InP）是四条路线中唯一具备这一能力的主流平台。基于磷化铟衬底生长的化合物外延层属于<a data-ref="term:direct-band-gap">直接带隙</a>半导体，调整组分即可覆盖 <span class="nowrap">1.2–1.7 μm</span> 光纤通信波段。</p>
+
+  <p>因此，磷化铟既可以制造分立的通信激光器，也可以作为单片光子集成平台，将激光器、<a data-ref="term:semiconductor-optical-amplifier">半导体光放大器</a>、调制器、波导和探测器做在同一片晶圆上<a href="#ref-07">[7]</a>。在通道数适中、需要片上直接出光和放大的高速发射组件中，磷化铟方案结构紧凑。</p>
+
+  <p>它的局限在于成本与晶圆规模。磷化铟晶圆常见尺寸为 <span class="nowrap">2–4 英寸</span>，远小于硅基代工线的 <span class="nowrap">200 / 300 mm</span> 晶圆，单位芯片面积成本高；无源波导的传输损耗也通常高于氮化硅，不适合铺设面积庞大的纯无源光路。</p>
+
+  <h3 id="laser-pic-integration">2.3 光源与光子芯片的集成</h3>
+  <p>在高速光通信等典型应用中，硅光、氮化硅和薄膜铌酸锂都无法在片上直接发光，通常需要配合 III-V 族化合物激光器提供光源。工程上常用的集成方式有三种，见图 5。</p>
+
+  <figure id="fig-laser-pic-integration">
+    <img src="figures/laser-pic-integration.svg" alt="外置光源耦合、混合集成和异质集成三种结构对比：独立封装激光器经光纤耦合进芯片，已筛选裸片倒装贴装到芯片槽位，以及晶圆级键合化合物层后统一光刻对准。">
+    <figcaption>图5 光源接入光子芯片的三种集成结构。</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>外置光源耦合：</strong>将单独封装和测试合格的磷化铟连续波激光器放在光子芯片外部，通过光纤或微透镜对准<a data-ref="term:optical-coupler">耦合器</a>送入芯片。激光器与光子芯片各自沿用成熟工艺线，维修和替换独立，是大批量商用硅光模块的常见形态。</li>
+    <li id="term-hybrid-integration-def"><strong><a data-ref="term:hybrid-integration">混合集成（Hybrid Integration）</a>：</strong>将已经切割并筛选合格的化合物激光器<a data-ref="term:die">裸片</a>，通过倒装焊等方式贴装到光子芯片预留的槽位中，使激光波导与片上波导对接。它缩小了封装体积，但封装阶段仍需逐颗高精度对准。</li>
+    <li id="term-heterogeneous-integration-def"><strong><a data-ref="term:heterogeneous-integration">异质集成（Heterogeneous Integration）</a>：</strong>在晶圆制造阶段引入化合物发光材料，常见工艺包括晶圆键合（将未加工的外延层直接键合到硅光或氮化硅晶圆上，再用同一套光刻工序统一加工器件）和微转印（把预加工好的微米级薄膜器件批量转移到目标晶圆）<a href="#ref-08">[8]</a>。它适合多通道高密度集成，但需要晶圆厂专门建设跨材料工艺线（工艺细节见<a data-ref="chapter-09">第 09 章</a>）。</li>
+  </ul>
+
+  <div class="case-study" id="case-siph-vs-inp-laser" role="group" aria-label="建库案例 · 硅光芯片能替代磷化铟激光器吗？">
+    <p class="case-label"><span>建库案例</span>硅光芯片能替代磷化铟激光器吗？</p>
+    <p id="term-knowledge-graph-def">有了第 1 节的属性筛选后，知识库遇到新问题：工程师询问“<span class="nowrap">1550 nm</span> 高速发射端能否用硅光芯片替代磷化铟激光器？”单看每颗芯片自身的属性记录，系统依然看不出谁依赖谁。因此需要引入<a data-ref="term:knowledge-graph">知识图谱（Knowledge Graph）</a>中的实体关联，把器件之间的组成关系、功能关系与配套依赖显式连起来<a href="#ref-20">[20]</a>，见图 6。</p>
+
+    <figure id="fig-emitter-dependency-graph">
+      <img src="figures/emitter-dependency-graph.svg" alt="上方展示磷化铟激光器和 CMOS 驱动芯片向硅光调制器提供连续光与电信号、经耦合器输出的配套依赖；下方展示方案 A（InP EML 由 DFB 和 EAM 组成）与方案 B（外置或异质 InP 激光器加硅光或薄膜铌酸锂调制器）在完整方案层级的条件比较。">
+      <figcaption>图6 器件配套依赖与完整发射方案的组成关系。</figcaption>
+    </figure>
+
+    <p>通过具体器件，知识库中常用六类基本关系区分不同事实，而<strong>不把“可替代”写死成两颗器件之间的永久标签</strong>——两套方案能否互替，取决于具体波段、接口、速率与系统结构：</p>
+
+    <div class="table-wrap">
+      <table class="kg-relations-table">
+        <thead>
+          <tr>
+            <th scope="col">关系类型</th>
+            <th scope="col">光电领域实例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">属于（类别上下级）</th><td>DFB 激光器属于半导体激光器；硅光属于光子集成平台</td></tr>
+          <tr><th scope="row">实例（具体型号）</th><td>某具体产品型号是 DFB 激光器类别的一个实例</td></tr>
+          <tr><th scope="row">组成（结构包含）</th><td><a data-ref="term:eam">电吸收调制器</a>是<a data-ref="term:eml">电吸收调制激光器（EML）</a>的组成部分</td></tr>
+          <tr><th scope="row">采用材料</th><td>某 <span class="nowrap">1550 nm</span> 激光器采用<span class="nowrap">磷化铟</span>基材料</td></tr>
+          <tr><th scope="row">承担功能</th><td>硅光调制芯片承担高速光调制功能，不承担发光功能</td></tr>
+          <tr><th scope="row">依赖（配套要求）</th><td>硅光高速发射方案依赖外置或异质集成的连续波激光器</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>加上这层关联后，面对“能否用硅光芯片替换磷化铟激光器”，知识库沿着完整发射方案的结构一查，就能指出单颗硅光调制芯片缺少发光功能，进而建议在完整方案层级比较“磷化铟 EML 单芯片”与“外置或异质磷化铟激光器 + 硅光（或薄膜铌酸锂）调制器”，并提示需要补齐的光源与驱动配套件（EML 的内部结构将在第 3.2 节展开）。</p>
+  </div>
+</section>
+
+<section id="semiconductor-lasers" aria-labelledby="h-semiconductor-lasers">
+  <h2 id="h-semiconductor-lasers">3. 半导体激光技术</h2>
+  <p>光通信光源、3D 感测发射器和激光泵浦源，大多以<a data-ref="term:semiconductor-laser">半导体激光器</a>为核心。产品手册里常见的 VCSEL、FP、DFB 和 EML 并不是同一标准下的并列型号，需要按出光方向、选波结构和调制方式逐层看清。</p>
+
+  <h3 id="vcsel-vs-eel">3.1 面发射与边发射</h3>
+  <p>为什么有些激光器可以在整片晶圆未切割之前直接通电测光，而另一些在常规产线上往往要先切开并镀膜后再测试？差别来自谐振腔与出光面的方向，见图 7a。</p>
+
+  <figure id="fig-laser-emission-directions">
+    <img src="figures/laser-emission-directions.svg" alt="面发射 VCSEL 与边发射 EEL 的谐振腔方向对比：VCSEL 垂直于表面出光且可整片晶圆通电测光，EEL 沿芯片平面水平出光且常先解理成条状并镀膜再测试。">
+    <figcaption>图7a 面发射激光器与边发射激光器的出光方向与测试阶段。</figcaption>
+  </figure>
+
+  <ul>
+    <li id="term-vcsel-def"><strong><a data-ref="term:vcsel">垂直腔面发射激光器（VCSEL）</a>：</strong>有源发光层夹在上下两组<span id="term-dbr-def"><a data-ref="term:dbr">分布式布拉格反射镜（DBR）</a></span>之间，光沿垂直于晶圆表面的方向振荡并从顶面射出<a href="#ref-09">[9]</a>。DBR 由数十层高低折射率材料交替外延构成。由于出光面朝上，晶圆未切割就能整片通电筛选，也便于光刻成数百个发光点的二维阵列；因为单颗发光腔很短、面积小，单颗连续输出功率通常低于边发射激光器。</li>
+    <li id="term-eel-def"><strong><a data-ref="term:eel">边发射激光器（EEL）</a>：</strong>光沿着芯片平面内的波导水平振荡，从芯片侧面腔面射出。水平腔长可以做到数百微米到数毫米，利于提升单颗输出功率与光谱选模能力。在常规制造流程中，出光腔面位于晶圆内部，因此通常需要先将晶圆解理成条状（Bar）并在侧面镀光学膜，再完成出光性能测试（少数采用刻蚀腔面的工艺支持片上测试，但并非大批量通信产线的主流做法）。</li>
+  </ul>
+
+  <h3 id="laser-cavity-and-modulation">3.2 激光器的选波与调制</h3>
+  <p>在边发射激光器的数据手册里，经常同时出现 FP、DFB、直调和 EML 等词。先把四条常见分类依据列在一张表里，再分两组看清选波和调制结构：</p>
+
+  <div class="table-wrap">
+    <table class="laser-taxonomy-table">
+      <thead>
+        <tr>
+          <th scope="col">分类依据</th>
+          <th scope="col">典型类别</th>
+          <th scope="col">工程关注点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">出光方向</th>
+          <td>面发射（VCSEL）、边发射（EEL）</td>
+          <td>晶圆测光、二维阵列、光斑形状与功率</td>
+        </tr>
+        <tr>
+          <th scope="row">反馈结构</th>
+          <td>法布里-珀罗（FP）、分布式反馈（DFB）等</td>
+          <td>多波长还是单波长输出、光纤色散代价</td>
+        </tr>
+        <tr>
+          <th scope="row">调制方式</th>
+          <td><a data-ref="term:direct-modulation">直接调制</a>、<a data-ref="term:external-modulation">外调制</a>（含片上集成 EML）</td>
+          <td>高速开关时的波长漂移与带宽上限</td>
+        </tr>
+        <tr>
+          <th scope="row">发光材料</th>
+          <td>氮化镓系、砷化镓系、<span class="nowrap">磷化铟</span>系</td>
+          <td>常用发光波段与对应衬底生态</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure id="fig-laser-cavity-modulation">
+    <img src="figures/laser-cavity-modulation.svg" alt="边发射激光器按两个维度分类对比：左侧按反馈结构对比 FP 多波长与 DFB 光栅单波长，右侧按调制方式对比直接电流调制与由 DFB 和 EAM 集成构成的外调制 EML。">
+    <figcaption>图7b 边发射激光器的选波结构与调制方式对比。</figcaption>
+  </figure>
+
+  <p><strong>第一组：激光器怎样选择输出波长？</strong></p>
+  <ul>
+    <li id="term-fp-laser-def"><strong><a data-ref="term:fp-laser">法布里-珀罗激光器（FP）</a>：</strong>仅靠芯片前后两个解理面作反射镜，允许多个相邻波长在腔内同时振荡，输出光谱较宽。结构简单、成本较低，常用于中短距离链路。</li>
+    <li id="term-dfb-laser-def"><strong><a data-ref="term:dfb-laser">分布式反馈激光器（DFB）</a>：</strong>在激光波导沿线刻出周期性微光栅，只有符合光栅周期的单一波长能获得有效反馈。它输出单色性好，既用于中长距光纤传输和气体光谱检测，也常作为硅光芯片的恒定连续波光源。</li>
+  </ul>
+
+  <p><strong>第二组：数据信号怎样加载到激光上？</strong></p>
+  <ul>
+    <li id="term-direct-modulation-def"><strong><a data-ref="term:direct-modulation">直接调制（Direct Modulation）</a>：</strong>通过高速改变激光器的驱动电流直接开关光强。发射端结构简洁，但数据速率提高后，电流剧烈波动会引起较明显的波长漂移，增加长距离光纤传输中的色散代价。</li>
+    <li id="term-external-modulation-def"><strong><a data-ref="term:external-modulation">外调制（External Modulation）</a>：</strong>让激光器保持恒定直流发光，再把连续光送入独立的调制器件完成高速开关。外调制器件既可以是外部的硅光或薄膜铌酸锂调制芯片，也可以与激光器集成在同一颗化合物芯片上。</li>
+    <li id="term-eml-def"><strong><a data-ref="term:eml">电吸收调制激光器（EML）</a>：</strong>属于外调制结构，在同一颗磷化铟芯片上串联集成恒定发光的 DFB 激光器与一只<span id="term-eam-def"><a data-ref="term:eam">电吸收调制器（EAM）</a></span>（靠外加电压改变半导体吸收系数来开关光强）。它在高速传输时波长更稳定，是 <span class="nowrap">100G / 200G</span> 单波高速光模块的另一种常用方案。</li>
+  </ul>
+
+  <h3 id="compound-emission-bands">3.3 化合物半导体与发光波段</h3>
+  <p>半导体激光器的发光波长由有源区材料的<a data-ref="term:band-gap">带隙</a>决定。产业界围绕三类成熟的直接带隙<a data-ref="term:compound-semiconductor">化合物半导体</a>衬底，形成了各自最常用的发光波段与应用方向，见图 8（具体晶体材料与能带特性见<a data-ref="chapter-05">第 05 章</a>）。</p>
+
+  <figure id="fig-compound-bands">
+    <img src="figures/compound-bands.svg" alt="氮化镓系约 0.25 至 0.55 微米、砷化镓系约 0.65 至 1.0 微米、磷化铟系约 1.2 至 1.7 微米的常用发光波段与代表产品，底部说明半导体激光器为光纤和固体激光器提供泵浦光的边界。">
+    <figcaption>图8 三类化合物半导体常用的发光波段与应用。</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>氮化镓系（GaN 基）：</strong>常用于约 <span class="nowrap">0.25–0.55 μm</span> 的紫外至蓝绿可见光波段，涵盖照明 LED、Micro-LED、紫外消毒 LED，以及激光投影和金属焊接用的蓝紫光激光器。</li>
+    <li><strong>砷化镓系（GaAs 基）：</strong>常用于约 <span class="nowrap">0.65–1.0 μm</span> 的红光至近红外波段，包括 <span class="nowrap">850 nm</span> 短距通信 VCSEL、<span class="nowrap">940 nm</span> 手机 3D 感测阵列、<span class="nowrap">905 nm</span> 激光雷达发射器以及 <span class="nowrap">980 nm</span> 泵浦激光器。</li>
+    <li><strong>磷化铟系（InP 基）：</strong>常用于约 <span class="nowrap">1.2–1.7 μm</span> 的光纤通信与短波红外波段，包括 <span class="nowrap">1310 / 1550 nm</span> DFB、EML、磷化铟光子集成芯片以及高速铟镓砷光电二极管。</li>
+  </ul>
+
+  <aside class="note">
+    <p id="term-fiber-laser-def"><strong>半导体激光器与光纤 / 固体激光器的分工：</strong>大功率工业切割激光器，以及部分 <span class="nowrap">1550 nm</span> 长距车载激光雷达，采用的是<a data-ref="term:fiber-laser">光纤激光器（Fiber Laser）</a>或固体激光器。在这类系统里，半导体激光器（例如 <span class="nowrap">980 nm</span> 砷化镓芯片）充当泵浦源，向掺杂稀土元素的光纤或晶体注入能量，由光纤或晶体放大后输出高脉冲功率。</p>
+  </aside>
+
+  <div class="case-study" id="case-lidar-wavelength-change" role="group" aria-label="建库案例 · 激光雷达更换发射波长后，还要换哪些器件？">
+    <p class="case-label"><span>建库案例</span>激光雷达更换发射波长后，还要换哪些器件？</p>
+    <p>知识库已经记录了“激光雷达包含发射端和接收端”，但当工程师提问“把车载激光雷达从 <span class="nowrap">905 nm</span> 改用 <span class="nowrap">1550 nm</span>，原来的硅探测器还能沿用吗？”时，仅靠组成关系无法判断物理上是否兼容。</p>
+
+    <p>在国际激光安全标准 IEC 60825-1 及相关激光安全规范中，约 <span class="nowrap">400–1400 nm</span> 的可见光与近红外光可经角膜和晶状体聚焦到视网膜（视网膜危害波段），超过约 <span class="nowrap">1400 nm</span> 后光能量主要由角膜和眼内液体吸收<a href="#ref-10">[10]</a><a href="#ref-11">[11]</a>。在同等脉冲宽度、重复频率和暴露条件下，<span class="nowrap">1550 nm</span> 允许使用的安全脉冲功率明显高于 <span class="nowrap">905 nm</span><a href="#ref-12">[12]</a>，但整条收发链路随之变化：</p>
+
+    <div class="table-wrap">
+      <table class="lidar-routes-table">
+        <thead>
+          <tr>
+            <th scope="col">对比项目</th>
+            <th scope="col"><span class="nowrap">905 nm</span> 方案</th>
+            <th scope="col"><span class="nowrap">1550 nm</span> 方案</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">常见发射器</th>
+            <td>GaAs 边发射激光器或 VCSEL 阵列</td>
+            <td>掺铒光纤激光器或高功率 InP 激光器</td>
+          </tr>
+          <tr>
+            <th scope="row">常见探测材料</th>
+            <td>硅（如硅 <a data-ref="term:apd">APD</a> 或硅 <a data-ref="term:spad">SPAD</a>）</td>
+            <td>铟镓砷（InGaAs）等窄禁带材料</td>
+          </tr>
+          <tr>
+            <th scope="row">接收端成本</th>
+            <td>相对较低（可复用 CMOS 工艺）</td>
+            <td>相对较高（化合物阵列与封装成本高）</td>
+          </tr>
+          <tr>
+            <th scope="row">主要工程约束</th>
+            <td>视网膜安全功率限值、太阳背景光干扰</td>
+            <td>光源散热功耗、接收成本与湿雾大气衰减</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>为了把物理约束变成可执行的兼容判断，知识库在发射波长 <span class="math">\(\lambda_{\mathrm{laser}}\)</span> 与探测器<span class="nowrap">光谱响应</span>范围 <span class="math">\([\lambda_{\min}, \lambda_{\max}]\)</span> 之间加入了一条初步校验规则，见图 9：</p>
+
+    <div class="math">\[\lambda_{\min} \le \lambda_{\mathrm{laser}} \le \lambda_{\max}\]</div>
+
+    <figure id="fig-lidar-compatibility-rule">
+      <img src="figures/lidar-compatibility-rule.svg" alt="激光雷达发射波长与探测器光谱响应范围的兼容校验结构，展示教学假设数据下普通硅探测器（400–1100 nm）在 1550 nm 被排除、铟镓砷探测器（900–1700 nm）在两个波段均通过初筛的结果。">
+      <figcaption>图9 激光雷达发射与接收波段的兼容校验结构（含教学假设数据）。</figcaption>
+    </figure>
+
+    <p>这一步体现了语言模型与确定性程序的清晰分工：模型从手册提取发射波长和响应范围，程序完成单位换算与区间校验，再结合原始手册解释排除原因（缺少响应范围参数的器件则标为待补充）。需要注意的是，区间覆盖只是<strong>必要初筛条件</strong>而非充分条件——通过初筛后，仍需核对目标波长上的实际<a data-ref="term:responsivity">响应度</a>、探测效率、噪声及工作温度范围。</p>
+  </div>
+</section>
+
+<section id="ir-and-lowlight" aria-labelledby="h-ir-and-lowlight">
+  <h2 id="h-ir-and-lowlight">4. 红外与微光探测技术</h2>
+  <p>在夜视、安防监控、工业测温和激光雷达资料中，“红外”“微光”“单光子”“热成像”经常并列出现。它们分别描述四个不同维度：<strong>红外</strong>指工作波段，<strong>微光</strong>指照明条件，<strong>单光子</strong>指探测能力，<strong>光子型与热探测</strong>则指把光转为电信号的物理机制。</p>
+
+  <h3 id="optical-signal-sources">4.1 成像与测距中的光从哪里来</h3>
+  <p>判断一款相机或传感器适合什么环境，先看进入镜头的光来自哪里。信号来源主要决定设备是否依赖环境照明、主动光源或目标自身辐射，见图 10；而设备能否隔着普通玻璃工作，还需要结合第 1.2 节的工作波段与窗口材料一起判断。</p>
+
+  <figure id="fig-optical-signal-sources">
+    <img src="figures/optical-signal-sources.svg" alt="成像与测距中的三种信号来源：环境光经目标反射进入普通或微光相机，设备主动发射脉冲光经目标返回激光雷达或深度相机，以及目标自身热辐射直接进入红外热像仪。">
+    <figcaption>图10 成像与测距中的三种信号来源。</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table class="signal-sources-table">
+      <thead>
+        <tr>
+          <th scope="col">信号来源</th>
+          <th scope="col">典型场景</th>
+          <th scope="col">典型设备</th>
+          <th scope="col">无外部光源时</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">环境光反射</th>
+          <td>日常拍摄、星光夜视、监控</td>
+          <td>可见光相机、微光相机、SWIR 相机</td>
+          <td>不能成像（需补光）</td>
+        </tr>
+        <tr>
+          <th scope="row">主动光回波</th>
+          <td>距离测量、三维点云、深度识别</td>
+          <td>激光雷达、飞行时间深度相机</td>
+          <td>可以工作（自带光源）</td>
+        </tr>
+        <tr>
+          <th scope="row">目标热辐射</th>
+          <td>热成像观察、非接触测温</td>
+          <td>制冷与非制冷红外热像仪</td>
+          <td>可以工作（测自身辐射）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="infrared-detectors">4.2 红外探测器</h3>
+  <p>同样接收红外辐射，为什么有的热像仪需要配低温制冷机，有的却能做成手机大小、在室温下工作？差异在于探测器采用<strong>光子型</strong>还是<strong>热探测型</strong>转换过程，见图 11。</p>
+
+  <figure id="fig-ir-detector-mechanisms">
+    <img src="figures/ir-detector-mechanisms.svg" alt="光子型红外探测器与热探测型微测辐射热计的工作过程对比：左侧红外光子直接激发吸收层载流子经铟凸点接入硅读出电路并常需低温制冷，右侧 8 至 14 微米热辐射加热悬空热敏膜改变电阻由下方 CMOS 室温读出。">
+    <figcaption>图11 光子型红外探测器与热探测器的工作过程。</figcaption>
+  </figure>
+
+  <p id="term-photon-detector-def"><strong><a data-ref="term:photon-detector">光子型探测器（Photon Detector）</a></strong>依靠入射红外光子直接把半导体里的电子激发到导带，形成光电流<a href="#ref-13">[13]</a>。因为是电子级直接响应，它的响应时间在微秒级，适合拍摄高速运动目标，灵敏度也很高。</p>
+
+  <p>为了吸收 <span class="nowrap">3–5 μm</span>（中波）或 <span class="nowrap">8–14 μm</span>（长波）低能量光子，锑化铟、碲镉汞或二类超晶格材料的带隙必须很窄。室温下晶格热运动就会产生大量<a data-ref="term:dark-current">暗电流</a>淹没信号，因此中长波光子型<a data-ref="term:fpa">红外焦平面阵列（FPA）</a>大多封装在真空<a data-ref="term:dewar">杜瓦</a>中，配合制冷机降到 <span class="nowrap">77–150 K</span> 工作，体积、功耗和成本都较高。</p>
+
+  <p>短波红外（<span class="nowrap">0.9–1.7 μm</span>）的铟镓砷光子探测器带隙较宽，通常在室温或简单温控下即可工作。但它接收的仍是目标反射的短波红外光或夜空辉光，不用于常温物体测温<a href="#ref-15">[15]</a>。</p>
+
+  <p id="term-thermal-detector-def"><strong><a data-ref="term:thermal-detector">热探测器（Thermal Detector）</a></strong>采用“光→热→电”的间接过程，常见产品是<a data-ref="term:microbolometer">微测辐射热计（Microbolometer）</a>。<span class="nowrap">8–14 μm</span> 红外辐射照在悬空的氧化钒（VOx）或非晶硅薄膜上，使薄膜略微升温并改变电阻，由下方的硅<a data-ref="term:roic">读出集成电路（ROIC）</a>测出电阻变化并输出热图<a href="#ref-16">[16]</a>。</p>
+
+  <p>微测辐射热计可在室温下工作，省去制冷机后体积与成本大幅下降，适合工业巡检、安防和车载热成像。由于像元需要经历升温和散热过程，它的热响应时间在毫秒级，拍摄高速移动目标时更容易拖影。</p>
+
+  <p id="term-netd-def">衡量热像仪温度分辨能力的通用指标是<a data-ref="term:netd">噪声等效温差（NETD）</a>，指目标信号刚好等于系统噪声时对应的最小温差，单位通常为毫开尔文（mK），数值越小表示越灵敏。<strong>NETD 并非热探测型器件独有</strong>——制冷光子型热像仪和非制冷微测辐射热计都用 NETD 评价温差分辨能力，前者常可做到 <span class="nowrap">15 mK</span> 以下，商用高端非制冷机芯也可达到 <span class="nowrap">20–35 mK</span> 水平（比较时须核对目标温度、镜头光圈 F 数和帧频）<a href="#ref-14">[14]</a>。</p>
+
+  <h3 id="low-light-imaging">4.3 微光成像</h3>
+  <p>微光成像面向“环境很暗、但并非完全无光”的场景（例如月光、星光或远处路灯），工作波段集中在可见光与近红外。微光图像能保留物体表面纹理、文字和车牌细节，但在密闭无光环境需要补光，也不能直接测温。</p>
+
+  <ul>
+    <li id="term-image-intensifier-def"><strong><a data-ref="term:image-intensifier">微光像增强器（Image Intensifier）</a>：</strong>传统直视夜视仪的核心器件。真空管前端的光电阴极把微弱光子转为电子，电子穿过微通道板（密集微孔电子倍增结构）放大上万倍后轰击荧光屏，直接向人眼呈现明亮画面。延迟极低，但需要真空管与高压供电工艺。</li>
+    <li><strong>低照度 CMOS 图像传感器（Low-Light CIS）：</strong>通过增大像元感光面积、提升感光效率并压低电路读出噪声，配合图像信号处理，在约 <span class="nowrap">0.001 lux</span> 等级的星光环境下仍可输出彩色画面（实际数值取决于镜头光圈、曝光时间和成像信噪比要求），广泛用于安防监控与车载夜视辅助。</li>
+  </ul>
+
+  <h3 id="weak-light-and-spad">4.4 弱光探测与单光子计数</h3>
+  <p>在激光雷达或长距离光纤接收端，返回的回波脉冲可能只剩几十个甚至寥寥几个光子。同样是半导体光电二极管，为什么有些只能测较强连续光，有些却能把单个光子计数出来？差异在于反向偏压区与内部雪崩倍增机制，见图 12。</p>
+
+  <figure id="fig-photodiode-apd-spad">
+    <img src="figures/photodiode-apd-spad.svg" alt="普通光电二极管、雪崩光电二极管 APD 与单光子雪崩二极管 SPAD 的偏压状态与输出电信号波形对比：PIN 输出微弱模拟电流，APD 线性放大模拟电流，SPAD 在盖革模式下输出离散数字脉冲。">
+    <figcaption>图12 普通光电二极管、APD 与 SPAD 的输出信号区别。</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>普通光电二极管（PIN）：</strong>工作在较低反向偏压下，没有内部倍增增益（增益为 1）。输出模拟光电流与入射光强成正比，但在极弱光脉冲下，微弱电流容易被后端放大电路的噪声淹没，常以响应度（<span class="nowrap">A/W</span>）和带宽衡量。</li>
+    <li id="term-apd-def"><strong><a data-ref="term:apd">雪崩光电二极管（APD）</a>：</strong>工作在略低于击穿电压的高反向偏压下。光生载流子在强电场中加速并撞击晶格电离出更多载流子，将微弱光电流线性放大数十到上百倍。它仍输出模拟信号，广泛用于长距光纤通信与激光雷达接收端。</li>
+    <li id="term-spad-def"><strong><a data-ref="term:spad">单光子雪崩二极管（SPAD）</a>：</strong>将反向偏压推高到击穿电压以上（盖革模式）。单个光子被吸收后产生的载流子有一定概率触发一次自我维持的大电流雪崩脉冲，直接被数字电路捕获，随后由外围淬灭电路拉低电压终止雪崩并复位<a href="#ref-17">[17]</a><a href="#ref-18">[18]</a>。</li>
+  </ul>
+
+  <p id="term-dtof-def">将硅 SPAD 阵列与皮秒级计时电路堆叠在同一颗芯片上，就能直接测量光脉冲往返时间，构成<a data-ref="term:dtof">直接飞行时间测距（dToF）</a>激光雷达与手机深度相机的接收核心<a href="#ref-19">[19]</a>。</p>
+
+  <p>因为 SPAD 输出的是离散计数脉冲，评价它需要看三个专属指标：光子吸收概率与雪崩触发概率共同决定了单个入射光子产生有效输出的概率，称为<span id="term-pde-def"><a data-ref="term:pde">光子探测效率（PDE）</a></span><a href="#ref-17">[17]</a>；无光照时因热激发误触发的每秒脉冲数称为<span id="term-dcr-def"><a data-ref="term:dcr">暗计数率（DCR）</a></span>；每次触发后等待淬灭复位、暂时无法响应下一光子的间隔称为死时间。</p>
+
+  <div class="case-study" id="case-glass-thermometry" role="group" aria-label="建库案例 · 隔着玻璃窗能用热像仪测温吗？">
+    <p class="case-label"><span>建库案例</span>隔着玻璃窗能用热像仪测温吗？</p>
+    <p>知识库团队接着遇到一条仓库监控升级需求：原相机装在室内普通玻璃窗后观察室外设备，现在希望增加夜间测温功能。团队拆解后发现，这类比较需要先检查光路条件，再判断性能数据能否直接对比。</p>
+
+    <p><strong>第一层是物理量不同：</strong>普通玻璃会阻挡 <span class="nowrap">8–14 μm</span> 长波热辐射，热像仪装在玻璃后只能测到玻璃表面温度；而且微测辐射热计的 NETD（mK）衡量温差分辨能力，微光相机的最低照度（lux）衡量低照度成像能力，两个不同物理量无法直接混排。</p>
+
+    <p><strong>第二层更隐蔽——指标名称和单位完全相同，就能直接比数值吗？</strong>团队把安装位置改到室外后，筛出两款热像仪（下表为教学假设数据）：</p>
+
+    <div class="table-wrap">
+      <table class="thermal-compare-table">
+        <thead>
+          <tr>
+            <th scope="col">测试项目</th>
+            <th scope="col">热像仪 A</th>
+            <th scope="col">热像仪 B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">NETD</th><td><span class="nowrap">20 mK</span></td><td><span class="nowrap">35 mK</span></td></tr>
+          <tr><th scope="row">目标温度</th><td><span class="nowrap">30 ℃</span></td><td><span class="nowrap">25 ℃</span></td></tr>
+          <tr><th scope="row">镜头光圈</th><td><span class="nowrap">F/1.0</span></td><td><span class="nowrap">F/1.4</span></td></tr>
+          <tr><th scope="row">帧频</th><td><span class="nowrap">30 Hz</span></td><td><span class="nowrap">60 Hz</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>热像仪 A 在更高目标温度、更大通光口径（<span class="nowrap">F/1.0</span>）和更低帧频下测出 <span class="nowrap">20 mK</span>，不能据此直接断定它在同等工况下一定优于热像仪 B。判断两个指标能否横向比较，取决于它们是否衡量相同的物理量以及测试条件能否对齐。因此知识库不再把性能写成孤立的键值属性，而是把<strong>测量记录</strong>建为独立对象，同时挂载指标、数值单位、测试条件与报告来源，见图 13。</p>
+
+    <figure id="fig-measurement-record-model">
+      <img src="figures/measurement-record-model.svg" alt="性能参数的两种知识建模方式对比：左侧热像仪 A 直接连接 NETD = 20 mK 丢失上下文，右侧将测量记录建为独立对象关联目标温度 30 ℃、镜头光圈 F/1.0、帧频 30 Hz 与产品测试报告来源。">
+      <figcaption>图13 性能参数的两种建模方式：简单属性与独立“测量记录”对象。</figcaption>
+    </figure>
+
+    <p>不同指标必须连同对应测试前提一起入库（例如 NETD 核对目标温度、光圈与帧频；最低照度核对光圈、曝光时间与信噪比；PDE 核对波长、过偏压与工作温度；DCR 核对无光条件、温度、过偏压与器件面积）。改进后，系统会先指出两款热像仪的测试条件不一致、当前数据不足以直接排序，并提示工程师向供应商索取同口径测试报告。这种“测量记录 + 条件上下文”的建模方式，同样适用于后续的 TCAD 仿真、晶圆量测和可靠性测试数据。</p>
+  </div>
+</section>
+
+<section id="combinations-and-maturity" aria-labelledby="h-combinations-and-maturity">
+  <h2 id="h-combinations-and-maturity">5. 技术组合与产业成熟度</h2>
+  <p>了解单项技术之后，进入真实项目还需要回答两个问题：一台完整产品怎样把不同技术路线组合在一起，以及如何依据公开资料判断某项技术能否批量交付。</p>
+
+  <h3 id="product-tech-combinations">5.1 一件产品需要哪些光电技术</h3>
+  <p>大多数光电产品都会在光源或辐射源、光学处理、光探测和电学处理等环节组合多条技术路线。图 14 展示了高速光模块、车载激光雷达和红外热像仪三类产品中的内部组合与实际信号流向（芯片、封装、模组到整机的物理层级将在<a data-ref="chapter-03">第 03 章</a>展开）。</p>
+
+  <figure id="fig-product-tech-combinations">
+    <img src="figures/product-tech-combinations.svg" alt="高速光模块、车载激光雷达和红外热像仪三类产品中的技术组合：高速光模块拆分为发射链路与接收链路并标明光纤接口，车载激光雷达标明脉冲发射、外部目标反射和回波接收，红外热像仪展示目标热辐射经红外镜头到焦平面和读出算法。">
+    <figcaption>图14 三类典型光电产品中的技术组合与信号路径。</figcaption>
+  </figure>
+
+  <p>对照图 14，技术之间的关系就清晰了。在高速光模块的发射链路里，硅光调制芯片与薄膜铌酸锂调制芯片承担同类调制任务，属于<strong>竞争或替代关系</strong>；磷化铟激光器、片上波导、耦合器和 CMOS 驱动芯片各自负责不同环节，属于<strong>配套组合关系</strong>；发射链路与接收链路则分别连接外部光纤，各自独立工作。</p>
+
+  <p>同样，在 <span class="nowrap">905 nm</span> 车载激光雷达中，砷化镓 VCSEL 发射阵列、扫描光学和硅 SPAD 接收芯片构成一套完整组合，而 <span class="nowrap">905 nm</span> 整套收发方案与 <span class="nowrap">1550 nm</span> 整套收发方案之间才构成系统级竞争。</p>
+
+  <h3 id="industrial-maturity">5.2 实验室演示、工程试产与规模量产</h3>
+  <p>同一材料体系内部，不同器件和不同产线的成熟度可能相差很大。例如硅光收发芯片在数据中心已经大批量出货，而部分晶圆级异质集成片上激光平台仍在工程验证阶段；薄膜铌酸锂调制器已有工程样品和早期商用产品，部分超高速器件指标则仍停留在实验室测试阶段。</p>
+
+  <p>因此不宜给整条材料路线贴上固定不变的成熟度标签，而应根据具体资料类型核查它实际能支持的判断：</p>
+
+  <div class="table-wrap">
+    <table class="maturity-evidence-table">
+      <thead>
+        <tr>
+          <th scope="col">公开资料类型</th>
+          <th scope="col">能够说明什么</th>
+          <th scope="col">尚不能说明什么</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">学术论文</th>
+          <td>报告样本数与测试条件下的实验性能</td>
+          <td>晶圆级制造良率、封装可靠性与批量交付能力</td>
+        </tr>
+        <tr>
+          <th scope="row">工程样品手册</th>
+          <td>已有可测试实物样品及初步规格参数</td>
+          <td>跨批次一致性与大规模量产成本</td>
+        </tr>
+        <tr>
+          <th scope="row">代工平台与 PDK</th>
+          <td>支持设计团队调用器件库开展设计与 <a data-ref="term:mpw">MPW</a> 流片</td>
+          <td>某个具体终端型号已通过客户认证并量产</td>
+        </tr>
+        <tr>
+          <th scope="row">可靠性认证报告</th>
+          <td>器件在规定温湿、老化等加速考核下达标（如 Telcordia、AEC-Q102）</td>
+          <td>该型号当前具备稳定的大批量产能与良率</td>
+        </tr>
+        <tr>
+          <th scope="row">批次测试与交付记录</th>
+          <td>具备多批次一致制造能力与实际出货基础</td>
+          <td>直接满足新项目的特定波段、温区或封装约束</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="case-study" id="case-maturity-screening" role="group" aria-label="建库案例 · 论文里的高速调制器能放进量产候选池吗？">
+    <p class="case-label"><span>建库案例</span>论文里的高速调制器能放进量产候选池吗？</p>
+    <p id="term-knowledge-provenance-def">现在知识库已经能筛出功能匹配、波段兼容、条件清楚的候选器件。但当团队把学术论文和商用手册一起入库后，一篇报道带宽超过 <span class="nowrap">150 GHz</span> 的薄膜铌酸锂调制器论文排在了带宽榜首位。一家计划在 9 个月内量产光模块的企业，能直接把它列为候选型号吗？这就需要引入<a data-ref="term:knowledge-provenance">知识溯源（Provenance）</a>，把每条性能结论与测试对象、测试形态和证据来源绑定起来<a href="#ref-21">[21]</a>，见图 15。</p>
+
+    <figure id="fig-provenance-evidence-graph">
+      <img src="figures/provenance-evidence-graph.svg" alt="性能结论的知识溯源与证据对比图：左侧薄膜铌酸锂实验样品的 150 GHz 带宽来自裸片探针测试和学术论文，适用于前沿调研；右侧商用调制器型号具备封装测试、可靠性报告和多批次交付记录，支持近期量产选型。">
+      <figcaption>图15 性能结论的知识溯源对比：实验样品与商用量产型号。</figcaption>
+    </figure>
+
+    <p>同一份资料在不同任务中的价值不同。建立证据关联后，知识库可以按用户任务动态切换优先核查的资料，并在交付证据不足时明确提示不确定性：</p>
+
+    <div class="table-wrap">
+      <table class="task-evidence-table">
+        <thead>
+          <tr>
+            <th scope="col">用户任务</th>
+            <th scope="col">优先核查的资料与证据</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">行业技术调研</th><td>学术论文、技术路线综述与实验性能潜力</td></tr>
+          <tr><th scope="row">原型方案论证</th><td>工程样品手册、代工平台与 PDK、样品测试结果</td></tr>
+          <tr><th scope="row">近期量产选型</th><td>商用型号规格书、可靠性认证报告与批次交付记录</td></tr>
+          <tr><th scope="row">AI 优化模型训练</th><td>可追溯到工艺批次与测试条件的仿真和实测记录</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="selection-and-verification" aria-labelledby="h-selection-and-verification">
+  <h2 id="h-selection-and-verification">6. 光电技术选型与资料核查</h2>
+  <p>工程师拿到一份器件手册，首先要确认它能否用在自己的产品上。即使功能和波长都匹配，手册上的性能数据也可能只在室温下测过，样品还没有量产。</p>
+
+  <h3 id="reading-datasheets">6.1 光电产品选型知识库</h3>
+  <p>图 16 把前五节建立的关系连在一起。从应用需求出发，可以查到候选器件和它依赖的配套器件。沿着一项性能指标往回查，又能找到测量条件、测试对象和原始资料。知识库据此判断哪些方案可以继续比较，哪些还缺证据。数据库选型、信息抽取与智能体实现见<a data-ref="chapter-16">第 16 章</a>至<a data-ref="chapter-18">第 18 章</a>。</p>
+
+  <figure id="fig-photonic-selection-ontology">
+    <img src="figures/photonic-selection-ontology.svg" alt="完整的光电产品选型领域本体总览图，串联应用需求、产品方案、光电器件分类属性与配套依赖、性能测量记录、资料证据与工程约束校验。">
+    <figcaption>图16 光电产品选型领域本体总览。</figcaption>
+  </figure>
+
+  <p><strong>回到开篇，哪些芯片能接收 <span class="nowrap">1550 nm</span> 的光信号？</strong>硅光通信接收芯片和激光雷达用的铟镓砷单光子探测器都可能满足要求。知识库还得追问一句，接收端要恢复光纤里的高速数据，还是测量激光脉冲的往返时间？前者要核对接收带宽、响应度和噪声。后者还要看测距方式和计时精度。</p>
+
+  <div class="case-study" id="case-kb-acceptance" role="group" aria-label="验收案例 · 为激光雷达选择合适的探测器">
+    <p class="case-label"><span>验收案例</span>为激光雷达选择合适的探测器</p>
+    <p>一家企业正在开发车载激光雷达。知识库按探测功能找到了四款器件，工程师准备挑出值得先测的型号。试着每次从初始条件出发，只改一项需求。</p>
+    <ul>
+      <li><strong>换波长。</strong>从 <span class="nowrap">1550 nm</span> 改到 <span class="nowrap">905 nm</span>，哪款探测器可以重新纳入候选？</li>
+      <li><strong>缩小温区。</strong>改为 <span class="nowrap">0～70 ℃</span> 后，候选 C 还需要补测吗？</li>
+      <li><strong>调整项目阶段。</strong>从近期量产改为技术预研，候选 B 的论文能帮团队做什么判断？要做原型验证，还缺什么？</li>
+    </ul>
+
+    <div id="lidar-detector-selection-lab" data-lab="lidar-detector-selection">
+      <p>下面列出初始条件下四款探测器的筛选结果。对照表中的响应范围、测试温区与交付记录，也可以逐项判断需求变化后的结果。</p>
+    </div>
+
+    <p><strong>通过初筛后，怎样确定最终型号？</strong>以 <span class="nowrap">905 nm</span> 方案为例，候选 A 和 D 的响应范围都覆盖这个波长，但两者接收微弱回波的能力可能相差很大。工程师还要在相同光功率、温度和带宽下比较响应度与噪声，再把探测器装进样机，检验测距性能能否达到产品要求。</p>
+  </div>
+
+  <h3 id="selection-checklist">6.2 技术选型前需要确认的问题</h3>
+  <p>无论是做行业调研、新产品方案评审，还是清洗光电产品资料，拿到一份陌生产品手册时，都可以依次确认下面五个问题：</p>
+
+  <ol>
+    <li><strong>这项技术处理什么波长的光？</strong>手册给出的是具体纳米/微米数值，还是宽泛的波段缩写？该波长下现有的窗口玻璃、透镜、光纤和探测材料是否兼容？</li>
+    <li><strong>它在产品中承担什么功能？</strong>它是发光、导光、调制、放大还是探测？如果用它替代现有方案，是单个器件替换，还是整条收发链路替换？</li>
+    <li><strong>它依赖哪些光源、材料和配套器件？</strong>光子芯片是否需要外置、混合或异质集成激光器？更换发射波长后，探测器、散热和光学镜头是否需要同步更换？</li>
+    <li><strong>两份手册中的指标能否直接比较？</strong>两款器件的指标是否衡量相同物理量？参数对应的温度、波长、光圈、帧频或测试形态（裸片与封装成品）是否一致？</li>
+    <li><strong>公开资料能够证明它具备怎样的交付能力？</strong>给出的指标来自学术论文、工程样品手册、公开代工 PDK、可靠性认证报告，还是具备多批次交付记录的量产型号？</li>
+  </ol>
+
+  <p>下一篇<a data-ref="chapter-03">《产品与集成层级》</a>将沿着芯片、封装、模组到整机的结构层级，说明这些不同路线的器件如何被装配进完整系统；关于各材料体系特性与器件内部工作机理的深入讨论，后续分别安排在<a data-ref="chapter-05">《光电材料体系》</a>和<a data-ref="chapter-06">《典型光电器件原理》</a>。</p>
+</section>
+
+<section id="quiz-section" aria-labelledby="h-quiz">
+  <h2 id="h-quiz">知识自测</h2>
+  <p>以下 8 道单选题检验对分类维度、光子集成平台、半导体激光结构、波段与光路约束、探测指标可比性及成熟度证据的工程判断。</p>
+  <div data-quiz="chapter-02"></div>
+</section>
+
+<section id="references" aria-labelledby="h-references">
+  <h2 id="h-references">参考与拓展阅读</h2>
+  <ol class="references">
+    <li id="ref-01">ISO 20473:2007, <em>Optics and photonics — Spectral bands</em>. <a href="https://www.iso.org/standard/39482.html" rel="noopener noreferrer" target="_blank">标准目录页</a>。阅读用途：核对光学辐射标准波段划分，以及它与热成像、光通信工程中 NIR / SWIR / MWIR / LWIR 习惯分段的区别。</li>
+    <li id="ref-02">imec, <em>Silicon photonics foundry services</em>. <a href="https://www.imec-int.com/en/what-we-offer/development/photonics" rel="noopener noreferrer" target="_blank">平台资料</a>。阅读用途：了解 200 / 300 mm 硅光代工平台、片上外延锗探测器、硅与氮化硅共集成以及异质光源接口的公开能力。</li>
+    <li id="ref-03">Blumenthal et al. (2018), <em>Silicon Nitride in Silicon Photonics</em>, <em>Proceedings of the IEEE</em> 106(12), 2209–2231. <a href="https://doi.org/10.1109/JPROC.2018.2861576" rel="noopener noreferrer" target="_blank">论文 DOI</a>。阅读用途：系统了解氮化硅波导低损耗机理、可见光至中红外透光范围及与硅光平台的互补关系。</li>
+    <li id="ref-04">LIGENTEC, <em>What does LIGENTEC offer?</em> <a href="https://www.ligentec.com/faq/what-does-ligentec-offer/" rel="noopener noreferrer" target="_blank">代工说明</a>。阅读用途：对照厚膜氮化硅商用代工平台的传输损耗、高光功率承载与无源器件应用范围。</li>
+    <li id="ref-05">Xiang, Jin &amp; Bowers (2022), <em>Silicon nitride passive and active photonic integrated circuits: trends and prospects</em>, <em>Photonics Research</em> 10(6), A82–A96. <a href="https://doi.org/10.1364/PRJ.452936" rel="noopener noreferrer" target="_blank">论文 DOI</a>。阅读用途：补充超低损耗氮化硅在窄线宽外腔激光器、长光延时线与异质集成中的工程进展。</li>
+    <li id="ref-06">Zhu et al. (2021), <em>Integrated photonics on thin-film lithium niobate</em>, <em>Advances in Optics and Photonics</em> 13(2), 242–352. <a href="https://arxiv.org/abs/2102.11956" rel="noopener noreferrer" target="_blank">arXiv 综述</a>（DOI: <a href="https://doi.org/10.1364/AOP.411024" rel="noopener noreferrer" target="_blank">10.1364/AOP.411024</a>）。阅读用途：核对薄膜铌酸锂的泡克耳斯效应、宽透明窗口、超百 GHz 调制带宽潜力以及刻蚀与代工挑战。</li>
+    <li id="ref-07">Fraunhofer HHI, <em>Foundry Services for InP-based Photonic Integrated Circuits</em>. <a href="https://www.hhi.fraunhofer.de/en/departments/inp-and-rf/technologies-and-solutions/photonic-inp-foundry/foundry-services-for-inp-based-photonic-integrated-circuits.html" rel="noopener noreferrer" target="_blank">代工服务页</a>。阅读用途：了解磷化铟单片集成光子平台的公开 PDK、MPW 能力与全有源器件单片集成特征。</li>
+    <li id="ref-08">Komljenovic et al. (2018), <em>Photonic Integrated Circuits Using Heterogeneous Integration on Silicon</em>. <a href="https://optoelectronics.ece.ucsb.edu/sites/default/files/2019-01/komljenovic18ip_reduced.pdf" rel="noopener noreferrer" target="_blank">论文 PDF</a>。阅读用途：对照外置光源、混合集成与晶圆级异质集成（含晶圆键合与微转印）的结构与工程权衡。</li>
+    <li id="ref-09">Iga (2013), <em>Vertical-Cavity Surface-Emitting Laser (VCSEL)</em>, <em>Proceedings of the IEEE</em> 101(10), 2229–2233. <a href="https://doi.org/10.1109/JPROC.2013.2275016" rel="noopener noreferrer" target="_blank">论文 DOI</a>。阅读用途：核对 VCSEL 垂直谐振腔、DBR 反射镜、二维阵列化及整片晶圆光学测试特点。</li>
+    <li id="ref-10">IEC 60825-1, <em>Safety of laser products — Part 1: Equipment classification and requirements</em>. <a href="https://webstore.iec.ch/en/publication/3587" rel="noopener noreferrer" target="_blank">IEC 标准页</a>。阅读用途：核对激光产品安全分级、视网膜危害波段及脉冲宽度与暴露条件对允许发射限值的影响。</li>
+    <li id="ref-11">OSHA, <em>Guidelines for Laser Safety and Hazard Assessment (STD 01-05-001)</em>. <a href="https://www.osha.gov/enforcement/directives/std-01-05-001" rel="noopener noreferrer" target="_blank">安全指南</a>。阅读用途：查阅约 400–1400 nm 视网膜危害波段与大于 1400 nm 角膜吸收波段的人眼安全机理差异。</li>
+    <li id="ref-12">Wojtanowski et al. (2014), <em>Comparison of 905 nm and 1550 nm semiconductor laser rangefinders' performance deterioration due to adverse environmental conditions</em>, <em>Opto-Electronics Review</em> 22(3), 183–190. <a href="https://doi.org/10.2478/s11772-014-0190-2" rel="noopener noreferrer" target="_blank">论文 DOI</a>。阅读用途：对照 905 nm 与 1550 nm 激光测距/雷达在允许功率限值、探测器材料和湿雾衰减上的取舍。</li>
+    <li id="ref-13">NASA, <em>James Webb Space Telescope: Infrared Detectors</em>. <a href="https://science.nasa.gov/mission/webb/infrared-detectors/" rel="noopener noreferrer" target="_blank">探测器说明</a>。阅读用途：结合真实红外焦平面案例理解光子型红外吸收材料与低温工作前提。</li>
+    <li id="ref-14">Teledyne FLIR, <em>Thermal Camera Sensitivity Comparison</em>. <a href="https://www.oem.flir.com/en-150/learn/discover/Comparing-Sensitivity-of-Thermal-Imaging-Cameras-Modules/" rel="noopener noreferrer" target="_blank">技术说明</a>。阅读用途：核对制冷光子型与非制冷微测辐射热计的 NETD 灵敏度比较及目标温度、光圈、帧频等测试条件。</li>
+    <li id="ref-15">Hamamatsu Photonics, <em>InGaAs area image sensor G13441-01</em>. <a href="https://www.hamamatsu.com/us/en/product/optical-sensors/image-sensor/ingaas-image-sensor/ingaas-area-image-sensor/G13441-01.html" rel="noopener noreferrer" target="_blank">产品规格页</a>。阅读用途：对照商用 0.9–1.7 μm 短波红外（SWIR）InGaAs 面阵传感器的典型响应波段与结构。</li>
+    <li id="ref-16">Photonics21, <em>300 mm Photonics White Paper</em>. <a href="https://www.lynred.com/sites/default/files/2024-12/300%20mm%20Photonics%20White%20Paper_2024-10-31_clean.pdf#page=10" rel="noopener noreferrer" target="_blank">红外热成像附录</a>。阅读用途：补充非制冷微测辐射热计在硅 CMOS 读出电路上方集成悬空热敏膜的工艺结构。</li>
+    <li id="ref-17">Signorelli et al. (2022), <em>Low-Noise InGaAs/InP Single-Photon Avalanche Diodes for Fiber-Based and Free-Space Applications</em>, <em>IEEE Journal of Selected Topics in Quantum Electronics</em>. <a href="https://ieeexplore.ieee.org/abstract/document/9514472" rel="noopener noreferrer" target="_blank">论文摘要</a>。阅读用途：核对单光子雪崩二极管中光子吸收概率与雪崩触发概率共同决定光子探测效率（PDE）的机理。</li>
+    <li id="ref-18">Piron et al. (2021), <em>A Review of Single-Photon Avalanche Diode Time-of-Flight Imaging Sensor Arrays</em>, <em>IEEE Sensors Journal</em> 21(11), 12654–12666. <a href="https://doi.org/10.1109/JSEN.2020.3039362" rel="noopener noreferrer" target="_blank">论文 DOI</a>。阅读用途：系统了解硅 SPAD 盖革模式工作原理、PDE / DCR / 死时间指标及 3D 堆叠 dToF 接收芯片结构。</li>
+    <li id="ref-19">Qian, Jiang &amp; Deen (2024), <em>Single photon detectors for automotive LiDAR applications: State-of-the-art and research challenges</em>, <em>IEEE JSTQE</em> 30(1). <a href="https://doi.org/10.1109/JSTQE.2023.3304294" rel="noopener noreferrer" target="_blank">论文 DOI</a>。阅读用途：对照车载激光雷达中 Si SPAD 与 InGaAs / InP 单光子探测器的波段匹配与工程成熟度差异。</li>
+    <li id="ref-20">Hogan et al. (2021), <em>Knowledge Graphs</em>, <em>ACM Computing Surveys</em> 54(4), Article 71. <a href="https://doi.org/10.1145/3447772" rel="noopener noreferrer" target="_blank">论文 DOI</a>（<a href="https://arxiv.org/abs/2003.02320" rel="noopener noreferrer" target="_blank">arXiv 预印本</a>）。阅读用途：了解领域本体、实体、关系和约束在结构化知识组织中的基本概念与分工。</li>
+    <li id="ref-21">W3C (2013), <em>PROV-DM: The PROV Data Model</em>. <a href="https://www.w3.org/TR/prov-dm/" rel="noopener noreferrer" target="_blank">W3C 标准</a>。阅读用途：了解知识溯源（Provenance）如何关联实体、测试活动与证据来源以支持可信度判断。</li>
+  </ol>
+</section>

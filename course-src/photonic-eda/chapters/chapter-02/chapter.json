@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "id": "chapter-02",
+  "number": 2,
+  "part": 1,
+  "title": "光电技术体系及分类",
+  "summary": "梳理光电行业的常用分类依据与光谱波段，对比硅光、氮化硅、薄膜铌酸锂和磷化铟等光子集成平台，拆清半导体激光器、红外与微光探测的技术边界，并建立判断技术组合与产业成熟度的方法。",
+  "contentVersion": 6,
+  "updatedAt": "2026-12-20",
+  "keywords": [
+    "光电技术体系",
+    "光谱波段",
+    "NIR",
+    "SWIR",
+    "MWIR",
+    "LWIR",
+    "光子集成",
+    "硅光",
+    "氮化硅",
+    "薄膜铌酸锂",
+    "TFLN",
+    "磷化铟",
+    "泡克耳斯效应",
+    "混合集成",
+    "异质集成",
+    "VCSEL",
+    "边发射激光器",
+    "FP",
+    "DFB",
+    "EML",
+    "直接调制",
+    "外调制",
+    "光纤激光器",
+    "光子型探测器",
+    "热探测器",
+    "NETD",
+    "微光像增强器",
+    "APD",
+    "SPAD",
+    "dToF",
+    "产业成熟度",
+    "本体",
+    "知识图谱",
+    "知识溯源"
+  ],
+  "terms": [
+    {
+      "id": "spectral-band",
+      "category": "物理基础与材料",
+      "name": "光谱波段",
+      "english": "Spectral Band",
+      "aliases": [
+        "波段",
+        "工作波段"
+      ],
+      "definition": "按波长划分的光学辐射区间。不同波段直接影响半导体材料的吸收与发光能力、玻璃与光纤的透光性及激光安全限值，查阅资料时应核对具体微米或纳米数值范围。",
+      "anchor": "term-spectral-band-def"
+    },
+    {
+      "id": "nir",
+      "category": "物理基础与材料",
+      "name": "近红外",
+      "english": "Near-Infrared, NIR",
+      "aliases": [
+        "NIR"
+      ],
+      "definition": "光电工程中常指约 0.78–1.1 μm 的波长区间，位于普通硅光电二极管室温带间吸收范围内，常用于 850 nm 短距光互连、940 nm 3D 感测和 905 nm 激光雷达。",
+      "anchor": "term-nir-def"
+    },
+    {
+      "id": "swir",
+      "category": "物理基础与材料",
+      "name": "短波红外",
+      "english": "Short-Wave Infrared, SWIR",
+      "aliases": [
+        "SWIR"
+      ],
+      "definition": "光电工程中常指约 1.1–3 μm（商用铟镓砷相机常标 0.9–1.7 μm）的波长区间。晶体硅在此波段透光，包含 1.31 μm 和 1.55 μm 光纤通信窗口，探测端常采用锗或铟镓砷。",
+      "anchor": "term-swir-def"
+    },
+    {
+      "id": "mwir",
+      "category": "物理基础与材料",
+      "name": "中波红外",
+      "english": "Mid-Wave Infrared, MWIR",
+      "aliases": [
+        "MWIR"
+      ],
+      "definition": "红外工程中常指 3–5 μm 的大气透射窗口，适合高温目标探测与工业气体检测，普通玻璃无法穿透，多采用制冷型锑化铟、碲镉汞或二类超晶格探测器。",
+      "anchor": "term-mwir-def"
+    },
+    {
+      "id": "lwir",
+      "category": "物理基础与材料",
+      "name": "长波红外",
+      "english": "Long-Wave Infrared, LWIR",
+      "aliases": [
+        "LWIR"
+      ],
+      "definition": "红外工程中常指 8–14 μm 的大气透射窗口，覆盖常温物体与人体自身热辐射峰值，普通玻璃会阻挡该波段，常由微测辐射热计或制冷长波焦平面探测。",
+      "anchor": "term-lwir-def"
+    },
+    {
+      "id": "silicon-nitride",
+      "category": "物理基础与材料",
+      "name": "氮化硅",
+      "english": "Silicon Nitride, SiN",
+      "aliases": [
+        "SiN",
+        "Si3N4"
+      ],
+      "definition": "折射率约 2.0、从可见光到中红外均透明的介质波导材料。其光子集成平台传输损耗极低且可承受较高光功率，但缺少高速电光调制与原生有源器件，常与硅光多层共集成。",
+      "anchor": "term-silicon-nitride-def"
+    },
+    {
+      "id": "tfln",
+      "category": "物理基础与材料",
+      "name": "薄膜铌酸锂",
+      "english": "Thin-Film Lithium Niobate, TFLN",
+      "aliases": [
+        "TFLN",
+        "LNOI",
+        "绝缘体上铌酸锂"
+      ],
+      "definition": "将单晶铌酸锂减薄到几百纳米并贴合在绝缘氧化层上构成的光子集成平台。借助泡克耳斯效应可实现低损耗、超百 GHz 潜力的高速电光调制，但刻蚀难度较高、不含原生激光器。",
+      "anchor": "term-tfln-def"
+    },
+    {
+      "id": "pockels-effect",
+      "category": "物理基础与材料",
+      "name": "泡克耳斯效应",
+      "english": "Pockels Effect",
+      "aliases": [
+        "线性电光效应"
+      ],
+      "definition": "某些晶体（如铌酸锂）在外加电场作用下折射率随电场呈线性变化的物理效应。它不依赖移动载流子，因而能实现响应快、附加吸收低的纯相位电光调制。",
+      "anchor": "term-pockels-effect-def"
+    },
+    {
+      "id": "netd",
+      "category": "物理基础与材料",
+      "name": "噪声等效温差",
+      "english": "Noise Equivalent Temperature Difference, NETD",
+      "aliases": [
+        "NETD"
+      ],
+      "definition": "衡量红外热像仪温度分辨能力的通用灵敏度指标，指目标产生的信号刚好等于系统自身噪声时对应的最小温差（单位常为 mK），数值越小表示越灵敏；制冷光子型与非制冷热探测型热像仪均使用该指标。",
+      "anchor": "term-netd-def"
+    },
+    {
+      "id": "pde",
+      "category": "物理基础与材料",
+      "name": "光子探测效率",
+      "english": "Photon Detection Efficiency, PDE",
+      "aliases": [
+        "PDE"
+      ],
+      "definition": "单光子探测器（如 SPAD）捕获单个入射光子并成功输出有效雪崩电脉冲的概率，与工作波长、像元感光比例和偏压条件相关。",
+      "anchor": "term-pde-def"
+    },
+    {
+      "id": "dcr",
+      "category": "物理基础与材料",
+      "name": "暗计数率",
+      "english": "Dark Count Rate, DCR",
+      "aliases": [
+        "DCR"
+      ],
+      "definition": "单光子探测器在完全无光照条件下，因热激发或隧穿效应每秒产生的误触发雪崩脉冲次数（单位常为 cps 或 Hz），是限制单光子测距和弱光探测信噪比的主要本底噪声。",
+      "anchor": "term-dcr-def"
+    },
+    {
+      "id": "direct-modulation",
+      "category": "物理基础与材料",
+      "name": "直接调制",
+      "english": "Direct Modulation",
+      "aliases": [
+        "直调"
+      ],
+      "definition": "通过直接高速改变半导体激光器的驱动电流来控制输出光强变化以加载数据信号的调制方式。结构简洁，但在高速率下容易伴随较明显的波长漂移。",
+      "anchor": "term-direct-modulation-def"
+    },
+    {
+      "id": "external-modulation",
+      "category": "物理基础与材料",
+      "name": "外调制",
+      "english": "External Modulation",
+      "aliases": [
+        "外部调制"
+      ],
+      "definition": "让激光器保持恒定直流发光，再将连续光送入独立的调制器件（如片上集成的 EAM 或硅光/薄膜铌酸锂 MZM）完成高速开关的调制方式，高速传输时波长更稳定。",
+      "anchor": "term-external-modulation-def"
+    },
+    {
+      "id": "hybrid-integration",
+      "category": "制造工艺与产线体系",
+      "name": "混合集成",
+      "english": "Hybrid Integration",
+      "aliases": [
+        "片上混合集成"
+      ],
+      "definition": "将已经单独加工、切割并筛选合格的不同材料芯片裸片（如磷化铟激光器裸片与硅光芯片），通过倒装焊等精密贴装工艺组合在同一芯片或载体上实现光路对接的集成方式。",
+      "anchor": "term-hybrid-integration-def"
+    },
+    {
+      "id": "heterogeneous-integration",
+      "category": "制造工艺与产线体系",
+      "name": "异质集成",
+      "english": "Heterogeneous Integration",
+      "aliases": [
+        "晶圆级异质集成"
+      ],
+      "definition": "在晶圆制造阶段通过晶圆键合或微转印将不同材料体系（如化合物发光外延层或薄膜器件与硅光晶圆）结合到同一衬底上的集成工艺路线。",
+      "anchor": "term-heterogeneous-integration-def"
+    },
+    {
+      "id": "vcsel",
+      "category": "典型器件与光电组件",
+      "name": "垂直腔面发射激光器",
+      "english": "Vertical-Cavity Surface-Emitting Laser, VCSEL",
+      "aliases": [
+        "VCSEL",
+        "面发射激光器"
+      ],
+      "definition": "光沿垂直于晶圆表面方向振荡并从芯片顶面射出的半导体激光器。具备圆形光斑、易于排布二维阵列以及整片晶圆未切割即可通电测光的特点，常用于 850–940 nm 短距通信、3D 感测与激光雷达。",
+      "anchor": "term-vcsel-def"
+    },
+    {
+      "id": "dbr",
+      "category": "典型器件与光电组件",
+      "name": "分布式布拉格反射镜",
+      "english": "Distributed Bragg Reflector, DBR",
+      "aliases": [
+        "DBR",
+        "布拉格反射镜"
+      ],
+      "definition": "由数十层高、低折射率材料按特定光学厚度交替叠层构成的高反射镜，常作为 VCSEL 垂直谐振腔的上下反射面或用于单波长激光选模。",
+      "anchor": "term-dbr-def"
+    },
+    {
+      "id": "eel",
+      "category": "典型器件与光电组件",
+      "name": "边发射激光器",
+      "english": "Edge-Emitting Laser, EEL",
+      "aliases": [
+        "EEL"
+      ],
+      "definition": "光沿芯片平面水平振荡并从侧面腔面射出的半导体激光器。水平腔长较大、利于提升单颗输出功率与选模，常规产线通常须先解理成条状并镀膜后再测试出光性能。",
+      "anchor": "term-eel-def"
+    },
+    {
+      "id": "fp-laser",
+      "category": "典型器件与光电组件",
+      "name": "法布里-珀罗激光器",
+      "english": "Fabry-Perot Laser, FP Laser",
+      "aliases": [
+        "FP 激光器",
+        "FP"
+      ],
+      "definition": "仅靠芯片前后两个解理面构成谐振反馈腔的边发射激光器，输出包含多个相邻波长（宽谱多纵模），结构简单、成本较低，常用于中短距链路。",
+      "anchor": "term-fp-laser-def"
+    },
+    {
+      "id": "dfb-laser",
+      "category": "典型器件与光电组件",
+      "name": "分布式反馈激光器",
+      "english": "Distributed Feedback Laser, DFB Laser",
+      "aliases": [
+        "DFB 激光器",
+        "DFB"
+      ],
+      "definition": "在激光波导沿线刻入周期性微光栅以选出单一窄波长的边发射激光器，单色性好，常用于中长距光纤通信、气体检测以及作为硅光模块的恒定连续波光源。",
+      "anchor": "term-dfb-laser-def"
+    },
+    {
+      "id": "eml",
+      "category": "典型器件与光电组件",
+      "name": "电吸收调制激光器",
+      "english": "Electro-Absorption Modulated Laser, EML",
+      "aliases": [
+        "EML"
+      ],
+      "definition": "在同一颗磷化铟芯片上单片集成恒定发光的 DFB 激光器与电吸收调制器（EAM）的发射芯片。它属于外调制架构，高速调制时波长漂移小，是高速光模块的常用方案之一。",
+      "anchor": "term-eml-def"
+    },
+    {
+      "id": "eam",
+      "category": "典型器件与光电组件",
+      "name": "电吸收调制器",
+      "english": "Electro-Absorption Modulator, EAM",
+      "aliases": [
+        "EAM"
+      ],
+      "definition": "利用外加电压改变半导体吸收系数来高速开关或调制光强度的器件，体积小、驱动电压低，常与 DFB 激光器单片集成构成 EML。",
+      "anchor": "term-eam-def"
+    },
+    {
+      "id": "fiber-laser",
+      "category": "典型器件与光电组件",
+      "name": "光纤激光器",
+      "english": "Fiber Laser",
+      "aliases": [
+        "掺铒光纤激光器"
+      ],
+      "definition": "以掺杂稀土元素（如铒、镱）的光纤作为增益介质、通常由半导体激光器作泵浦源激发的激光器，常用于大功率工业加工及部分 1550 nm 长距车载激光雷达。",
+      "anchor": "term-fiber-laser-def"
+    },
+    {
+      "id": "photon-detector",
+      "category": "典型器件与光电组件",
+      "name": "光子型探测器",
+      "english": "Photon Detector",
+      "aliases": [
+        "量子型探测器",
+        "光子探测器"
+      ],
+      "definition": "依靠入射光子直接激发半导体载流子形成光电流的探测器。响应达微秒级且灵敏度高，但在 3–14 μm 中长波红外区常需低温制冷以抑制热生暗电流。",
+      "anchor": "term-photon-detector-def"
+    },
+    {
+      "id": "thermal-detector",
+      "category": "典型器件与光电组件",
+      "name": "热探测器",
+      "english": "Thermal Detector",
+      "aliases": [
+        "热敏探测器"
+      ],
+      "definition": "先吸收红外辐射转化为像元微弱温升、再通过电阻或电压变化读出信号的探测器（常见代表为微测辐射热计）。可在室温非制冷工作且成本较低，热响应时间为毫秒级。",
+      "anchor": "term-thermal-detector-def"
+    },
+    {
+      "id": "image-intensifier",
+      "category": "典型器件与光电组件",
+      "name": "微光像增强器",
+      "english": "Image Intensifier",
+      "aliases": [
+        "像增强器",
+        "微光夜视管"
+      ],
+      "definition": "利用真空光电阴极将极微弱的反射可见光或近红外光子转为电子，并经微通道板倍增后轰击荧光屏成像的直视夜视器件，依赖微弱环境光且无法直接测温。",
+      "anchor": "term-image-intensifier-def"
+    },
+    {
+      "id": "apd",
+      "category": "典型器件与光电组件",
+      "name": "雪崩光电二极管",
+      "english": "Avalanche Photodiode, APD",
+      "aliases": [
+        "APD"
+      ],
+      "definition": "工作在略低于击穿电压的高反向偏压下、利用内部碰撞电离将微弱光电流线性放大数十至上百倍的光电二极管，常用于长距光纤接收与激光雷达。",
+      "anchor": "term-apd-def"
+    },
+    {
+      "id": "spad",
+      "category": "典型器件与光电组件",
+      "name": "单光子雪崩二极管",
+      "english": "Single-Photon Avalanche Diode, SPAD",
+      "aliases": [
+        "SPAD"
+      ],
+      "definition": "工作在高于击穿电压的盖革模式下的雪崩二极管，单个被吸收光子产生的载流子有一定概率触发数字级雪崩脉冲并由淬灭电路复位，常用于 dToF 激光雷达、3D 感测和单光子计数。",
+      "anchor": "term-spad-def"
+    },
+    {
+      "id": "dtof",
+      "category": "典型器件与光电组件",
+      "name": "直接飞行时间测距",
+      "english": "Direct Time-of-Flight, dToF",
+      "aliases": [
+        "dToF",
+        "飞行时间测距"
+      ],
+      "definition": "发射短光脉冲并直接测量光子从发射到返回探测器的时间差以计算目标距离的测距方式，常以 VCSEL 阵列配 3D 堆叠硅 SPAD 计时阵列实现。",
+      "anchor": "term-dtof-def"
+    },
+    {
+      "id": "ontology",
+      "category": "设计与制造中的 AI 方法",
+      "name": "本体",
+      "english": "Ontology",
+      "aliases": [
+        "领域本体"
+      ],
+      "definition": "用于形式化定义某一行业有哪些核心概念、每个概念具备哪些属性以及概念之间存在哪些关系的知识框架，为数据抽取、检索与工程规则校验提供统一语义结构。",
+      "anchor": "term-ontology-def"
+    },
+    {
+      "id": "knowledge-graph",
+      "category": "设计与制造中的 AI 方法",
+      "name": "知识图谱",
+      "english": "Knowledge Graph",
+      "aliases": [
+        "KG"
+      ],
+      "definition": "以实体为节点、以语义关系为连线来组织具体产品、器件、材料、测量记录及其关联事实的结构化知识网络，便于沿配套依赖或组成关系进行多步查询。",
+      "anchor": "term-knowledge-graph-def"
+    },
+    {
+      "id": "knowledge-provenance",
+      "category": "设计与制造中的 AI 方法",
+      "name": "知识溯源",
+      "english": "Provenance",
+      "aliases": [
+        "溯源",
+        "证据溯源"
+      ],
+      "definition": "记录每条性能数据或工程结论来自哪份资料、对应哪个具体样品或商用型号以及在何种条件下测得的机制，用于区分实验演示与具备交付证据的量产能力。",
+      "anchor": "term-knowledge-provenance-def"
+    }
+  ]
+}

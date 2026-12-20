@@ -8,6 +8,8 @@ const { resolve, sep, extname, join } = require('node:path');
 const { chromium } = require(process.env.PHOTONIC_PLAYWRIGHT || 'playwright');
 const quiz = require('../course-src/photonic-eda/chapters/chapter-01/quiz.json');
 const chapterMeta = require('../course-src/photonic-eda/chapters/chapter-01/chapter.json');
+const ch2Quiz = require('../course-src/photonic-eda/chapters/chapter-02/quiz.json');
+const ch2Meta = require('../course-src/photonic-eda/chapters/chapter-02/chapter.json');
 
 const publicDir = resolve(process.argv[2] || 'public');
 const mount = process.argv[3] || '/MyBlog/';
@@ -79,7 +81,7 @@ async function main() {
       if (!request.url().startsWith(origin + course)) courseNetwork.push(request.url());
     });
     await go(page, course);
-    assert.equal(await page.locator('.home-catalog .planned').count(), 17);
+    assert.equal(await page.locator('.home-catalog .planned').count(), 16);
     if (screenshots) await mkdir(screenshots, { recursive: true });
     const snapshot = async name => {
       if (screenshots) await page.screenshot({ path: join(screenshots, `${name}.png`) });
@@ -229,8 +231,9 @@ async function main() {
     await go(page, chapter + '#h-design-manufacturing-loop');
     assert.equal(await page.locator('span.ref-pending[href]').count(), 0);
     assert.equal(await page.locator('a[data-ref="term:pdk"]').first().getAttribute('href'), '../glossary/#term-pdk');
-    assert.equal(await page.locator('a[data-ref="chapter-02"]').count(), 0);
-    assert(await page.locator('span[data-ref="chapter-02"]').first().isVisible());
+    assert.equal(await page.locator('a[data-ref="chapter-02"]').first().getAttribute('href'), '../chapter-02/');
+    assert.equal(await page.locator('a[data-ref="chapter-03"]').count(), 0);
+    assert(await page.locator('span[data-ref="chapter-03"]').first().isVisible());
     const images = await page.locator('article figure img').all();
     assert.equal(images.length, 30);
     for (const image of images) {
@@ -400,7 +403,7 @@ async function main() {
     await go(page, course + 'search/');
     await page.locator('#search-query').fill('Webb');
     await page.locator('#book-search button').click();
-    await page.locator('#search-results a[href$="#h-references"]').click();
+    await page.locator('#search-results a[href="../chapter-01/#h-references"]').click();
     assert.equal(hash(page), '#h-references');
     await go(page, course + 'search/?q=PDK');
     await page.locator('#search-results a').first().waitFor();
@@ -440,9 +443,13 @@ async function main() {
     assert.equal(hash(page), mobileHash);
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.locator('#term-band-gap a').click();
+    await page.waitForURL(origin + chapter + '#band-gap-and-wavelength');
+    await page.waitForLoadState('load');
     assert.equal(hash(page), '#band-gap-and-wavelength');
     const bandGap = page.locator('article a[data-ref="term:band-gap"]').first();
     const definition = page.getByRole('tooltip');
+    await bandGap.scrollIntoViewIfNeeded();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await bandGap.hover();
     assert.equal(await definition.isVisible(), false);
     await definition.waitFor({ timeout: 3000 });
@@ -547,6 +554,200 @@ async function main() {
     assert(await degraded.getByRole('button', { name: '提交并查看解析' }).isEnabled());
     await noStorage.close();
     console.log('PASS no-JS reading and links, removal of legacy progress, quiz version reset, damaged/blocked storage');
+
+    // Chapter 02 regression: responsive viewports, tables, 18 figures, selection lab, mobile SVG zoom, KaTeX, terms, and quiz
+    const ch2Path = course + 'chapter-02/';
+    const ch2Ctx = await browser.newContext();
+    const ch2Page = await ch2Ctx.newPage();
+    ch2Page.on('pageerror', error => problems.push(error.message));
+    ch2Page.on('response', response => {
+      if (response.status() >= 400) problems.push(response.url());
+    });
+    for (const width of [1920, 1440, 1280, 390, 360]) {
+      await ch2Page.setViewportSize({ width, height: 900 });
+      await go(ch2Page, ch2Path);
+      const overflow = await ch2Page.evaluate(() =>
+        document.documentElement.scrollWidth > document.documentElement.clientWidth);
+      assert.equal(overflow, false, `chapter-02 horizontal page overflow at ${width}px`);
+      const tableCheck = await ch2Page.evaluate(() => {
+        const wraps = [...document.querySelectorAll('article .table-wrap')]
+          .filter(wrap => wrap.offsetParent !== null);
+        return wraps.map(wrap => {
+          const table = wrap.querySelector('table');
+          const firstRowHeads = [...table.querySelectorAll('thead th')].map(th => th.getBoundingClientRect().height);
+          const maxCellHeight = Math.max(...[...table.querySelectorAll('tbody td')].map(td => td.getBoundingClientRect().height));
+          return {
+            cls: table.className,
+            wrapRight: wrap.getBoundingClientRect().right,
+            wrapClientW: wrap.clientWidth,
+            tableScrollW: table.scrollWidth,
+            maxHeadH: Math.max(...firstRowHeads),
+            maxCellHeight
+          };
+        });
+      });
+      assert.equal(tableCheck.length, 13, 'chapter-02 renders all 13 visible semantic tables (12 body + 1 lab matrix)');
+      for (const t of tableCheck) {
+        assert(t.wrapRight <= width + 1, `table ${t.cls} stays inside viewport at ${width}px`);
+        assert(t.maxHeadH < 64, `table ${t.cls} header stays compact at ${width}px (${t.maxHeadH})`);
+        assert(t.maxCellHeight < 140, `table ${t.cls} avoids narrow-column wrapping explosion at ${width}px (${t.maxCellHeight})`);
+        if (width >= 1440 && t.cls === 'pic-platform-specs') {
+          assert(t.tableScrollW <= t.wrapClientW + 1, `table ${t.cls} fits without horizontal scroll at ${width}px (${t.tableScrollW} > ${t.wrapClientW})`);
+        }
+      }
+      const matrix = tableCheck.find(t => t.cls === 'selection-matrix');
+      assert(matrix.tableScrollW <= matrix.wrapClientW + 1, `screening decisions fit at ${width}px`);
+      const plotHealth = await ch2Page.locator('[data-sel-detail]').evaluate(detail => {
+        const bounds = detail.getBoundingClientRect();
+        const labels = [...detail.querySelectorAll('svg text')];
+        return labels.length > 0 && labels.every(label => {
+          const box = label.getBoundingClientRect();
+          const svg = label.ownerSVGElement.getBoundingClientRect();
+          return parseFloat(getComputedStyle(label).fontSize) * label.getScreenCTM().a >= 12
+            && box.left >= svg.left && box.right <= svg.right && svg.right <= bounds.right;
+        });
+      });
+      assert(plotHealth, `selection chart labels readable and contained at ${width}px`);
+      if (screenshots && [1440, 390].includes(width)) {
+        await ch2Page.screenshot({ path: join(screenshots, `${width}-chapter-02.png`) });
+      }
+    }
+
+    // Mobile complex SVG zoom preview test (390px)
+    await ch2Page.setViewportSize({ width: 390, height: 844 });
+    await go(ch2Page, ch2Path);
+    const complexFigLink = ch2Page.locator('#fig-photonic-selection-ontology .figure-link');
+    await complexFigLink.scrollIntoViewIfNeeded();
+    await complexFigLink.click();
+    const ch2Preview = ch2Page.getByRole('dialog', { name: '插图预览' });
+    await ch2Preview.waitFor({ timeout: 3000 });
+    assert.equal(await ch2Preview.getAttribute('data-zoom'), 'original', 'mobile complex SVG opens in original-size zoom mode');
+    const zoomMetrics = await ch2Preview.evaluate(dialog => {
+      const stage = dialog.querySelector('.figure-preview-stage');
+      const img = dialog.querySelector('img');
+      return { imgW: img.getBoundingClientRect().width, scrollW: stage.scrollWidth, clientW: stage.clientWidth };
+    });
+    assert(zoomMetrics.imgW >= 900 && zoomMetrics.scrollW > zoomMetrics.clientW,
+      `mobile complex SVG enlarges for readable scrolling (${JSON.stringify(zoomMetrics)})`);
+    const zoomToggle = ch2Preview.locator('#figure-preview-zoom');
+    assert.equal(await zoomToggle.isVisible(), true);
+    assert.equal(await zoomToggle.innerText(), '适应窗口');
+    await zoomToggle.click();
+    assert.equal(await ch2Preview.getAttribute('data-zoom'), 'fit');
+    await ch2Preview.getByRole('button', { name: '返回正文' }).click();
+    await ch2Preview.waitFor({ state: 'hidden' });
+
+    // Desktop verification: 18 figures, KaTeX, photonic-selection-v1 interactive lab, print mode, terms, and quiz
+    await ch2Page.setViewportSize({ width: 1440, height: 900 });
+    await go(ch2Page, ch2Path);
+    const ch2Images = await ch2Page.locator('article figure img').all();
+    assert.equal(ch2Images.length, 18);
+    for (const image of ch2Images) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(el => el.decode());
+      assert(await image.evaluate(el => el.naturalWidth > 0));
+    }
+    assert.equal(await ch2Page.locator('article .case-study figure img').count(), 5);
+    assert(await ch2Page.locator('article .katex').count() >= 1, 'chapter-02 renders local KaTeX compatibility formula');
+    assert.equal(await ch2Page.locator(`a[data-ref="term:${ch2Meta.terms[0].id}"]`).first().getAttribute('href'),
+      `../glossary/#term-${ch2Meta.terms[0].id}`);
+
+    // Interactive lab: photonic-selection-v1
+    const selLab = ch2Page.locator('[data-component="photonic-selection-v1"]');
+    await selLab.scrollIntoViewIfNeeded();
+    assert.equal(await selLab.locator('.lab-fallback').isVisible(), false);
+    assert.equal(await selLab.locator('.selection-controls').isVisible(), true);
+    const rowText = id => selLab.locator(`tr[data-row-candidate="${id}"]`).innerText();
+    assert.match(await rowText('A'), /排除/);
+    assert.match(await rowText('B'), /暂缓/);
+    assert.match(await rowText('C'), /补测/);
+    assert.match(await rowText('D'), /通过/);
+    assert.match(await selLab.locator('[data-sel-summary]').innerText(), /候选 D/);
+    // Switch wavelength to 905 nm -> A passes alongside D
+    await selLab.locator('[data-sel-wave="905"]').click();
+    assert.match(await rowText('A'), /通过/);
+    assert.match(await rowText('D'), /通过/);
+    assert.match(await selLab.locator('[data-sel-summary]').innerText(), /候选 A.*候选 D/);
+    // Switch back to 1550 nm and temperature to 0..70 C -> C passes alongside D
+    await selLab.locator('[data-sel-wave="1550"]').click();
+    await selLab.locator('[data-sel-temp-preset="commercial"]').click();
+    assert.match(await rowText('C'), /通过/);
+    assert.match(await rowText('D'), /通过/);
+    // Switch stage to research at wide temp -> B retained as research reference
+    await selLab.locator('[data-sel-temp-preset="wide"]').click();
+    await selLab.locator('[data-sel-stage="research"]').click();
+    assert.match(await rowText('B'), /预研/);
+    assert.match(await selLab.locator('[data-sel-summary]').innerText(), /候选 B/);
+    await selLab.locator('[data-sel-temp-preset="room"]').click();
+    await selLab.locator('[data-sel-candidate="B"]').click();
+    assert.match(await rowText('B'), /预研参考/);
+    assert.match(await selLab.locator('[data-sel-summary]').innerText(), /候选 B 仅作预研参考/);
+    assert.match(await selLab.locator('[data-sel-detail]').innerText(), /拿不到样品/);
+    assert.equal(await selLab.locator('[data-sel-stage-heading]').innerText(), '研究资料');
+    await selLab.locator('[data-sel-stage="prototype"]').click();
+    assert.equal(await selLab.locator('[data-sel-stage-heading]').innerText(), '样品获取');
+    assert.match(await rowText('B'), /暂缓/);
+    assert.match(await selLab.locator('[data-sel-summary]').innerText(), /暂时无法供样/);
+    const tempInput = selLab.locator('[data-sel-tmin]');
+    for (const value of ['90', '', '-65']) {
+      await tempInput.fill(value);
+      assert.equal(await selLab.locator('[data-sel-temp-error]').isVisible(), true);
+      assert.equal(await selLab.locator('[data-sel-summary]').isVisible(), false);
+      assert.equal(await selLab.locator('[data-sel-detail]').isVisible(), false);
+      assert.equal(await selLab.locator('[data-sel-temp-preset][aria-pressed="true"]').count(), 0);
+    }
+    await selLab.locator('[data-sel-stage="research"]').click();
+    assert.equal(await selLab.locator('[data-sel-results]').isVisible(), false);
+    await tempInput.fill('20');
+    assert.equal(await selLab.locator('[data-sel-results]').isVisible(), true);
+    assert.equal(await selLab.locator('[data-sel-temp-error]').isVisible(), false);
+    const rowButton = selLab.locator('tr[data-row-candidate="D"] button');
+    await rowButton.press('Enter');
+    assert(await rowButton.evaluate(b => document.activeElement === b));
+    assert.equal(await rowButton.getAttribute('aria-pressed'), 'true');
+    // Inspect candidate details and proportional range SVGs
+    await selLab.locator('[data-sel-candidate="A"]').click();
+    assert.match(await selLab.locator('[data-sel-detail]').innerText(), /候选 A[\s\S]*400～1100 nm/);
+    assert.equal(await selLab.locator('[data-sel-detail] svg.selection-range-svg').count(), 2);
+    // Reset must recover even when a field is invalid.
+    await tempInput.fill('90');
+    await selLab.locator('[data-sel-reset]').click();
+    assert.equal(await selLab.locator('[data-sel-wave="1550"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await selLab.locator('[data-sel-stage="production"]').getAttribute('aria-pressed'), 'true');
+    assert.match(await rowText('A'), /排除/);
+    assert.match(await rowText('B'), /暂缓/);
+    assert.match(await rowText('C'), /补测/);
+    assert.match(await rowText('D'), /通过/);
+
+    assert.equal(await tempInput.inputValue(), '-40');
+    assert.equal(await tempInput.getAttribute('aria-invalid'), 'false');
+    assert.equal(await selLab.locator('[data-sel-candidate="C"]').getAttribute('aria-pressed'), 'true');
+    const defaultAdvice = await selLab.locator('[data-sel-summary]').innerText();
+    await selLab.locator('[data-sel-wave="905"]').click();
+    // Print CSS shows static fallback and hides interactive controls
+    await ch2Page.emulateMedia({ media: 'print' });
+    assert.equal(await selLab.locator('.lab-controls').isVisible(), false);
+    assert.equal(await selLab.locator('.lab-fallback').isVisible(), true);
+    assert((await selLab.locator('.lab-fallback').innerText()).includes(defaultAdvice));
+    await ch2Page.emulateMedia({ media: 'screen' });
+
+    for (const q of ch2Quiz.questions) {
+      await ch2Page.locator(`input[name="${q.id}"][value="${q.answer}"]`).check();
+    }
+    await ch2Page.getByRole('button', { name: '提交并查看解析' }).click();
+    assert.equal(await ch2Page.locator('#quiz-result').innerText(), '得分 100 / 100');
+    await ch2Ctx.close();
+
+    // Chapter 02 no-JS fallback check
+    const ch2NoScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+    const ch2Plain = await ch2NoScript.newPage();
+    await go(ch2Plain, ch2Path);
+    assert.match(await ch2Plain.locator('#lidar-detector-selection-lab .lab-fallback').innerText(), /候选 A[\s\S]*候选 D[\s\S]*1550 nm/);
+    assert.equal(await ch2Plain.locator('#lidar-detector-selection-lab .lab-controls').isVisible(), false);
+    assert((await ch2Plain.locator('#lidar-detector-selection-lab .lab-fallback').innerText()).includes(defaultAdvice));
+    await ch2NoScript.close();
+    assert.deepEqual(problems, []);
+    console.log('PASS chapter-02 1920/1440/1280/390/360 layout, mobile complex SVG zoom, selection lab, no-JS/print fallback, 18 figures, KaTeX, terms and quiz');
   } finally {
     if (browser) await browser.close();
     server.close();

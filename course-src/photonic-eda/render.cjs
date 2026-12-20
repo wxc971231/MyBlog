@@ -169,6 +169,8 @@ function renderPage({ course, published, chapter, from, terms, html, hasMath, re
   <script src="${base}assets/course.js" defer></script>
   ${chapter && [...chapter.labs.values()].some(lab => lab.component === 'photon-energy-v1')
     ? `<script src="${base}assets/photon-energy.js" defer></script>` : ''}
+  ${chapter && [...chapter.labs.values()].some(lab => lab.component === 'photonic-selection-v1')
+    ? `<script src="${base}assets/photonic-selection.js" defer></script>` : ''}
 </head>
 <body data-course-base="${base}">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -189,9 +191,14 @@ function renderPage({ course, published, chapter, from, terms, html, hasMath, re
   ${chapter ? `<dialog id="figure-preview" class="figure-preview" aria-label="插图预览">
     <div class="figure-preview-bar">
       <p></p>
-      <form method="dialog"><button type="submit" autofocus>返回正文</button></form>
+      <div class="figure-preview-actions">
+        <button type="button" id="figure-preview-zoom" hidden>原始尺寸</button>
+        <form method="dialog"><button type="submit" autofocus>返回正文</button></form>
+      </div>
     </div>
-    <img alt="">
+    <div class="figure-preview-stage">
+      <img alt="">
+    </div>
   </dialog>` : ''}
   ${chapter ? `<div id="term-tooltip" class="term-tooltip" role="tooltip" hidden>
     <strong></strong>

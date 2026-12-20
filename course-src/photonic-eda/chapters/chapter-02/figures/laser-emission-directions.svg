@@ -1,0 +1,85 @@
+<svg viewBox="0 0 940 318" role="img" aria-label="垂直腔面发射激光器 VCSEL 与边发射激光器 EEL 的出光方向、光斑形态与测试阶段对比" xmlns="http://www.w3.org/2000/svg">
+  <title>面发射激光器与边发射激光器的出光方向与测试阶段</title>
+  <desc>左侧展示 VCSEL 垂直于晶圆表面向上出光，可在整片晶圆状态下探针测光；右侧展示边发射激光器沿芯片平面水平出光，须先解理成条状并镀膜后再测试。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13.5px}
+.panel-b{fill:#f4f8fe;stroke:#4b81c4;stroke-width:1.4}
+.panel-t{fill:#f1f9f7;stroke:#247d72;stroke-width:1.4}
+.stage{fill:#ffffff;stroke:#bccad9;stroke-width:1.1}
+.t-b{fill:#1f5ca8;font-size:15.5px;font-weight:700}
+.t-t{fill:#0e6b60;font-size:15.5px;font-weight:700}
+.dbr{fill:#d7e5f7;stroke:#4b81c4;stroke-width:1}
+.gain{fill:#f8dcad;stroke:#b3741c;stroke-width:1.1}
+.sub{fill:#cfd8e3;stroke:#7c8fa6;stroke-width:1}
+.beam{fill:none;stroke:#c93d32;stroke-width:2.4}
+.ah-r{fill:#c93d32}
+.cut{fill:none;stroke:#97611c;stroke-width:1.6;stroke-dasharray:4 4}
+.ok{fill:#0e6b60;font-weight:700}
+.warn{fill:#9e5c14;font-weight:700}
+.muted{fill:#526174;font-size:12.5px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .panel-b{fill:#19283b;stroke:#7eaef0}
+  .panel-t{fill:#172d2c;stroke:#6cc7b9}
+  .stage{fill:#1e2937;stroke:#4c6078}
+  .t-b{fill:#8bbcff}
+  .t-t{fill:#7cd7c8}
+  .dbr{fill:#263f5e;stroke:#7eaef0}
+  .gain{fill:#523e1d;stroke:#dfae65}
+  .sub{fill:#314052;stroke:#677c94}
+  .beam{stroke:#f2867c}
+  .ah-r{fill:#f2867c}
+  .cut{stroke:#edc27b}
+  .ok{fill:#7cd7c8}
+  .warn{fill:#edc27b}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Left: VCSEL -->
+  <rect class="panel-b" x="14" y="14" width="446" height="290" rx="10"/>
+  <text class="t-b" x="34" y="42">面发射：VCSEL（垂直谐振腔）</text>
+  <rect class="stage" x="34" y="58" width="406" height="168" rx="7"/>
+
+  <line class="beam" x1="210" y1="112" x2="210" y2="78"/>
+  <polygon class="ah-r" points="203,80 210,68 217,80"/>
+  <text class="muted" x="328" y="92" text-anchor="middle">圆形光斑垂直向上</text>
+
+  <rect class="dbr" x="140" y="112" width="140" height="26" rx="2"/>
+  <text x="210" y="129" text-anchor="middle">上 DBR 反射镜</text>
+  <rect class="gain" x="140" y="138" width="140" height="26" rx="2"/>
+  <text x="210" y="155" text-anchor="middle">有源发光层</text>
+  <rect class="dbr" x="140" y="164" width="140" height="26" rx="2"/>
+  <text x="210" y="181" text-anchor="middle">下 DBR 反射镜</text>
+  <rect class="sub" x="96" y="190" width="228" height="26" rx="2"/>
+  <text x="210" y="207" text-anchor="middle">半导体衬底（常为 GaAs）</text>
+
+  <text class="ok" x="34" y="256">测试阶段：整片晶圆未切割即可通电测光</text>
+  <text class="muted" x="34" y="282">易做二维阵列，耦合简单；单颗连续功率偏低</text>
+
+  <!-- Right: EEL -->
+  <rect class="panel-t" x="480" y="14" width="446" height="290" rx="10"/>
+  <text class="t-t" x="500" y="42">边发射：EEL（水平谐振腔）</text>
+  <rect class="stage" x="500" y="58" width="406" height="168" rx="7"/>
+
+  <!-- Cleaved facet dashed lines -->
+  <path class="cut" d="M556 96V208 M766 96V208"/>
+  <text class="muted" x="556" y="88" text-anchor="middle">后解理面</text>
+  <text class="muted" x="766" y="88" text-anchor="middle">前出光面</text>
+
+  <rect class="dbr" x="556" y="114" width="210" height="26" rx="1"/>
+  <text x="661" y="131" text-anchor="middle">上限制包层</text>
+  <rect class="gain" x="556" y="140" width="210" height="28" rx="1"/>
+  <text x="661" y="159" text-anchor="middle">水平有源波导层</text>
+  <rect class="sub" x="556" y="168" width="210" height="32" rx="1"/>
+  <text x="661" y="189" text-anchor="middle">衬底（InP / GaAs）</text>
+
+  <line class="beam" x1="766" y1="154" x2="862" y2="154"/>
+  <polygon class="ah-r" points="860,148 872,154 860,160"/>
+  <text class="muted" x="832" y="138" text-anchor="middle">侧面水平出光</text>
+
+  <text class="warn" x="500" y="256">常见测试方式：常先解理成条状并镀膜，再测出光</text>
+  <text class="muted" x="500" y="282">水平腔长更大，利于提高单颗输出功率与选模</text>
+</svg>

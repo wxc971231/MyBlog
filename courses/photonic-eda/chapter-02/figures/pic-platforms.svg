@@ -1,0 +1,119 @@
+<svg viewBox="0 0 980 318" role="img" aria-label="硅光 SOI、氮化硅 SiN、薄膜铌酸锂 TFLN 和磷化铟 InP 四种光子集成平台的波导截面结构与常见集成功能对照" xmlns="http://www.w3.org/2000/svg">
+  <title>四种常见光子集成平台的波导结构与片上功能</title>
+  <desc>并排绘制硅光、氮化硅、薄膜铌酸锂与磷化铟四种光子集成平台的波导横截面，下方标出各平台通过自身材料或标准外延工艺常见实现的片上功能。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.card{fill:#f6f8fb;stroke:#c2d0df;stroke-width:1.2}
+.title{font-size:15px;font-weight:700}
+.sub{fill:#cfd8e3;stroke:#7c8fa6;stroke-width:1}
+.box{fill:#e8eef6;stroke:#97a9bf;stroke-width:1}
+.si{fill:#2d6ab8;stroke:#1a4780;stroke-width:1.1}
+.sin{fill:#1d8075;stroke:#11574f;stroke-width:1.1}
+.ln{fill:#c7872c;stroke:#8c5a14;stroke-width:1.1}
+.inp{fill:#6b5bc2;stroke:#473896;stroke-width:1.1}
+.inp-sub{fill:#dfdcf7;stroke:#7865bd;stroke-width:1}
+.elec{fill:#e0ae3c;stroke:#8f6916;stroke-width:1}
+.ok{fill:#e4f2ef;stroke:#388f82;stroke-width:1}
+.no{fill:#f2f4f7;stroke:#b7c2d0;stroke-width:1}
+.ok-t{fill:#0e6b60;font-weight:700;font-size:12.5px}
+.no-t{fill:#6a7889;font-size:12.5px}
+.muted{fill:#526174;font-size:12px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .card{fill:#1a2431;stroke:#475b72}
+  .sub{fill:#314052;stroke:#677c94}
+  .box{fill:#223041;stroke:#536780}
+  .si{fill:#5d98e6;stroke:#9cc4f7}
+  .sin{fill:#4ab3a5;stroke:#8ce0d4}
+  .ln{fill:#e0a44c;stroke:#f4cb89}
+  .inp{fill:#9f90eb;stroke:#c8bef7}
+  .inp-sub{fill:#2a2542;stroke:#8e7fd9}
+  .elec{fill:#e0b752;stroke:#f7d98b}
+  .ok{fill:#1a3634;stroke:#6cc7b9}
+  .no{fill:#202a36;stroke:#4a5d73}
+  .ok-t{fill:#7cd7c8}
+  .no-t{fill:#8c9cb0}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- 1: SOI -->
+  <rect class="card" x="14" y="14" width="226" height="290" rx="9"/>
+  <text class="title" x="127" y="40" text-anchor="middle">硅光（SOI）</text>
+  <text class="muted" x="127" y="60" text-anchor="middle">高折射率差 · 弯曲紧凑</text>
+
+  <text class="muted" x="127" y="84" text-anchor="middle">硅芯层 + 二氧化硅包层</text>
+  <rect class="box" x="34" y="92" width="186" height="44" rx="3"/>
+  <rect class="si" x="101" y="102" width="52" height="22" rx="2"/>
+  <rect class="sub" x="34" y="136" width="186" height="26" rx="2"/>
+  <text class="muted" x="127" y="153" text-anchor="middle">硅衬底</text>
+
+  <rect class="ok" x="32" y="176" width="190" height="26" rx="5"/>
+  <text class="ok-t" x="127" y="194" text-anchor="middle">硅波导 / 分合波与调制</text>
+  <rect class="ok" x="32" y="208" width="190" height="26" rx="5"/>
+  <text class="ok-t" x="127" y="226" text-anchor="middle">工艺线外延锗探测器</text>
+  <rect class="no" x="32" y="240" width="190" height="26" rx="5"/>
+  <text class="no-t" x="127" y="258" text-anchor="middle">需另行接入化合物激光</text>
+  <text class="muted" x="127" y="290" text-anchor="middle">复用 200 / 300 mm 硅晶圆</text>
+
+  <!-- 2: SiN -->
+  <rect class="card" x="256" y="14" width="226" height="290" rx="9"/>
+  <text class="title" x="369" y="40" text-anchor="middle">氮化硅（SiN）</text>
+  <text class="muted" x="369" y="60" text-anchor="middle">低传输损耗 · 宽透光窗</text>
+
+  <text class="muted" x="369" y="84" text-anchor="middle">氮化硅芯层 + 氧化硅包层</text>
+  <rect class="box" x="276" y="92" width="186" height="44" rx="3"/>
+  <rect class="sin" x="331" y="106" width="76" height="15" rx="2"/>
+  <rect class="sub" x="276" y="136" width="186" height="26" rx="2"/>
+  <text class="muted" x="369" y="153" text-anchor="middle">硅衬底</text>
+
+  <rect class="ok" x="274" y="176" width="190" height="26" rx="5"/>
+  <text class="ok-t" x="369" y="194" text-anchor="middle">超低损耗波导与延时线</text>
+  <rect class="no" x="274" y="208" width="190" height="26" rx="5"/>
+  <text class="no-t" x="369" y="226" text-anchor="middle">材料缺高速调制与探测</text>
+  <rect class="no" x="274" y="240" width="190" height="26" rx="5"/>
+  <text class="no-t" x="369" y="258" text-anchor="middle">需另行接入化合物激光</text>
+  <text class="muted" x="369" y="290" text-anchor="middle">常与硅光多层共集成</text>
+
+  <!-- 3: TFLN -->
+  <rect class="card" x="498" y="14" width="226" height="290" rx="9"/>
+  <text class="title" x="611" y="40" text-anchor="middle">薄膜铌酸锂（TFLN）</text>
+  <text class="muted" x="611" y="60" text-anchor="middle">泡克耳斯效应 · 高速调制</text>
+
+  <text class="muted" x="611" y="84" text-anchor="middle">铌酸锂脊波导 + 金属电极</text>
+  <rect class="box" x="518" y="114" width="186" height="22" rx="2"/>
+  <path class="ln" d="M542 114H680V106H634L626 92H596L588 106H542Z"/>
+  <rect class="elec" x="550" y="94" width="28" height="12" rx="2"/>
+  <rect class="elec" x="644" y="94" width="28" height="12" rx="2"/>
+  <rect class="sub" x="518" y="136" width="186" height="26" rx="2"/>
+  <text class="muted" x="611" y="153" text-anchor="middle">硅或石英衬底</text>
+
+  <rect class="ok" x="516" y="176" width="190" height="26" rx="5"/>
+  <text class="ok-t" x="611" y="194" text-anchor="middle">低损耗无源波导</text>
+  <rect class="ok" x="516" y="208" width="190" height="26" rx="5"/>
+  <text class="ok-t" x="611" y="226" text-anchor="middle">高速低损耗电光调制</text>
+  <rect class="no" x="516" y="240" width="190" height="26" rx="5"/>
+  <text class="no-t" x="611" y="258" text-anchor="middle">需另行接入激光与探测</text>
+  <text class="muted" x="611" y="290" text-anchor="middle">刻蚀难，晶圆与代工偏少</text>
+
+  <!-- 4: InP -->
+  <rect class="card" x="740" y="14" width="226" height="290" rx="9"/>
+  <text class="title" x="853" y="40" text-anchor="middle">磷化铟（InP）</text>
+  <text class="muted" x="853" y="60" text-anchor="middle">直接带隙 · 单片全功能</text>
+
+  <text class="muted" x="853" y="84" text-anchor="middle">InGaAsP 外延波导与有源层</text>
+  <rect class="inp-sub" x="760" y="92" width="186" height="44" rx="3"/>
+  <rect class="inp" x="823" y="102" width="60" height="22" rx="2"/>
+  <rect class="sub" x="760" y="136" width="186" height="26" rx="2"/>
+  <text class="muted" x="853" y="153" text-anchor="middle">磷化铟衬底</text>
+
+  <rect class="ok" x="758" y="176" width="190" height="26" rx="5"/>
+  <text class="ok-t" x="853" y="194" text-anchor="middle">无源波导与合分波</text>
+  <rect class="ok" x="758" y="208" width="190" height="26" rx="5"/>
+  <text class="ok-t" x="853" y="226" text-anchor="middle">调制器 · 光放大器 · 探测</text>
+  <rect class="ok" x="758" y="240" width="190" height="26" rx="5"/>
+  <text class="ok-t" x="853" y="258" text-anchor="middle">同衬底外延集成激光器</text>
+  <text class="muted" x="853" y="290" text-anchor="middle">常见 2–4 英寸专用产线</text>
+</svg>

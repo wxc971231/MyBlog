@@ -1,0 +1,101 @@
+<svg viewBox="0 0 880 426" role="img" aria-label="半导体与光电产品按主要任务划分" xmlns="http://www.w3.org/2000/svg">
+  <title>半导体与光电产品按主要任务划分</title>
+  <desc>电信号与电能处理分为计算存储、模拟与混合信号处理、射频信号处理和电能转换。光信号分为发光、调控与传输、探测。物理量感知包括力与运动、声音和温度感知。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.panel{fill:#f5f8fc}
+.rule{fill:none;stroke:#c8d5e3;stroke-width:1.2}
+.line{fill:none;stroke:#60758d;stroke-width:1.6}
+.blue{fill:#1f5ca8;font-weight:650}
+.teal{fill:#116e65;font-weight:650}
+.gold{fill:#915915;font-weight:650}
+.b{fill:#e8f1fe;stroke:#6a95c9;stroke-width:1.5}
+.t{fill:#e3f3ef;stroke:#54958c;stroke-width:1.5}
+.g{fill:#fcf0d9;stroke:#bd914e;stroke-width:1.5}
+.bl{fill:none;stroke:#336dad;stroke-width:2}
+.tl{fill:none;stroke:#358279;stroke-width:2}
+.gl{fill:none;stroke:#ac7020;stroke-width:2}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .panel{fill:#223041}
+  .rule{stroke:#455a72}
+  .line{stroke:#aebbc9}
+  .blue{fill:#8bbcff}
+  .teal{fill:#7cd7c8}
+  .gold{fill:#edc27b}
+  .b{fill:#223b59;stroke:#8bbcff}
+  .t{fill:#1e3c3a;stroke:#7cd7c8}
+  .g{fill:#443622;stroke:#edc27b}
+  .bl{stroke:#8bbcff}
+  .tl{stroke:#7cd7c8}
+  .gl{stroke:#edc27b}
+}
+  </style>
+  <text x="122" y="26" text-anchor="middle" class="title">主要任务</text>
+  <text x="419" y="26" text-anchor="middle" class="title">功能方向</text>
+  <text x="732" y="26" text-anchor="middle" class="title">产品示例</text>
+  <rect class="b" x="13" y="90" width="215" height="52" rx="7"/>
+  <text x="120" y="122" text-anchor="middle" class="title">电信号与电能处理</text>
+  <path class="bl" d="M228 116H259 M259 59V173"/>
+  <path class="bl" d="M259 59H296"/>
+  <rect class="panel" x="296" y="43" width="246" height="32" rx="4"/>
+  <text x="419" y="65" text-anchor="middle" class="blue">计算与存储</text>
+  <path class="line" d="M554 59H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="65" text-anchor="middle">处理器、存储器</text>
+  <path class="bl" d="M259 97H296"/>
+  <rect class="panel" x="296" y="81" width="246" height="32" rx="4"/>
+  <text x="419" y="103" text-anchor="middle" class="blue">模拟与混合信号处理</text>
+  <path class="line" d="M554 97H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="103" text-anchor="middle">放大器、模数转换器</text>
+  <path class="bl" d="M259 135H296"/>
+  <rect class="panel" x="296" y="119" width="246" height="32" rx="4"/>
+  <text x="419" y="141" text-anchor="middle" class="blue">射频信号处理</text>
+  <path class="line" d="M554 135H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="141" text-anchor="middle">射频接收芯片</text>
+  <path class="bl" d="M259 173H296"/>
+  <rect class="panel" x="296" y="157" width="246" height="32" rx="4"/>
+  <text x="419" y="179" text-anchor="middle" class="blue">电能转换与控制</text>
+  <path class="line" d="M554 173H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="179" text-anchor="middle">功率晶体管</text>
+  <path class="rule" d="M12 192H865"/>
+  <rect class="t" x="13" y="223" width="215" height="52" rx="7"/>
+  <text x="120" y="255" text-anchor="middle" class="title">光信号产生与处理</text>
+  <path class="tl" d="M228 249H259 M259 211V287"/>
+  <path class="tl" d="M259 211H296"/>
+  <rect class="panel" x="296" y="195" width="246" height="32" rx="4"/>
+  <text x="419" y="217" text-anchor="middle" class="teal">发光</text>
+  <path class="line" d="M554 211H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="217" text-anchor="middle">半导体激光器</text>
+  <path class="tl" d="M259 249H296"/>
+  <rect class="panel" x="296" y="233" width="246" height="32" rx="4"/>
+  <text x="419" y="255" text-anchor="middle" class="teal">调控与传输</text>
+  <path class="line" d="M554 249H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="255" text-anchor="middle">调制器、波导</text>
+  <path class="tl" d="M259 287H296"/>
+  <rect class="panel" x="296" y="271" width="246" height="32" rx="4"/>
+  <text x="419" y="293" text-anchor="middle" class="teal">探测光</text>
+  <path class="line" d="M554 287H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="293" text-anchor="middle">光电二极管</text>
+  <path class="rule" d="M12 306H865"/>
+  <rect class="g" x="13" y="337" width="215" height="52" rx="7"/>
+  <text x="120" y="369" text-anchor="middle" class="title">物理量感知</text>
+  <path class="gl" d="M228 363H259 M259 325V401"/>
+  <path class="gl" d="M259 325H296"/>
+  <rect class="panel" x="296" y="309" width="246" height="32" rx="4"/>
+  <text x="419" y="331" text-anchor="middle" class="gold">力与运动感知</text>
+  <path class="line" d="M554 325H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="331" text-anchor="middle">压力传感器、加速度计</text>
+  <path class="gl" d="M259 363H296"/>
+  <rect class="panel" x="296" y="347" width="246" height="32" rx="4"/>
+  <text x="419" y="369" text-anchor="middle" class="gold">声音感知</text>
+  <path class="line" d="M554 363H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="369" text-anchor="middle">麦克风</text>
+  <path class="gl" d="M259 401H296"/>
+  <rect class="panel" x="296" y="385" width="246" height="32" rx="4"/>
+  <text x="419" y="407" text-anchor="middle" class="gold">温度感知</text>
+  <path class="line" d="M554 401H597m-7 -5 7 5 -7 5"/>
+  <text x="732" y="407" text-anchor="middle">温度传感器</text>
+</svg>

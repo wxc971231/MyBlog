@@ -1,0 +1,126 @@
+<svg viewBox="0 0 960 364" role="img" aria-label="高速光发射端的器件配套依赖关系与完整发射方案组成对比图" xmlns="http://www.w3.org/2000/svg">
+  <title>器件配套依赖与完整发射方案的组成关系</title>
+  <desc>上半部分展示磷化铟激光器和 CMOS 驱动芯片向硅光调制器提供连续光与电信号、经耦合器输出调制光的配套依赖关系；下半部分展示方案 A（InP EML 由 DFB 与 EAM 组成）和方案 B（硅光发射方案由 InP 激光器与硅光调制器组成）在完整方案层级的条件比较。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.pane{fill:#fafcff;stroke:#cdd8e5;stroke-width:1.1}
+.ent{fill:#eaf1fb;stroke:#2d6ab8;stroke-width:1.4}
+.cat{fill:#e4f2ef;stroke:#187a6e;stroke-width:1.2}
+.rule{fill:#fdf4e3;stroke:#b57a1e;stroke-width:1.3}
+.edge{fill:none;stroke:#5c718a;stroke-width:1.5}
+.edge-dash{fill:none;stroke:#9a6518;stroke-width:1.5;stroke-dasharray:5 3}
+.ah{fill:#5c718a}
+.ah-warn{fill:#9a6518}
+.h{font-size:14px;font-weight:700;fill:#1f5ca8}
+.h-t{font-size:14px;font-weight:700;fill:#0e6b60}
+.bold{font-weight:700}
+.rel{font-size:11.5px;fill:#4d6076}
+.warn{font-size:12px;font-weight:700;fill:#965d14}
+.muted{font-size:12px;fill:#526174}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .pane{fill:#17202b;stroke:#3b4d63}
+  .ent{fill:#1e334d;stroke:#8bbcff}
+  .cat{fill:#1b3634;stroke:#6cc7b9}
+  .rule{fill:#382b18;stroke:#dfae65}
+  .edge{stroke:#93a7be}
+  .edge-dash{stroke:#dfae65}
+  .ah{fill:#93a7be}
+  .ah-warn{fill:#dfae65}
+  .h{fill:#8bbcff}
+  .h-t{fill:#7cd7c8}
+  .rel{fill:#aebecd}
+  .warn{fill:#edc27b}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Top pane: Component dependency -->
+  <rect class="pane" x="14" y="14" width="932" height="134" rx="9"/>
+  <text class="h" x="32" y="38">1. 器件之间的配套依赖（单颗硅光调制芯片不具备发光功能）</text>
+
+  <rect class="ent" x="32" y="52" width="184" height="36" rx="7"/>
+  <text class="bold" x="124" y="75" text-anchor="middle">磷化铟连续波激光器</text>
+
+  <rect class="ent" x="32" y="98" width="184" height="36" rx="7"/>
+  <text class="bold" x="124" y="121" text-anchor="middle">CMOS 驱动电芯片</text>
+
+  <line class="edge" x1="216" y1="70" x2="342" y2="70"/>
+  <polygon class="ah" points="341,66 350,70 341,74"/>
+  <text class="rel" x="281" y="64" text-anchor="middle">提供连续光</text>
+
+  <line class="edge" x1="216" y1="116" x2="342" y2="116"/>
+  <polygon class="ah" points="341,112 350,116 341,120"/>
+  <text class="rel" x="281" y="110" text-anchor="middle">提供高速电信号</text>
+
+  <rect class="ent" x="350" y="64" width="214" height="60" rx="8"/>
+  <text class="bold" x="457" y="88" text-anchor="middle">硅光调制芯片（SOI）</text>
+  <text class="muted" x="457" y="109" text-anchor="middle">承担功能：高速光调制</text>
+
+  <line class="edge" x1="564" y1="94" x2="690" y2="94"/>
+  <polygon class="ah" points="689,90 698,94 689,98"/>
+  <text class="rel" x="629" y="88" text-anchor="middle">输出调制光</text>
+
+  <rect class="cat" x="698" y="68" width="224" height="52" rx="7"/>
+  <text class="bold" x="810" y="90" text-anchor="middle">片上耦合器 → 外部光纤</text>
+  <text class="muted" x="810" y="110" text-anchor="middle">进入光纤通信链路</text>
+
+  <!-- Bottom pane: System-level composition & conditional comparison -->
+  <rect class="pane" x="14" y="162" width="932" height="158" rx="9"/>
+  <text class="h-t" x="32" y="186">2. 完整发射方案的组成与条件比较（需按功能完整度对比）</text>
+
+  <!-- Plan A -->
+  <rect class="ent" x="32" y="200" width="320" height="36" rx="7"/>
+  <text class="bold" x="192" y="223" text-anchor="middle">方案 A：磷化铟 EML 单芯片发射</text>
+  <line class="edge" x1="108" y1="236" x2="108" y2="253"/>
+  <polygon class="ah" points="104,252 108,260 112,252"/>
+  <line class="edge" x1="276" y1="236" x2="276" y2="253"/>
+  <polygon class="ah" points="272,252 276,260 280,252"/>
+  <text class="rel" x="84" y="252" text-anchor="middle">包含</text>
+  <text class="rel" x="252" y="252" text-anchor="middle">包含</text>
+  <rect class="cat" x="32" y="260" width="152" height="44" rx="6"/>
+  <text class="bold" x="108" y="279" text-anchor="middle">DFB 激光段</text>
+  <text class="muted" x="108" y="297" text-anchor="middle">功能：发光</text>
+  <rect class="cat" x="200" y="260" width="152" height="44" rx="6"/>
+  <text class="bold" x="276" y="279" text-anchor="middle">EAM 调制段</text>
+  <text class="muted" x="276" y="297" text-anchor="middle">功能：调制</text>
+
+  <!-- Middle conditional comparison (aligned vertically at y=218) -->
+  <rect class="rule" x="378" y="198" width="184" height="44" rx="6"/>
+  <text class="warn" x="470" y="217" text-anchor="middle">[条件比较] 方案级替代</text>
+  <text class="muted" x="470" y="235" text-anchor="middle">同波段/接口/速率下</text>
+  <line class="edge-dash" x1="360" y1="218" x2="378" y2="218"/>
+  <polygon class="ah-warn" points="361,214 352,218 361,222"/>
+  <line class="edge-dash" x1="562" y1="218" x2="580" y2="218"/>
+  <polygon class="ah-warn" points="579,214 588,218 579,222"/>
+
+  <!-- Plan B -->
+  <rect class="ent" x="588" y="200" width="340" height="36" rx="7"/>
+  <text class="bold" x="758" y="223" text-anchor="middle">方案 B：外置 / 异质硅光发射方案</text>
+  <line class="edge" x1="668" y1="236" x2="668" y2="253"/>
+  <polygon class="ah" points="664,252 668,260 672,252"/>
+  <line class="edge" x1="848" y1="236" x2="848" y2="253"/>
+  <polygon class="ah" points="844,252 848,260 852,252"/>
+  <text class="rel" x="644" y="252" text-anchor="middle">依赖</text>
+  <text class="rel" x="824" y="252" text-anchor="middle">包含</text>
+  <rect class="cat" x="588" y="260" width="160" height="44" rx="6"/>
+  <text class="bold" x="668" y="279" text-anchor="middle">InP 连续波激光器</text>
+  <text class="muted" x="668" y="297" text-anchor="middle">功能：发光</text>
+  <rect class="cat" x="768" y="260" width="160" height="44" rx="6"/>
+  <text class="bold" x="848" y="279" text-anchor="middle">硅光 / TFLN 调制器</text>
+  <text class="muted" x="848" y="297" text-anchor="middle">功能：调制</text>
+
+  <!-- Legend -->
+  <rect class="ent" x="14" y="334" width="16" height="14" rx="3"/>
+  <text class="muted" x="38" y="346">产品/方案实体</text>
+  <rect class="cat" x="148" y="334" width="16" height="14" rx="3"/>
+  <text class="muted" x="172" y="346">组成器件与功能</text>
+  <rect class="rule" x="288" y="334" width="16" height="14" rx="3"/>
+  <text class="muted" x="312" y="346">条件判断节点</text>
+  <line class="edge" x1="416" y1="341" x2="452" y2="341"/>
+  <text class="muted" x="460" y="346">组成或依赖事实</text>
+  <line class="edge-dash" x1="578" y1="341" x2="614" y2="341"/>
+  <text class="muted" x="622" y="346">按需求条件评估替代性</text>
+</svg>

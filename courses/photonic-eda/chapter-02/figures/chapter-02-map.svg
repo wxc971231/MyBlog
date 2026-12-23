@@ -1,0 +1,199 @@
+<svg viewBox="0 0 1080 695" role="img" aria-label="第 02 章光电技术体系及分类思维导图，自左向右展开六个一级标题、十七个二级标题及各小节概括" xmlns="http://www.w3.org/2000/svg">
+  <title>第 02 章：光电技术体系及分类</title>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.root,.blue{fill:#eaf1fb;stroke:#1f5ca8;stroke-width:1.5}
+.teal{fill:#e4f2ef;stroke:#0b7469;stroke-width:1.5}
+.amber{fill:#f8edd9;stroke:#97611c;stroke-width:1.5}
+.sub-blue{fill:#f4f8fe;stroke:#6e9bce;stroke-width:1}
+.sub-teal{fill:#f1f8f6;stroke:#57a095;stroke-width:1}
+.sub-amber{fill:#fdf8f0;stroke:#b68d54;stroke-width:1}
+.summary-card{fill:#f6f8fb;stroke:#b7c2d0;stroke-width:1}
+.connector{stroke:#8393a8;stroke-width:1.35;fill:none}
+.kicker{fill:#526174;font-size:12px;font-weight:650}
+.root-title{font-size:15.5px;font-weight:700}
+.heading{font-size:13.5px;font-weight:700}
+.item{font-size:13px;font-weight:650}
+.summary{font-size:13px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .root,.blue{fill:#22364f;stroke:#8bbcff}
+  .teal{fill:#1e3c3a;stroke:#7cd7c8}
+  .amber{fill:#3e3320;stroke:#edc27b}
+  .sub-blue{fill:#1a2a40;stroke:#759ed1}
+  .sub-teal{fill:#192f2e;stroke:#66a99f}
+  .sub-amber{fill:#332a21;stroke:#c19a67}
+  .summary-card{fill:#1a2431;stroke:#66778c}
+  .connector{stroke:#aebbc9}
+  .kicker{fill:#a4b4c6}
+}
+  </style>
+
+  <path class="connector" d="M188 347H206 M206 72V654"/>
+  <rect class="root" x="14" y="312" width="174" height="70" rx="10"/>
+  <text class="kicker" x="101" y="338" text-anchor="middle">第 02 章</text>
+  <text class="root-title" x="101" y="365" text-anchor="middle">光电技术体系及分类</text>
+
+  <!-- Section 1 (3 items: y=36, 72, 108) -->
+  <g>
+    <path class="connector" d="M206 72H220 M436 72H450 M450 36V108 M450 36H464 M450 72H464 M450 108H464"/>
+    <rect class="blue" x="220" y="54" width="216" height="36" rx="7"/>
+    <text class="heading" x="328" y="77" text-anchor="middle">1. 光电技术的分类</text>
+    <g>
+      <path class="connector" d="M730 36H750"/>
+      <rect class="sub-blue" x="464" y="21" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="41">1.1 光电技术全景</text>
+      <rect class="summary-card" x="750" y="21" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="41">按波段、功能、原理、材料和平台梳理技术。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 72H750"/>
+      <rect class="sub-blue" x="464" y="57" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="77">1.2 光谱波段</text>
+      <rect class="summary-card" x="750" y="57" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="77">波段变化会影响光源、窗口与探测材料选择。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 108H750"/>
+      <rect class="sub-blue" x="464" y="93" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="113">1.3 光电功能与技术平台</text>
+      <rect class="summary-card" x="750" y="93" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="113">把光学功能落到对应器件、材料和制造平台。</text>
+    </g>
+  </g>
+
+  <!-- Section 2 (3 items: y=156, 192, 228) -->
+  <g>
+    <path class="connector" d="M206 192H220 M436 192H450 M450 156V228 M450 156H464 M450 192H464 M450 228H464"/>
+    <rect class="blue" x="220" y="174" width="216" height="36" rx="7"/>
+    <text class="heading" x="328" y="197" text-anchor="middle">2. 光子集成技术</text>
+    <g>
+      <path class="connector" d="M730 156H750"/>
+      <rect class="sub-blue" x="464" y="141" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="161">2.1 光子集成电路</text>
+      <rect class="summary-card" x="750" y="141" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="161">把多种光器件按晶圆工艺集成到同一芯片。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 192H750"/>
+      <rect class="sub-blue" x="464" y="177" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="197">2.2 常见的光子集成平台</text>
+      <rect class="summary-card" x="750" y="177" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="197">对比硅光、氮化硅、薄膜铌酸锂与磷化铟。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 228H750"/>
+      <rect class="sub-blue" x="464" y="213" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="233">2.3 光源与光子芯片的集成</text>
+      <rect class="summary-card" x="750" y="213" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="233">外置耦合、混合贴装和异质键合各有取舍。</text>
+    </g>
+  </g>
+
+  <!-- Section 3 (3 items: y=276, 312, 348) -->
+  <g>
+    <path class="connector" d="M206 312H220 M436 312H450 M450 276V348 M450 276H464 M450 312H464 M450 348H464"/>
+    <rect class="teal" x="220" y="294" width="216" height="36" rx="7"/>
+    <text class="heading" x="328" y="317" text-anchor="middle">3. 半导体激光技术</text>
+    <g>
+      <path class="connector" d="M730 276H750"/>
+      <rect class="sub-teal" x="464" y="261" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="281">3.1 面发射与边发射</text>
+      <rect class="summary-card" x="750" y="261" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="281">出光方向影响阵列形态、功率与测试阶段。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 312H750"/>
+      <rect class="sub-teal" x="464" y="297" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="317">3.2 激光器的选波与调制</text>
+      <rect class="summary-card" x="750" y="297" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="317">拆清腔型反馈与调制方式，看懂 EML 构成。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 348H750"/>
+      <rect class="sub-teal" x="464" y="333" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="353">3.3 化合物半导体与发光波段</text>
+      <rect class="summary-card" x="750" y="333" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="353">氮化镓、砷化镓和磷化铟覆盖不同发光波段。</text>
+    </g>
+  </g>
+
+  <!-- Section 4 (4 items: y=396, 432, 468, 504) -->
+  <g>
+    <path class="connector" d="M206 450H220 M436 450H450 M450 396V504 M450 396H464 M450 432H464 M450 468H464 M450 504H464"/>
+    <rect class="teal" x="220" y="432" width="216" height="36" rx="7"/>
+    <text class="heading" x="328" y="455" text-anchor="middle">4. 红外与微光探测技术</text>
+    <g>
+      <path class="connector" d="M730 396H750"/>
+      <rect class="sub-teal" x="464" y="381" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="401">4.1 成像与测距中的光从哪里来</text>
+      <rect class="summary-card" x="750" y="381" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="401">先分清环境反射、主动回波与目标热辐射。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 432H750"/>
+      <rect class="sub-teal" x="464" y="417" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="437">4.2 红外探测器</text>
+      <rect class="summary-card" x="750" y="417" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="437">比较光子型与热探测型的工作过程和温控。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 468H750"/>
+      <rect class="sub-teal" x="464" y="453" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="473">4.3 微光成像</text>
+      <rect class="summary-card" x="750" y="453" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="473">低照度 CIS 与像增强器依赖微弱反射光。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 504H750"/>
+      <rect class="sub-teal" x="464" y="489" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="509">4.4 弱光探测与单光子计数</text>
+      <rect class="summary-card" x="750" y="489" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="509">APD 线性放大电流，SPAD 对单光子脉冲计时。</text>
+    </g>
+  </g>
+
+  <!-- Section 5 (2 items: y=552, 588) -->
+  <g>
+    <path class="connector" d="M206 570H220 M436 570H450 M450 552V588 M450 552H464 M450 588H464"/>
+    <rect class="amber" x="220" y="552" width="216" height="36" rx="7"/>
+    <text class="heading" x="328" y="575" text-anchor="middle">5. 技术组合与产业成熟度</text>
+    <g>
+      <path class="connector" d="M730 552H750"/>
+      <rect class="sub-amber" x="464" y="537" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="557">5.1 一件产品需要哪些光电技术</text>
+      <rect class="summary-card" x="750" y="537" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="557">在光模块、雷达与热像仪中看清多技术组合。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 588H750"/>
+      <rect class="sub-amber" x="464" y="573" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="593">5.2 实验室演示、工程试产与规模量产</text>
+      <rect class="summary-card" x="750" y="573" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="593">依据公开交付证据判断一项技术的成熟度。</text>
+    </g>
+  </g>
+
+  <!-- Section 6 (2 items: y=636, 672 -> center 654, let's adjust main spine to 654) -->
+  <g>
+    <path class="connector" d="M206 654H220 M436 654H450 M450 636V672 M450 636H464 M450 672H464"/>
+    <rect class="amber" x="220" y="636" width="216" height="36" rx="7"/>
+    <text class="heading" x="328" y="659" text-anchor="middle">6. 光电技术选型与资料核查</text>
+    <g>
+      <path class="connector" d="M730 636H750"/>
+      <rect class="sub-amber" x="464" y="621" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="641">6.1 光电产品选型知识库</text>
+      <rect class="summary-card" x="750" y="621" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="641">汇总完整领域本体并检验综合选型推理。</text>
+    </g>
+    <g>
+      <path class="connector" d="M730 672H750"/>
+      <rect class="sub-amber" x="464" y="657" width="266" height="30" rx="6"/>
+      <text class="item" x="478" y="677">6.2 技术选型前需要确认的问题</text>
+      <rect class="summary-card" x="750" y="657" width="316" height="30" rx="6"/>
+      <text class="summary" x="764" y="677">用五个问题把技术调研和资料核查落到实处。</text>
+    </g>
+  </g>
+</svg>

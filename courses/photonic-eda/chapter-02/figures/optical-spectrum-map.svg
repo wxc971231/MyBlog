@@ -1,0 +1,100 @@
+<svg viewBox="0 0 980 286" role="img" aria-label="光电工程常用光谱波段分布图，展示紫外到长波红外的波长区间、硅吸收边界、光纤窗口与普通玻璃透光边界" xmlns="http://www.w3.org/2000/svg">
+  <title>光电工程常用光谱波段与介质透光边界</title>
+  <desc>从左到右标出紫外、可见光、近红外、短波红外、中波红外和长波红外的工程常用波长范围，下方标明硅的带间吸收边界、石英光纤通信窗口及普通硅酸盐玻璃的透光截止范围。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.uv{fill:#ece8fb;stroke:#7865bd;stroke-width:1.3}
+.vis{fill:#e6f4ea;stroke:#388e5a;stroke-width:1.3}
+.nir{fill:#eaf1fb;stroke:#3c74ba;stroke-width:1.3}
+.swir{fill:#e4f2ef;stroke:#1f7a6e;stroke-width:1.3}
+.mwir{fill:#f8edd9;stroke:#b37a27;stroke-width:1.3}
+.lwir{fill:#fbe8e5;stroke:#c45c50;stroke-width:1.3}
+.bar-ok{fill:#eaf1fb;stroke:#5d8ec7;stroke-width:1.1}
+.bar-teal{fill:#e4f2ef;stroke:#3b9487;stroke-width:1.1}
+.bar-warn{fill:#fbe8e5;stroke:#cc7368;stroke-width:1.1}
+.cut-blue{stroke:#1f5ca8;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.cut-red{stroke:#b93b32;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.bold{font-weight:700;font-size:13.5px}
+.lbl{font-weight:700;fill:#3b4c60}
+.small{font-size:12px;fill:#4e5f73}
+.info{fill:#1f5ca8;font-size:12.5px;font-weight:700}
+.warn{fill:#b0352c;font-size:12.5px;font-weight:700}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .uv{fill:#2b2542;stroke:#a89ae6}
+  .vis{fill:#1d3528;stroke:#74c992}
+  .nir{fill:#1f344d;stroke:#7eaef0}
+  .swir{fill:#1c3634;stroke:#6cc7b9}
+  .mwir{fill:#382d1d;stroke:#dfae65}
+  .lwir{fill:#3a2220;stroke:#eb8f85}
+  .bar-ok{fill:#1d314a;stroke:#7eaef0}
+  .bar-teal{fill:#1a3634;stroke:#6cc7b9}
+  .bar-warn{fill:#3a2321;stroke:#eb8f85}
+  .cut-blue{stroke:#8bbcff}
+  .cut-red{stroke:#f08d85}
+  .lbl{fill:#c7d4e4}
+  .small{fill:#a4b4c6}
+  .info{fill:#8bbcff}
+  .warn{fill:#f39c94}
+}
+  </style>
+
+  <!-- Row 1: Spectral bands -->
+  <text class="lbl" x="16" y="48">常用波段</text>
+  <rect class="uv" x="96" y="16" width="124" height="52" rx="6"/>
+  <text class="bold" x="158" y="39" text-anchor="middle">紫外（UV）</text>
+  <text class="small" x="158" y="58" text-anchor="middle">0.1–0.38 μm</text>
+
+  <rect class="vis" x="228" y="16" width="134" height="52" rx="6"/>
+  <text class="bold" x="295" y="39" text-anchor="middle">可见光（VIS）</text>
+  <text class="small" x="295" y="58" text-anchor="middle">0.38–0.78 μm</text>
+
+  <rect class="nir" x="370" y="16" width="138" height="52" rx="6"/>
+  <text class="bold" x="439" y="39" text-anchor="middle">近红外（NIR）</text>
+  <text class="small" x="439" y="58" text-anchor="middle">0.78–1.1 μm</text>
+
+  <rect class="swir" x="516" y="16" width="154" height="52" rx="6"/>
+  <text class="bold" x="593" y="39" text-anchor="middle">短波红外 SWIR</text>
+  <text class="small" x="593" y="58" text-anchor="middle">1.1–3 μm</text>
+
+  <rect class="mwir" x="678" y="16" width="144" height="52" rx="6"/>
+  <text class="bold" x="750" y="39" text-anchor="middle">中波红外 MWIR</text>
+  <text class="small" x="750" y="58" text-anchor="middle">3–5 μm</text>
+
+  <rect class="lwir" x="830" y="16" width="144" height="52" rx="6"/>
+  <text class="bold" x="902" y="39" text-anchor="middle">长波红外 LWIR</text>
+  <text class="small" x="902" y="58" text-anchor="middle">8–14 μm</text>
+
+  <!-- Vertical cut lines -->
+  <path class="cut-blue" d="M512 68V250"/>
+  <path class="cut-red" d="M674 68V250"/>
+
+  <!-- Row 2: Silicon absorption -->
+  <text class="lbl" x="16" y="110">硅的响应</text>
+  <rect class="bar-ok" x="96" y="88" width="412" height="36" rx="5"/>
+  <text x="302" y="111" text-anchor="middle">普通硅光电二极管可带间吸收（适合硅探测与成像）</text>
+  <rect class="bar-teal" x="516" y="88" width="154" height="36" rx="5"/>
+  <text x="593" y="111" text-anchor="middle">晶体硅透光（波导）</text>
+  <rect class="bar-warn" x="678" y="88" width="296" height="36" rx="5"/>
+  <text x="826" y="111" text-anchor="middle">需窄禁带材料或热探测方案</text>
+
+  <!-- Row 3: Optical media / windows -->
+  <text class="lbl" x="16" y="162">玻璃与光纤</text>
+  <rect class="bar-ok" x="96" y="140" width="574" height="36" rx="5"/>
+  <text x="383" y="163" text-anchor="middle">普通硅酸盐玻璃可透光（1.31 / 1.55 μm 为石英光纤低损耗通信窗口）</text>
+  <rect class="bar-warn" x="678" y="140" width="296" height="36" rx="5"/>
+  <text x="826" y="163" text-anchor="middle">普通玻璃阻挡，镜头需换锗或硫系材料</text>
+
+  <!-- Row 4: Signal nature -->
+  <text class="lbl" x="16" y="214">主要信号</text>
+  <rect class="bar-teal" x="96" y="192" width="574" height="36" rx="5"/>
+  <text x="383" y="215" text-anchor="middle">环境反射光、通信激光或主动测距回波为主</text>
+  <rect class="bar-warn" x="678" y="192" width="296" height="36" rx="5"/>
+  <text x="826" y="215" text-anchor="middle">目标自身热辐射为主（高温及常温物体）</text>
+
+  <!-- Bottom callouts -->
+  <text class="info" x="504" y="268" text-anchor="end">约 1.1 μm：硅室温带间吸收边 ↑</text>
+  <text class="warn" x="682" y="268" text-anchor="start">↑ 约 2.5–3 μm：普通玻璃透光截止</text>
+</svg>

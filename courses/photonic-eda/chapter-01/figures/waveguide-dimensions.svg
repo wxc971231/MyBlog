@@ -1,0 +1,32 @@
+<svg viewBox="0 0 880 280" role="img" aria-label="硅波导的横截面与实际尺寸" xmlns="http://www.w3.org/2000/svg">
+  <title>硅波导的横截面与实际尺寸</title>
+  <desc>从波导端面看，二氧化硅包层包围着矩形硅芯层。示例的宽度与厚度按比例绘制。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.line{fill:none;stroke:#60758d;stroke-width:1.6}
+.blue{fill:#1f5ca8;font-weight:650}
+.teal{fill:#116e65;font-weight:650}
+.b{fill:#e8f1fe;stroke:#6a95c9;stroke-width:1.5}
+.t{fill:#e3f3ef;stroke:#54958c;stroke-width:1.5}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .line{stroke:#aebbc9}
+  .blue{fill:#8bbcff}
+  .teal{fill:#7cd7c8}
+  .b{fill:#223b59;stroke:#8bbcff}
+  .t{fill:#1e3c3a;stroke:#7cd7c8}
+}
+  </style>
+  <rect class="b" x="20" y="14" width="840" height="252" rx="6"/>
+  <rect class="t" x="266" y="91" width="270" height="132"/>
+  <text x="401" y="149" text-anchor="middle" class="title">硅芯层</text>
+  <text x="401" y="179" text-anchor="middle" class="teal">折射率较高</text>
+  <text x="139" y="148" text-anchor="middle" class="title">二氧化硅包层</text>
+  <text x="139" y="178" text-anchor="middle" class="blue">折射率较低</text>
+  <path class="line" d="M266 52V84 M536 52V84 M266 62H536 M277 57L266 62L277 67 M525 57L536 62L525 67 M543 91H589 M543 223H589 M579 91V223 M574 102L579 91L584 102 M574 212L579 223L584 212"/>
+  <text x="401" y="47" text-anchor="middle" class="title">宽 450 nm</text>
+  <text x="657" y="163" text-anchor="middle" class="title">厚 220 nm</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg viewBox="0 0 880 426" role="img" aria-label="移相器从半导体工艺和器件仿真，到光电联合仿真的数据流" xmlns="http://www.w3.org/2000/svg">
+  <title>硅基移相器的模型从哪里来，怎样用</title>
+  <desc>平台方根据工艺与器件仿真、光学仿真和样片实测建立紧凑模型。设计团队从 PDK 取用模型，接入驱动电路和光路，对比电压摆幅、消光比、带宽与损耗。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:16px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.panel{fill:#f4f7fb}
+.blue{fill:#e8f1fc;stroke:#6194cf;stroke-width:1.4}
+.teal{fill:#e4f4ef;stroke:#389187;stroke-width:1.4}
+.amber{fill:#fcf0de;stroke:#b57b30;stroke-width:1.4}
+.flow{fill:none;stroke:#526b85;stroke-width:2}
+.wire{fill:none;stroke:#2667ad;stroke-width:2.6}
+.guide{fill:none;stroke:#19786b;stroke-width:4.5}
+.electrode{fill:#7ca3cf}
+.title{font-size:18px;font-weight:700}
+.build{fill:#1e5b9a;font-size:18px;font-weight:700}
+.use{fill:#0b6b61;font-size:18px;font-weight:700}
+.sub{fill:#41576b;font-size:15px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .panel{fill:#1a2431}
+  .blue{fill:#22364f;stroke:#8bbcff}
+  .teal{fill:#1e3c3a;stroke:#7cd7c8}
+  .amber{fill:#3e3320;stroke:#edc27b}
+  .flow{stroke:#aebbc9}
+  .wire{stroke:#8bbcff}
+  .guide{stroke:#7cd7c8}
+  .electrode,.build{fill:#8bbcff}
+  .use{fill:#7cd7c8}
+  .sub{fill:#b8cadb}
+}
+  </style>
+  <rect x="6" y="5" width="868" height="142" rx="8" class="panel"/>
+  <text x="24" y="32" class="build">平台团队 · 建立移相器模型</text>
+  <g text-anchor="middle">
+    <rect x="24" y="48" width="242" height="82" rx="6" class="blue"/>
+    <text x="145" y="73" class="title">工艺 TCAD</text>
+    <text x="145" y="97">输入加工条件</text>
+    <text x="145" y="119" class="sub">得到结构与掺杂分布</text>
+    <path d="M266 89H317 M310 82L317 89L310 96" class="flow"/>
+    <rect x="319" y="48" width="242" height="82" rx="6" class="blue"/>
+    <text x="440" y="73" class="title">器件 TCAD</text>
+    <text x="440" y="97">给移相器施加不同电压</text>
+    <text x="440" y="119" class="sub">得到可移动电荷的分布</text>
+    <path d="M561 89H612 M605 82L612 89L605 96" class="flow"/>
+    <rect x="614" y="48" width="242" height="82" rx="6" class="blue"/>
+    <text x="735" y="73" class="title">光学仿真</text>
+    <text x="735" y="97">计算光在波导中怎样传播</text>
+    <text x="735" y="119" class="sub">得到相位变化与损耗</text>
+    <path d="M735 130V166 M728 159L735 166L742 159" class="flow"/>
+    <path d="M440 130V166 M433 159L440 166L447 159" class="flow"/>
+    <text x="522" y="154" class="sub">电学特性</text>
+    <rect x="24" y="168" width="242" height="48" rx="6" class="amber"/>
+    <text x="145" y="198" class="title">样片实测</text>
+    <path d="M266 192H317 M310 185L317 192L310 199" class="flow"/>
+    <rect x="319" y="168" width="537" height="48" rx="6" class="amber"/>
+    <text x="588" y="198" class="title">校准紧凑模型，随 PDK 交付</text>
+  </g>
+  <rect x="6" y="237" width="868" height="182" rx="8" class="panel"/>
+  <text x="24" y="264" class="use">设计团队 · 光电联合仿真</text>
+  <path d="M440 216V273 M433 266L440 273L447 266" class="flow"/>
+  <text x="454" y="255" class="sub">调用模型</text>
+  <g text-anchor="middle">
+    <rect x="24" y="280" width="203" height="52" rx="6" class="blue"/>
+    <text x="126" y="302" class="title">驱动电路</text>
+    <text x="126" y="323" class="sub">提供电信号</text>
+    <rect x="24" y="346" width="203" height="52" rx="6" class="teal"/>
+    <text x="126" y="368" class="title">激光器</text>
+    <text x="126" y="389" class="sub">提供连续光</text>
+    <rect x="319" y="275" width="242" height="123" rx="6" class="teal"/>
+    <text x="440" y="303" class="title">调制器</text>
+    <text x="440" y="327" class="sub">比较不同移相器长度</text>
+    <path d="M227 306H293V338H440V345 M434 339L440 345L446 339" class="wire"/>
+    <path d="M227 372H359Q369 372 377 364L385 357H495L503 364Q511 372 521 372H607 M359 372Q369 372 377 379L385 386H495L503 379Q511 372 521 372 M597 364L607 372L597 380" class="guide"/>
+    <rect x="390" y="347" width="100" height="5" class="electrode"/>
+    <rect x="390" y="362" width="100" height="5" class="electrode"/>
+    <rect x="614" y="280" width="242" height="118" rx="6" class="teal"/>
+    <text x="735" y="306" class="title">比较输出光信号</text>
+    <text x="735" y="332">明暗能区分吗？</text>
+    <text x="735" y="356">跟得上信号变化吗？</text>
+    <text x="735" y="380">通过时损失多少光？</text>
+  </g>
+</svg>

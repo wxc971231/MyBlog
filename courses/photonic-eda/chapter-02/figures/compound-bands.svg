@@ -1,0 +1,67 @@
+<svg viewBox="0 0 960 326" role="img" aria-label="氮化镓、砷化镓与磷化铟三类化合物半导体体系常用的发光波段与应用，以及光纤与固体激光器的系统边界" xmlns="http://www.w3.org/2000/svg">
+  <title>三类化合物半导体常用的发光波段与应用</title>
+  <desc>按波长轴标出氮化镓系、砷化镓系和磷化铟系最常用的发光波段与代表器件，底部说明半导体激光器如何为光纤和固体激光器提供泵浦光。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13.5px}
+.axis{stroke:#465970;stroke-width:1.6;fill:none}
+.tick{stroke:#687b92;stroke-width:1.3}
+.gan{fill:#e7e4fb;stroke:#6b5bc2;stroke-width:1.4}
+.gaas{fill:#eaf1fb;stroke:#2d6ab8;stroke-width:1.4}
+.inp{fill:#e4f2ef;stroke:#187a6e;stroke-width:1.4}
+.note-box{fill:#fdf8ef;stroke:#b88233;stroke-width:1.3}
+.bold{font-weight:700}
+.gan-t{fill:#4e3fa3;font-weight:700}
+.gaas-t{fill:#1f5ca8;font-weight:700}
+.inp-t{fill:#0e6b60;font-weight:700}
+.muted{fill:#526174;font-size:12.5px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .axis{stroke:#9fb2c9}
+  .tick{stroke:#8fa3ba}
+  .gan{fill:#2b2646;stroke:#a89ae6}
+  .gaas{fill:#1e334d;stroke:#7eaef0}
+  .inp{fill:#1b3634;stroke:#6cc7b9}
+  .note-box{fill:#2e2518;stroke:#dfae65}
+  .gan-t{fill:#c2b7f5}
+  .gaas-t{fill:#8bbcff}
+  .inp-t{fill:#7cd7c8}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Wavelength ruler -->
+  <path class="axis" d="M174 48H934"/>
+  <path class="tick" d="M220 42V54 M380 42V54 M540 42V54 M710 42V54 M880 42V54"/>
+  <text class="muted" x="220" y="32" text-anchor="middle">0.3 μm UV</text>
+  <text class="muted" x="380" y="32" text-anchor="middle">0.55 μm 绿光</text>
+  <text class="muted" x="540" y="32" text-anchor="middle">0.9 μm NIR</text>
+  <text class="muted" x="710" y="32" text-anchor="middle">1.31 μm</text>
+  <text class="muted" x="880" y="32" text-anchor="middle">1.55–1.7 μm</text>
+
+  <!-- GaN -->
+  <text class="gan-t" x="20" y="90">氮化镓系（GaN）</text>
+  <text class="muted" x="20" y="110">紫外至蓝绿波段</text>
+  <rect class="gan" x="182" y="64" width="244" height="52" rx="7"/>
+  <text class="bold" x="304" y="86" text-anchor="middle">约 0.25–0.55 μm</text>
+  <text class="muted" x="304" y="106" text-anchor="middle">照明 / Micro-LED · 蓝紫激光</text>
+
+  <!-- GaAs -->
+  <text class="gaas-t" x="20" y="156">砷化镓系（GaAs）</text>
+  <text class="muted" x="20" y="176">红光至近红外</text>
+  <rect class="gaas" x="410" y="130" width="260" height="52" rx="7"/>
+  <text class="bold" x="540" y="152" text-anchor="middle">约 0.65–1.0 μm</text>
+  <text class="muted" x="540" y="172" text-anchor="middle">850 / 905 / 940 nm VCSEL · 泵浦源</text>
+
+  <!-- InP -->
+  <text class="inp-t" x="20" y="222">磷化铟系（InP）</text>
+  <text class="muted" x="20" y="242">光纤通信与 SWIR</text>
+  <rect class="inp" x="634" y="196" width="300" height="52" rx="7"/>
+  <text class="bold" x="784" y="218" text-anchor="middle">约 1.2–1.7 μm</text>
+  <text class="muted" x="784" y="238" text-anchor="middle">DFB / EML · InP PIC · SWIR 探测</text>
+
+  <!-- Boundary box -->
+  <rect class="note-box" x="18" y="264" width="924" height="50" rx="8"/>
+  <text x="34" y="294"><tspan class="bold">与光纤 / 固体激光器的关系：</tspan>工业高功率激光和部分 1550 nm 雷达常用半导体激光作泵浦源，驱动掺杂光纤或晶体发光。</text>
+</svg>

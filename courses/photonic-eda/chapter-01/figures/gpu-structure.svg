@@ -1,0 +1,85 @@
+<svg viewBox="0 0 760 330" role="img" aria-label="GPU 物理结构与 2.5D 先进封装边界示意：先进 CMOS 计算裸片、HBM 显存堆叠、硅中介层与大功率散热盖" xmlns="http://www.w3.org/2000/svg">
+  <title>GPU 物理结构与封装边界示意</title><style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
+.svg-small{font-size:12px;fill:#526174}
+.svg-ink-small{font-size:12px;fill:#172437}
+.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
+.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
+.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
+.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
+.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
+.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
+.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
+.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
+  .svg-small{fill:#a4b4c6}
+  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
+  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
+  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
+  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+}
+</style>
+  <!-- Top heat dissipation -->
+  <text x="246" y="19" text-anchor="middle" class="svg-title">热量由顶盖向外传递</text>
+  <path d="M126 54V28 m-5 6 5 -6 5 6 M246 54V28 m-5 6 5 -6 5 6 M366 54V28 m-5 6 5 -6 5 6" class="arrow"/>
+
+  <!-- Heat spreader -->
+  <rect x="24" y="60" width="444" height="24" rx="4" class="fill-gray line-gray"/>
+  <text x="246" y="76" text-anchor="middle" class="svg-ink-small">金属散热顶盖与导热界面</text>
+  <path d="M468 72H496" class="arrow"/>
+  <text x="504" y="76" class="svg-small">散热装置接触面</text>
+
+  <!-- GPU Die (CMOS platform boundary) -->
+  <rect x="24" y="92" width="290" height="100" rx="7" class="fill-panel line-blue dashed"/>
+  <text x="169" y="109" text-anchor="middle" class="svg-badge">GPU 计算裸片（CMOS 工艺）</text>
+  <rect x="36" y="117" width="266" height="31" rx="4" class="fill-blue line-blue"/>
+  <text x="169" y="137" text-anchor="middle" class="svg-ink-bold">多层金属连线</text>
+  <rect x="36" y="153" width="266" height="31" rx="4" class="fill-bg line-blue"/>
+  <text x="169" y="173" text-anchor="middle" class="svg-ink-small">晶体管组成计算核心与缓存</text>
+
+  <!-- HBM Stack -->
+  <rect x="328" y="92" width="140" height="100" rx="7" class="fill-panel line-blue"/>
+  <text x="398" y="109" text-anchor="middle" class="svg-ink-bold">HBM 高带宽显存</text>
+  <rect x="342" y="117" width="112" height="16" rx="3" class="fill-blue line-blue"/>
+  <rect x="342" y="137" width="112" height="16" rx="3" class="fill-blue line-blue"/>
+  <rect x="342" y="157" width="112" height="16" rx="3" class="fill-blue line-blue"/>
+  <text x="398" y="186" text-anchor="middle" class="svg-small">多层存储裸片堆叠</text>
+
+  <path d="M468 142H496" class="arrow"/>
+  <text x="504" y="136" class="svg-small">计算核心与缓存在同一裸片上</text>
+  <text x="504" y="154" class="svg-small">计算裸片和显存共同封装</text>
+
+  <!-- Micro-bumps -->
+  <g>
+    <circle cx="62" cy="200" r="4" class="fill-blue line-blue"/>
+    <circle cx="104" cy="200" r="4" class="fill-blue line-blue"/>
+    <circle cx="146" cy="200" r="4" class="fill-blue line-blue"/>
+    <circle cx="188" cy="200" r="4" class="fill-blue line-blue"/>
+    <circle cx="230" cy="200" r="4" class="fill-blue line-blue"/>
+    <circle cx="272" cy="200" r="4" class="fill-blue line-blue"/>
+    <circle cx="356" cy="200" r="4" class="fill-blue line-blue"/>
+    <circle cx="398" cy="200" r="4" class="fill-blue line-blue"/>
+    <circle cx="440" cy="200" r="4" class="fill-blue line-blue"/>
+  </g>
+
+  <!-- 2.5D Silicon Interposer -->
+  <rect x="24" y="208" width="444" height="32" rx="4" class="fill-blue line-blue"/>
+  <text x="246" y="228" text-anchor="middle" class="svg-ink-bold">硅中介层连接计算裸片与显存</text>
+  <path d="M468 224H496" class="arrow"/>
+  <text x="504" y="228" class="svg-small">密集的短连线</text>
+
+  <!-- Package Substrate -->
+  <rect x="24" y="248" width="444" height="30" rx="4" class="fill-gray line-gray"/>
+  <text x="246" y="267" text-anchor="middle" class="svg-ink-small">封装基板连接电源和信号线</text>
+  <path d="M468 263H496" class="arrow"/>
+  <text x="504" y="267" class="svg-small">连接电路板</text>
+
+  <!-- Bottom electrical I/O -->
+  <path d="M166 282V304 m-4 -5 4 5 4 -5 M246 282V304 m-4 -5 4 5 4 -5 M326 282V304 m-4 -5 4 5 4 -5" class="arrow-blue"/>
+  <text x="246" y="322" text-anchor="middle" class="svg-title">通过电路板供电和传输数据</text>
+</svg>

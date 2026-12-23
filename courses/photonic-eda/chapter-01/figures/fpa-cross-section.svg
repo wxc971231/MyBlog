@@ -1,0 +1,96 @@
+<svg viewBox="0 0 760 368" role="img" aria-label="混合型 HgCdTe 红外焦平面物理结构与跨平台边界示意：上方化合物红外产线与下方硅基 CMOS 产线通过微米级铟凸点倒装互连" xmlns="http://www.w3.org/2000/svg">
+  <title>混合型红外焦平面物理结构与跨平台边界示意</title><style>
+svg{background:#ffffff}
+text{fill:#172437;font-size:13.5px;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.svg-title{font-size:14.5px;font-weight:650;fill:#172437}
+.svg-small{font-size:12px;fill:#526174}
+.svg-ink-small{font-size:12px;fill:#172437}
+.svg-ink-bold{font-size:12px;font-weight:650;fill:#172437}
+.svg-badge{font-size:11.5px;font-weight:650;fill:#1f5ca8}
+.svg-badge-teal{font-size:11.5px;font-weight:650;fill:#0b7469}
+.svg-badge-amber{font-size:11.5px;font-weight:650;fill:#97611c}
+.fill-blue{fill:#eaf1fb}.fill-teal{fill:#e4f2ef}.fill-amber{fill:#f8edd9}.fill-gray{fill:#e9edf3}.fill-panel{fill:#f6f8fb}.fill-bg{fill:#ffffff}
+.line-blue{stroke:#1f5ca8;stroke-width:1.4}.line-teal{stroke:#0b7469;stroke-width:1.4}.line-amber{stroke:#97611c;stroke-width:1.4}.line-gray{stroke:#5e6d80;stroke-width:1.2}
+.solid-teal{fill:#0b7469}.solid-blue{fill:#1f5ca8}.solid-gray{fill:#5e6d80}.solid-amber{fill:#97611c}
+.arrow{stroke:#5e6d80;fill:none;stroke-width:1.6}.arrow-blue{stroke:#1f5ca8;fill:none;stroke-width:1.8}.arrow-teal{stroke:#0b7469;fill:none;stroke-width:1.8}.arrow-amber{stroke:#97611c;fill:none;stroke-width:1.8}
+.dashed{stroke-dasharray:5 4}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text,.svg-title,.svg-ink-small,.svg-ink-bold{fill:#e2eaf4}
+  .svg-small{fill:#a4b4c6}
+  .svg-badge{fill:#8bbcff}.svg-badge-teal{fill:#7cd7c8}.svg-badge-amber{fill:#edc27b}
+  .fill-blue{fill:#22364f}.fill-teal{fill:#1e3c3a}.fill-amber{fill:#3e3320}.fill-gray{fill:#2b3746}.fill-panel{fill:#1a2431}.fill-bg{fill:#131a23}
+  .line-blue,.arrow-blue{stroke:#8bbcff}.line-teal,.arrow-teal{stroke:#7cd7c8}.line-amber,.arrow-amber{stroke:#edc27b}.line-gray,.arrow{stroke:#aebbc9}
+  .solid-teal{fill:#7cd7c8}.solid-blue{fill:#8bbcff}.solid-gray{fill:#aebbc9}.solid-amber{fill:#edc27b}
+}
+</style>
+  <!-- Incoming IR radiation -->
+  <text x="246" y="19" text-anchor="middle" class="svg-title">红外辐射从杜瓦窗口进入</text>
+  <path d="M66 28V56 m-5 -6 5 6 5 -6 M156 28V56 m-5 -6 5 6 5 -6 M246 28V56 m-5 -6 5 6 5 -6 M336 28V56 m-5 -6 5 6 5 -6 M426 28V56 m-5 -6 5 6 5 -6" class="arrow-amber"/>
+
+  <!-- Platform boundary panels (drawn first so connectors sit cleanly on top) -->
+  <rect x="24" y="60" width="444" height="100" rx="7" class="fill-panel line-amber dashed"/>
+  <rect x="24" y="204" width="444" height="110" rx="7" class="fill-panel line-blue dashed"/>
+
+  <!-- Upper Platform: Compound IR Detector -->
+  <text x="246" y="77" text-anchor="middle" class="svg-badge-amber">上层裸片 · 红外探测阵列</text>
+  <rect x="36" y="84" width="420" height="22" rx="3" class="fill-gray line-gray"/>
+  <text x="246" y="99" text-anchor="middle" class="svg-ink-small">生长衬底（可减薄或去除）</text>
+  <rect x="36" y="108" width="420" height="44" rx="3" class="fill-amber line-amber"/>
+  <text x="246" y="125" text-anchor="middle" class="svg-ink-bold">碲镉汞红外吸收层（像元阵列）</text>
+
+  <path d="M468 95H496" class="arrow"/>
+  <text x="504" y="99" class="svg-small">化合物生长衬底</text>
+  <path d="M468 130H496" class="arrow"/>
+  <text x="504" y="134" class="svg-small">红外光子转为微弱光电流</text>
+
+  <!-- Indium bump bonding layer -->
+  <rect x="36" y="170" width="420" height="24" rx="4" class="fill-gray" opacity=".45"/>
+  <g>
+    <rect x="48" y="134" width="66" height="18" class="solid-amber" opacity=".55"/>
+    <path d="M81 152V172 M81 192V212" class="arrow"/>
+    <circle cx="81" cy="182" r="10" class="fill-amber line-amber"/>
+
+    <rect x="132" y="134" width="66" height="18" class="solid-amber" opacity=".55"/>
+    <path d="M165 152V172 M165 192V212" class="arrow"/>
+    <circle cx="165" cy="182" r="10" class="fill-amber line-amber"/>
+
+    <rect x="216" y="134" width="66" height="18" class="solid-amber" opacity=".55"/>
+    <path d="M249 152V172 M249 192V212" class="arrow"/>
+    <circle cx="249" cy="182" r="10" class="fill-amber line-amber"/>
+
+    <rect x="300" y="134" width="66" height="18" class="solid-amber" opacity=".55"/>
+    <path d="M333 152V172 M333 192V212" class="arrow"/>
+    <circle cx="333" cy="182" r="10" class="fill-amber line-amber"/>
+
+    <rect x="384" y="134" width="66" height="18" class="solid-amber" opacity=".55"/>
+    <path d="M417 152V172 M417 192V212" class="arrow"/>
+    <circle cx="417" cy="182" r="10" class="fill-amber line-amber"/>
+  </g>
+  <path d="M456 182H496" class="arrow"/>
+  <text x="504" y="178" class="svg-ink-bold">铟凸点连接上下两层</text>
+  <text x="504" y="195" class="svg-small">填充材料可缓解热应力</text>
+
+  <!-- Lower Platform: Silicon CMOS ROIC -->
+  <g>
+    <rect x="48" y="212" width="66" height="20" class="fill-blue line-blue"/>
+    <rect x="132" y="212" width="66" height="20" class="fill-blue line-blue"/>
+    <rect x="216" y="212" width="66" height="20" class="fill-blue line-blue"/>
+    <rect x="300" y="212" width="66" height="20" class="fill-blue line-blue"/>
+    <rect x="384" y="212" width="66" height="20" class="fill-blue line-blue"/>
+  </g>
+  <rect x="36" y="234" width="420" height="34" rx="3" class="fill-blue line-blue"/>
+  <text x="246" y="255" text-anchor="middle" class="svg-ink-bold">硅基读出集成电路（ROIC）</text>
+  <rect x="36" y="270" width="420" height="20" rx="3" class="fill-gray line-gray"/>
+  <text x="246" y="284" text-anchor="middle" class="svg-ink-small">硅衬底</text>
+  <text x="246" y="306" text-anchor="middle" class="svg-badge">下层裸片 · 硅读出电路</text>
+
+  <path d="M468 222H496 M468 251H496 M468 280H496" class="arrow"/>
+  <text x="504" y="226" class="svg-small">ROIC 像元积分读出单元</text>
+  <text x="504" y="255" class="svg-small">逐像元放大与信号读出</text>
+  <text x="504" y="284" class="svg-small">在杜瓦内低温工作</text>
+
+  <!-- Output -->
+  <path d="M246 314V340 m-5 -6 5 6 5 -6" class="arrow-blue"/>
+  <text x="246" y="358" text-anchor="middle" class="svg-title">输出电信号至后端红外成像处理系统</text>
+</svg>

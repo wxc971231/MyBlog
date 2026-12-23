@@ -1,0 +1,89 @@
+<svg viewBox="0 0 940 318" role="img" aria-label="光子型红外探测器与热探测型微测辐射热计的物理转换过程和芯片结构对比" xmlns="http://www.w3.org/2000/svg">
+  <title>光子型红外探测器与热探测器的工作过程</title>
+  <desc>左侧展示光子型红外焦平面通过红外光子直接激发载流子、经铟凸点接入硅读出电路，并常需低温制冷抑制热噪声；右侧展示微测辐射热计通过悬空微桥吸热升温改变电阻，由下方 CMOS 读出电路室温工作。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.panel-b{fill:#f4f8fe;stroke:#4b81c4;stroke-width:1.4}
+.panel-a{fill:#fdf8ef;stroke:#b37c29;stroke-width:1.4}
+.stage{fill:#ffffff;stroke:#bccad9;stroke-width:1.1}
+.t-b{fill:#1f5ca8;font-size:15.5px;font-weight:700}
+.t-a{fill:#945e16;font-size:15.5px;font-weight:700}
+.abs{fill:#dbe8fa;stroke:#3c74ba;stroke-width:1.2}
+.roic{fill:#d2dce7;stroke:#6f839b;stroke-width:1.2}
+.mem{fill:#f8dcad;stroke:#b3741c;stroke-width:1.2}
+.leg{fill:none;stroke:#945e16;stroke-width:2}
+.bump{fill:#7a8da4}
+.ray{fill:none;stroke:#c94a3d;stroke-width:2.2}
+.ah-r{fill:#c94a3d}
+.bold{font-weight:700}
+.muted{fill:#526174;font-size:12px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .panel-b{fill:#19283b;stroke:#7eaef0}
+  .panel-a{fill:#2e2518;stroke:#dfae65}
+  .stage{fill:#1e2937;stroke:#4c6078}
+  .t-b{fill:#8bbcff}
+  .t-a{fill:#edc27b}
+  .abs{fill:#233b59;stroke:#7eaef0}
+  .roic{fill:#314052;stroke:#7b8fa6}
+  .mem{fill:#523e1d;stroke:#dfae65}
+  .leg{stroke:#dfae65}
+  .bump{fill:#a4b4c6}
+  .ray{stroke:#f08d85}
+  .ah-r{fill:#f08d85}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Left: Photon detector -->
+  <rect class="panel-b" x="14" y="14" width="446" height="290" rx="10"/>
+  <text class="t-b" x="34" y="42">光子型红外探测器（直接光电转换）</text>
+
+  <rect class="stage" x="34" y="58" width="406" height="168" rx="7"/>
+  <line class="ray" x1="168" y1="68" x2="168" y2="93"/>
+  <polygon class="ah-r" points="163,91 168,101 173,91"/>
+  <line class="ray" x1="236" y1="68" x2="236" y2="93"/>
+  <polygon class="ah-r" points="231,91 236,101 241,91"/>
+  <text class="muted" x="336" y="88" text-anchor="middle">入射红外光子</text>
+
+  <rect class="abs" x="96" y="102" width="212" height="38" rx="4"/>
+  <text class="bold" x="202" y="126" text-anchor="middle">红外吸收层（激发载流子）</text>
+
+  <circle class="bump" cx="142" cy="148" r="8"/>
+  <circle class="bump" cx="202" cy="148" r="8"/>
+  <circle class="bump" cx="262" cy="148" r="8"/>
+  <text class="muted" x="352" y="152" text-anchor="middle">铟凸点互连</text>
+
+  <rect class="roic" x="96" y="156" width="212" height="34" rx="4"/>
+  <text x="202" y="178" text-anchor="middle">硅读出集成电路（ROIC）</text>
+  <text class="muted" x="202" y="212" text-anchor="middle">中/长波常装入杜瓦低温制冷以压制热噪声</text>
+
+  <text x="34" y="256"><tspan class="bold">特点：</tspan>响应达微秒级，灵敏度高</text>
+  <text class="muted" x="34" y="282">中/长波制冷机推高体积与成本；SWIR 可室温工作</text>
+
+  <!-- Right: Thermal detector -->
+  <rect class="panel-a" x="480" y="14" width="446" height="290" rx="10"/>
+  <text class="t-a" x="500" y="42">热探测器：微测辐射热计（光→热→电）</text>
+
+  <rect class="stage" x="500" y="58" width="406" height="168" rx="7"/>
+  <line class="ray" x1="634" y1="68" x2="634" y2="93"/>
+  <polygon class="ah-r" points="629,91 634,101 639,91"/>
+  <line class="ray" x1="702" y1="68" x2="702" y2="93"/>
+  <polygon class="ah-r" points="697,91 702,101 707,91"/>
+  <text class="muted" x="802" y="88" text-anchor="middle">8–14 μm 热辐射</text>
+
+  <rect class="mem" x="562" y="102" width="212" height="32" rx="4"/>
+  <text class="bold" x="668" y="123" text-anchor="middle">悬空热敏膜（VOx / a-Si）</text>
+
+  <path class="leg" d="M588 134V162 M748 134V162"/>
+  <text class="muted" x="668" y="153" text-anchor="middle">隔热空腔与微桥支撑腿</text>
+
+  <rect class="roic" x="552" y="162" width="232" height="32" rx="4"/>
+  <text x="668" y="183" text-anchor="middle">下方 CMOS 读出电路（测电阻）</text>
+  <text class="muted" x="668" y="212" text-anchor="middle">吸热升温改变电阻，无需深冷即可室温工作</text>
+
+  <text x="500" y="256"><tspan class="bold">特点：</tspan>免制冷、体积小、成本低</text>
+  <text class="muted" x="500" y="282">受升温降温过程限制，热响应为毫秒级</text>
+</svg>

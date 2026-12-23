@@ -1,0 +1,113 @@
+<svg viewBox="0 0 880 364" role="img" aria-label="打开外壳的光模块发射端俯视图，标出驱动芯片、调制器上支路的移相器和从激光器到光纤的光路" xmlns="http://www.w3.org/2000/svg">
+  <title>硅光模块发射端的电信号与光信号</title>
+  <desc>模块内的激光器位于硅光芯片外。电光调制器上支路的两条电极之间是移相器的作用区域。调制后的光经芯片边缘的耦合器进入输出光纤。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.small{font-size:14px;fill:#526174}
+.shell{fill:#dce3ec;stroke:#748499;stroke-width:1.5}
+.board{fill:#f4f7fa;stroke:#94a4b9;stroke-width:1.2}
+.trace{fill:none;stroke:#c8d5e3;stroke-width:2}
+.contact{fill:#edca89;stroke:#a57832;stroke-width:1}
+.driver{fill:#e3edfc;stroke:#537fba;stroke-width:1.5}
+.data{fill:none;stroke:#1f5ca8;stroke-width:2.4}
+.blue{fill:#1f5ca8;font-weight:650}
+.chip{fill:#e4f2ef;stroke:#478982;stroke-width:1.7}
+.guide{fill:none;stroke:#3c847c;stroke-width:8}
+.phase{fill:none;stroke:#7450ad;stroke-width:8}
+.phase-line{fill:none;stroke:#69449e;stroke-width:1.9}
+.phase-label{fill:#69449e;font-weight:700}
+.phase-point{fill:#ffffff;stroke:#69449e;stroke-width:2}
+.core{fill:#3c847c}
+.teal{fill:#146b63;font-weight:650}
+.laser{fill:#fcf0da;stroke:#b1843e;stroke-width:1.5}
+.light{fill:none;stroke:#b2701b;stroke-width:4}
+.amber{fill:#925614;font-weight:650}
+.arrow{fill:none;stroke:#ffffff;stroke-width:2}
+.fiber{fill:#eaf1fb;stroke:#6e92bc;stroke-width:1.5}
+.inside{fill:none;stroke:#3c847c;stroke-width:1.7}
+.interface{fill:none;stroke:#b2701b;stroke-width:1.7}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .small{fill:#b9c8d9}
+  .shell{fill:#354456;stroke:#8396ac}
+  .board{fill:#202d3e;stroke:#667b94}
+  .trace{stroke:#384c62}
+  .contact{fill:#99723a;stroke:#dbb671}
+  .driver,.fiber{fill:#223b59;stroke:#8bbcff}
+  .data{stroke:#8bbcff}
+  .blue{fill:#8bbcff}
+  .chip{fill:#1e3c3a;stroke:#79bbb2}
+  .guide,.inside{stroke:#79bbb2}
+  .phase{stroke:#bea1ed}
+  .phase-line{stroke:#d5baff}
+  .phase-label{fill:#d5baff}
+  .phase-point{fill:#1e2736;stroke:#d5baff}
+  .core{fill:#79bbb2}
+  .teal{fill:#7cd7c8}
+  .laser{fill:#443622;stroke:#dbb671}
+  .light,.interface{stroke:#edc27b}
+  .amber{fill:#edc27b}
+  .arrow{stroke:#131a23}
+}
+  </style>
+
+  <!-- Module housing and electrical contacts -->
+  <path class="shell" d="M57 12H787L806 31V255L787 274H57Q44 274 44 261V25Q44 12 57 12Z"/>
+  <rect class="board" x="57" y="26" width="735" height="234" rx="7"/>
+  <path class="board" d="M57 62H15L8 69V217L15 224H57Z"/>
+  <path class="contact" d="M14 74H48V84H14Z M14 90H48V100H14Z M14 106H48V116H14Z M14 122H48V132H14Z M14 138H48V148H14Z M14 154H48V164H14Z M14 170H48V180H14Z M14 186H48V196H14Z M14 202H48V212H14Z"/>
+  <path class="trace" d="M57 111H156L181 86H323L344 65H386 M57 127H162L193 96H330L351 75H386 M57 159H79L98 178 M57 175H72L97 200 M57 191H69L112 234H222"/>
+  <circle class="shell" cx="71" cy="40" r="4"/>
+  <circle class="shell" cx="778" cy="40" r="4"/>
+  <circle class="shell" cx="71" cy="246" r="4"/>
+  <circle class="shell" cx="778" cy="246" r="4"/>
+
+  <!-- Electrical data reaches the modulator from above -->
+  <text x="101" y="58" class="blue">电信号（数据）</text>
+  <path class="data" d="M48 79H225V58H249V79H275V58H317V79H337L355 61H385 M377 55L385 61L377 67"/>
+  <rect class="driver" x="389" y="39" width="135" height="45" rx="6"/>
+  <text x="456" y="67" text-anchor="middle" class="title">驱动电路</text>
+  <text x="766" y="65" text-anchor="end" class="small">光模块发射端 · 俯视</text>
+
+  <!-- Chip boundary, waveguides and two arms of the modulator -->
+  <rect class="chip" x="289" y="99" width="380" height="143" rx="7"/>
+  <text x="305" y="124" class="teal">硅光发射芯片</text>
+  <path class="guide" d="M290 173H366C391 173 390 147 411 147H501C522 147 521 173 546 173H603 M366 173C391 173 390 199 411 199H501C522 199 521 173 546 173"/>
+  <path class="arrow" d="M308 173H348 M343 170L348 173L343 176 M552 173H586 M581 170L586 173L581 176"/>
+  <rect class="driver" x="412" y="131" width="88" height="8" rx="2"/>
+  <rect class="driver" x="412" y="155" width="88" height="8" rx="2"/>
+  <path class="data" d="M456 84V126 M450 119L456 126L462 119"/>
+  <path class="phase" d="M412 147H500"/>
+  <path class="phase-line" d="M496 147L524 119H545"/>
+  <circle class="phase-point" cx="496" cy="147" r="3.5"/>
+  <text x="552" y="125" class="title phase-label">移相器</text>
+  <text x="331" y="222" text-anchor="middle">波导</text>
+  <text x="456" y="226" text-anchor="middle" class="title">电光调制器</text>
+  <text x="566" y="152" text-anchor="middle" class="teal">调制光</text>
+
+  <!-- Separate laser in the module, outside the silicon photonics die -->
+  <rect class="laser" x="89" y="140" width="112" height="66" rx="6"/>
+  <text x="145" y="166" text-anchor="middle" class="title">激光器</text>
+  <text x="145" y="189" text-anchor="middle" class="small">位于芯片外</text>
+  <text x="244" y="152" text-anchor="middle" class="amber">连续光</text>
+  <path class="light" d="M201 173H289 M259 166L269 173L259 180"/>
+
+  <!-- Edge coupler and aligned output fiber -->
+  <path class="core" d="M601 169L668 160V186L601 177Z"/>
+  <text x="629" y="222" text-anchor="middle">耦合器</text>
+  <rect class="shell" x="716" y="142" width="104" height="62" rx="6"/>
+  <path class="fiber" d="M681 155H867V191H681Z"/>
+  <path class="light" d="M668 173H866 M840 166L850 173L840 180"/>
+  <text x="740" y="126" text-anchor="middle" class="title">输出光纤</text>
+
+  <!-- Two checks, anchored to the relevant sections of the path -->
+  <path class="inside" d="M304 244V252H589V244 M355 252V296"/>
+  <path class="interface" d="M616 244V252H724V244 M670 252V296"/>
+  <text x="355" y="318" text-anchor="middle" class="title teal">电控光</text>
+  <text x="355" y="344" text-anchor="middle">驱动电压改变两路光的相位差</text>
+  <text x="670" y="318" text-anchor="middle" class="title amber">光输出</text>
+  <text x="670" y="344" text-anchor="middle">耦合器把光送入光纤</text>
+</svg>

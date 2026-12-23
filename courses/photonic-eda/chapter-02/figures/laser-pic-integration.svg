@@ -1,0 +1,94 @@
+<svg viewBox="0 0 960 286" role="img" aria-label="外置光源耦合、混合集成和异质集成三种将化合物激光器接入光子芯片的结构对比" xmlns="http://www.w3.org/2000/svg">
+  <title>光源接入光子芯片的三种集成结构</title>
+  <desc>从左到右展示外置独立激光器经光纤耦合接入光子芯片、已切裸片倒装贴装到芯片槽位的混合集成，以及晶圆级键合化合物外延层再统一光刻的异质集成。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px}
+.panel{fill:#f6f8fb;stroke:#c2d0df;stroke-width:1.2}
+.title{font-size:15px;font-weight:700;fill:#1f5ca8}
+.sub{fill:#cfd8e3;stroke:#7c8fa6;stroke-width:1}
+.box{fill:#e8eef6;stroke:#96a8be;stroke-width:1}
+.wg{fill:#2d6ab8;stroke:#1a4780;stroke-width:1}
+.iii{fill:#f5d59c;stroke:#b0731b;stroke-width:1.2}
+.bump{fill:#8393a8}
+.beam{fill:none;stroke:#c93d32;stroke-width:2.2}
+.ah-r{fill:#c93d32}
+.fiber{fill:#dce7f5;stroke:#5c8ec7;stroke-width:1.1}
+.bold{font-weight:700}
+.muted{fill:#526174;font-size:12px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .panel{fill:#1a2431;stroke:#475b72}
+  .title{fill:#8bbcff}
+  .sub{fill:#314052;stroke:#677c94}
+  .box{fill:#223041;stroke:#536780}
+  .wg{fill:#5d98e6;stroke:#9cc4f7}
+  .iii{fill:#523e1d;stroke:#dfae65}
+  .bump{fill:#9fb2c9}
+  .beam{stroke:#f2867c}
+  .ah-r{fill:#f2867c}
+  .fiber{fill:#243852;stroke:#7eaef0}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- 1: External laser (balanced margins: left 18px, right 18px) -->
+  <rect class="panel" x="14" y="14" width="300" height="258" rx="9"/>
+  <text class="title" x="164" y="42" text-anchor="middle">1. 外置光源耦合</text>
+  <text class="muted" x="164" y="62" text-anchor="middle">独立封装激光器 + 光纤 / 透镜对准</text>
+
+  <rect class="iii" x="32" y="114" width="80" height="40" rx="4"/>
+  <text class="bold" x="72" y="139" text-anchor="middle">InP 激光</text>
+  <rect class="fiber" x="120" y="128" width="38" height="12" rx="2"/>
+  <line class="beam" x1="112" y1="134" x2="164" y2="134"/>
+  <polygon class="ah-r" points="162,129 172,134 162,139"/>
+  <text class="muted" x="139" y="116" text-anchor="middle">光纤对准</text>
+
+  <rect class="sub" x="172" y="150" width="124" height="26" rx="2"/>
+  <rect class="box" x="172" y="122" width="124" height="28" rx="2"/>
+  <rect class="wg" x="172" y="129" width="124" height="10" rx="1"/>
+  <text class="muted" x="234" y="114" text-anchor="middle">硅光 / SiN 芯片</text>
+  <text class="muted" x="234" y="168" text-anchor="middle">硅衬底</text>
+
+  <text x="34" y="212">工艺完全解耦，故障可独立替换</text>
+  <text class="muted" x="34" y="236">当前商用硅光模块的主流形态</text>
+
+  <!-- 2: Hybrid integration -->
+  <rect class="panel" x="330" y="14" width="300" height="258" rx="9"/>
+  <text class="title" x="480" y="42" text-anchor="middle">2. 混合集成（贴装裸片）</text>
+  <text class="muted" x="480" y="62" text-anchor="middle">已测 III-V 裸片倒装贴入芯片槽位</text>
+
+  <rect class="sub" x="356" y="150" width="248" height="26" rx="2"/>
+  <rect class="box" x="470" y="122" width="134" height="28" rx="2"/>
+  <rect class="wg" x="470" y="129" width="134" height="10" rx="1"/>
+  <rect class="iii" x="360" y="110" width="100" height="32" rx="3"/>
+  <circle class="bump" cx="384" cy="146" r="4"/>
+  <circle class="bump" cx="436" cy="146" r="4"/>
+  <line class="beam" x1="460" y1="134" x2="492" y2="134"/>
+  <polygon class="ah-r" points="490,129 500,134 490,139"/>
+  <text class="bold" x="410" y="131" text-anchor="middle">III-V 裸片</text>
+  <text class="muted" x="537" y="114" text-anchor="middle">片上波导</text>
+  <text class="muted" x="480" y="168" text-anchor="middle">光子芯片衬底（预留贴装槽）</text>
+
+  <text x="350" y="212">先筛选好裸片，缩小封装体积</text>
+  <text class="muted" x="350" y="236">每颗裸片仍需逐颗高精度对准</text>
+
+  <!-- 3: Heterogeneous integration -->
+  <rect class="panel" x="646" y="14" width="300" height="258" rx="9"/>
+  <text class="title" x="796" y="42" text-anchor="middle">3. 异质集成（晶圆键合）</text>
+  <text class="muted" x="796" y="62" text-anchor="middle">晶圆级键合材料层，统一光刻对准</text>
+
+  <rect class="sub" x="672" y="150" width="248" height="26" rx="2"/>
+  <rect class="box" x="672" y="122" width="248" height="28" rx="2"/>
+  <rect class="wg" x="672" y="129" width="248" height="10" rx="1"/>
+  <rect class="iii" x="694" y="96" width="122" height="26" rx="2"/>
+  <path class="beam" d="M778 122L796 134H894"/>
+  <polygon class="ah-r" points="892,129 902,134 892,139"/>
+  <text class="bold" x="755" y="114" text-anchor="middle">键合 III-V 层</text>
+  <text class="muted" x="868" y="114" text-anchor="middle">同光刻对准</text>
+  <text class="muted" x="796" y="168" text-anchor="middle">整片硅光晶圆共加工</text>
+
+  <text x="666" y="212">免去逐颗贴装，适合多通道集成</text>
+  <text class="muted" x="666" y="236">需晶圆厂专门打通跨材料工艺</text>
+</svg>

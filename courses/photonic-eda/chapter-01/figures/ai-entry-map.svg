@@ -1,0 +1,58 @@
+<svg viewBox="0 0 880 345" role="img" aria-label="从数据选择 AI 任务与验证方法" xmlns="http://www.w3.org/2000/svg">
+  <title>从数据选择 AI 任务与验证方法</title>
+  <desc>分别列出设计、制造、质检、封装四类团队可以使用的数据、适合尝试的任务和独立验证依据。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.panel{fill:#f4f7fb}
+.rule{fill:none;stroke:#c5d2e0;stroke-width:1.2}
+.blue{fill:#1f5ca8;font-weight:650}
+.teal{fill:#146b63;font-weight:650}
+.gold{fill:#925614;font-weight:650}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .panel{fill:#223041}
+  .rule{stroke:#455a72}
+  .blue{fill:#8bbcff}
+  .teal{fill:#7cd7c8}
+  .gold{fill:#edc27b}
+}
+  </style>
+  <text x="65" y="29" text-anchor="middle" class="title">团队</text>
+  <text x="233" y="29" text-anchor="middle" class="title">可用数据</text>
+  <text x="487" y="29" text-anchor="middle" class="title">可尝试的任务</text>
+  <text x="740" y="29" text-anchor="middle" class="title">拿什么验证</text>
+  <rect x="6" y="45" width="868" height="72" rx="5" class="panel"/>
+  <text x="65" y="87" text-anchor="middle" class="title">设计</text>
+  <text x="233" y="75" text-anchor="middle" class="blue">器件版图与参数</text>
+  <text x="233" y="98" text-anchor="middle">仿真和样片测试结果</text>
+  <text x="487" y="75" text-anchor="middle" class="gold">筛选调制器设计</text>
+  <text x="487" y="98" text-anchor="middle">用代理模型加快搜索</text>
+  <text x="740" y="75" text-anchor="middle" class="teal">未参与建模的新设计</text>
+  <text x="740" y="98" text-anchor="middle">带宽、消光比与损耗</text>
+  <text x="65" y="161" text-anchor="middle" class="title">制造</text>
+  <text x="233" y="149" text-anchor="middle" class="blue">机台日志</text>
+  <text x="233" y="172" text-anchor="middle">晶圆线宽抽测值</text>
+  <text x="487" y="149" text-anchor="middle" class="gold">虚拟量测</text>
+  <text x="487" y="172" text-anchor="middle">估计未抽测的线宽</text>
+  <text x="740" y="149" text-anchor="middle" class="teal">新批次的抽测结果</text>
+  <text x="740" y="172" text-anchor="middle">线宽估计误差</text>
+  <rect x="6" y="193" width="868" height="72" rx="5" class="panel"/>
+  <text x="65" y="235" text-anchor="middle" class="title">质检</text>
+  <text x="233" y="223" text-anchor="middle" class="blue">表面缺陷图像</text>
+  <text x="233" y="246" text-anchor="middle">工程师复判记录</text>
+  <text x="487" y="223" text-anchor="middle" class="gold">识别加工缺陷</text>
+  <text x="487" y="246" text-anchor="middle">标出疑似缺陷位置</text>
+  <text x="740" y="223" text-anchor="middle" class="teal">新晶圆的人工复判</text>
+  <text x="740" y="246" text-anchor="middle">漏检率与误报率</text>
+  <text x="65" y="309" text-anchor="middle" class="title">封装</text>
+  <text x="233" y="297" text-anchor="middle" class="blue">光纤位置与光功率</text>
+  <text x="233" y="320" text-anchor="middle">固定后的复测结果</text>
+  <text x="487" y="297" text-anchor="middle" class="gold">优化光纤对准</text>
+  <text x="487" y="320" text-anchor="middle">建议下一步移动位置</text>
+  <text x="740" y="297" text-anchor="middle" class="teal">未参与训练的新模块</text>
+  <text x="740" y="320" text-anchor="middle">装调时间与固定后损耗</text>
+  <path class="rule" d="M124 6V338 M357 6V338 M612 6V338"/>
+</svg>

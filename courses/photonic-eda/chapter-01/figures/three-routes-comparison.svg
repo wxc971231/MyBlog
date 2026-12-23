@@ -1,0 +1,90 @@
+<svg viewBox="0 0 880 403" role="img" aria-label="GPU、制冷型红外焦平面与硅光发射芯片的工程对照" xmlns="http://www.w3.org/2000/svg">
+  <title>GPU、制冷型红外焦平面与硅光发射芯片的工程对照</title>
+  <desc>按物理结构、分工与工艺、仿真验证、封装瓶颈四项对照。三种产品分别要解决计算与存储互连、逐像元读出和光纤对准。</desc>
+  <style>
+svg{background:#ffffff}
+text{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#172437}
+.title{font-size:17px;font-weight:650}
+.small{font-size:14px;fill:#526174}
+.panel{fill:#f4f7fb}
+.rule{fill:none;stroke:#c5d2e0;stroke-width:1.2}
+.gold{fill:#925614;font-weight:650}
+.b{fill:#e7f0fc;stroke:#6b93c5;stroke-width:1.5}
+.t{fill:#e3f3ef;stroke:#54958c;stroke-width:1.5}
+.g{fill:#fcf0d9;stroke:#bd914e;stroke-width:1.5}
+.guide{fill:none;stroke:#468780;stroke-width:7}
+.light{fill:none;stroke:#a76a19;stroke-width:3}
+@media(prefers-color-scheme:dark){
+  svg{background:#1a2431}
+  text{fill:#e2eaf4}
+  .small{fill:#b9c8d9}
+  .panel{fill:#223041}
+  .rule{stroke:#455a72}
+  .gold{fill:#edc27b}
+  .b{fill:#223b59;stroke:#8bbcff}
+  .t{fill:#1e3c3a;stroke:#7cd7c8}
+  .g{fill:#443622;stroke:#edc27b}
+  .guide{stroke:#7cd7c8}
+  .light{stroke:#edc27b}
+}
+  </style>
+  <rect x="147" y="6" width="230" height="40" rx="5" class="b"/>
+  <text x="262" y="32" text-anchor="middle" class="title">GPU</text>
+  <rect x="389" y="6" width="230" height="40" rx="5" class="g"/>
+  <text x="504" y="32" text-anchor="middle" class="title">制冷型红外焦平面</text>
+  <rect x="631" y="6" width="230" height="40" rx="5" class="t"/>
+  <text x="746" y="32" text-anchor="middle" class="title">硅光发射芯片</text>
+  <text x="69" y="31" text-anchor="middle" class="small">核查项</text>
+  <text x="69" y="105" text-anchor="middle" class="title">物理结构</text>
+  <rect x="162" y="113" width="200" height="10" rx="1" class="b"/>
+  <rect x="171" y="79" width="83" height="27" rx="2" class="b"/>
+  <text x="212" y="98" text-anchor="middle" class="small">计算裸片</text>
+  <rect x="284" y="70" width="65" height="7" rx="1" class="b"/>
+  <rect x="284" y="80" width="65" height="7" rx="1" class="b"/>
+  <rect x="284" y="90" width="65" height="7" rx="1" class="b"/>
+  <rect x="284" y="100" width="65" height="7" rx="1" class="b"/>
+  <text x="262" y="149" text-anchor="middle">计算裸片与显存并排</text>
+  <rect x="414" y="65" width="180" height="23" rx="2" class="g"/>
+  <rect x="414" y="106" width="180" height="19" rx="2" class="b"/>
+  <circle cx="424" cy="97" r="6" class="gold"/>
+  <circle cx="440" cy="97" r="6" class="gold"/>
+  <circle cx="456" cy="97" r="6" class="gold"/>
+  <circle cx="472" cy="97" r="6" class="gold"/>
+  <circle cx="488" cy="97" r="6" class="gold"/>
+  <circle cx="504" cy="97" r="6" class="gold"/>
+  <circle cx="520" cy="97" r="6" class="gold"/>
+  <circle cx="536" cy="97" r="6" class="gold"/>
+  <circle cx="552" cy="97" r="6" class="gold"/>
+  <circle cx="568" cy="97" r="6" class="gold"/>
+  <circle cx="584" cy="97" r="6" class="gold"/>
+  <text x="504" y="149" text-anchor="middle">探测阵列叠在读出电路上</text>
+  <rect x="645" y="78" width="39" height="29" rx="2" class="g"/>
+  <rect x="705" y="60" width="110" height="66" rx="3" class="t"/>
+  <path class="light" d="M684 93H705 M815 93H850"/>
+  <path class="guide" d="M705 93H724Q731 93 740 79H780Q789 93 796 93H815 M724 93Q731 93 740 107H780Q789 93 796 93"/>
+  <text x="746" y="149" text-anchor="middle">片外激光器接入片上光路</text>
+  <rect x="6" y="168" width="868" height="74" rx="5" class="panel"/>
+  <text x="69" y="210" text-anchor="middle" class="title">分工与工艺</text>
+  <text x="262" y="199" text-anchor="middle">计算和显存</text>
+  <text x="262" y="222" text-anchor="middle">分别制造，一起封装</text>
+  <text x="504" y="199" text-anchor="middle">探测与读出</text>
+  <text x="504" y="222" text-anchor="middle">分别加工，逐点连接</text>
+  <text x="746" y="199" text-anchor="middle">光源与硅光芯片</text>
+  <text x="746" y="222" text-anchor="middle">可由不同厂商提供</text>
+  <text x="69" y="287" text-anchor="middle" class="title">仿真验证</text>
+  <text x="262" y="276" text-anchor="middle">数据能按时到达吗？</text>
+  <text x="262" y="299" text-anchor="middle">供电和散热够吗？</text>
+  <text x="504" y="276" text-anchor="middle">微弱信号能读出来吗？</text>
+  <text x="504" y="299" text-anchor="middle">降温后连接可靠吗？</text>
+  <text x="746" y="276" text-anchor="middle">光强跟得上电信号吗？</text>
+  <text x="746" y="299" text-anchor="middle">输出功率够吗？</text>
+  <rect x="6" y="322" width="868" height="74" rx="5" class="panel"/>
+  <text x="69" y="364" text-anchor="middle" class="title">封装瓶颈</text>
+  <text x="262" y="353" text-anchor="middle">密集电互连</text>
+  <text x="262" y="376" text-anchor="middle">供电与散热</text>
+  <text x="504" y="353" text-anchor="middle">低温下的收缩差异</text>
+  <text x="504" y="376" text-anchor="middle">铟凸点可靠性</text>
+  <text x="746" y="353" text-anchor="middle">光纤对准</text>
+  <text x="746" y="376" text-anchor="middle">固定后的温度漂移</text>
+  <path class="rule" d="M136 53V395 M383 53V395 M625 53V395"/>
+</svg>

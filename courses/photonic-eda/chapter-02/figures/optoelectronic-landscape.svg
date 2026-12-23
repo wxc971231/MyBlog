@@ -1,0 +1,157 @@
+<svg viewBox="0 0 1060 416" role="img" aria-label="光电技术全景图：从产生光、传输与处理光、探测光三大功能出发，展示中文器件家族、分立装配与光子集成两条实现路径，以及典型应用场景" xmlns="http://www.w3.org/2000/svg">
+  <title>光电技术全景与功能组合关系</title>
+  <desc>左侧按光学功能分为产生光、传输与处理光、探测光三组，中间使用中文器件家族名。器件既可以直接以分立、阵列或成像传感器形态进入右侧应用，也可以通过虚线标注的光子集成路径在片上组合多种功能后进入应用。</desc>
+  <style>
+svg{background:#ffffff}
+text{fill:#172437;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13.5px}
+.head{fill:#526174;font-size:13px;font-weight:700}
+.fn-b{fill:#eaf1fb;stroke:#2d6ab8;stroke-width:1.4}
+.fn-t{fill:#e4f2ef;stroke:#187a6e;stroke-width:1.4}
+.fn-a{fill:#f8edd9;stroke:#b3741c;stroke-width:1.4}
+.tech{fill:#f6f8fb;stroke:#b5c4d6;stroke-width:1.1}
+.pic-box{fill:#f4f8fe;stroke:#1f5ca8;stroke-width:1.5;stroke-dasharray:6 4}
+.app{fill:#f2f7fc;stroke:#6d96c7;stroke-width:1.2}
+.line{fill:none;stroke:#7287a0;stroke-width:1.5}
+.line-pic{fill:none;stroke:#1f5ca8;stroke-width:1.5;stroke-dasharray:5 3}
+.ah{fill:#7287a0}
+.ah-pic{fill:#1f5ca8}
+.bold{font-weight:700}
+.pic-lbl{fill:#1f5ca8;font-size:13px;font-weight:700}
+.muted{fill:#526174;font-size:12px}
+@media(prefers-color-scheme:dark){
+  svg{background:#131a23}
+  text{fill:#e2eaf4}
+  .head{fill:#a4b4c6}
+  .fn-b{fill:#1e334d;stroke:#7eaef0}
+  .fn-t{fill:#1b3634;stroke:#6cc7b9}
+  .fn-a{fill:#382d1d;stroke:#dfae65}
+  .tech{fill:#1b2532;stroke:#4c6178}
+  .pic-box{fill:#19293d;stroke:#8bbcff}
+  .app{fill:#1a2b40;stroke:#6e9ad1}
+  .line{stroke:#93a7be}
+  .line-pic{stroke:#8bbcff}
+  .ah{fill:#93a7be}
+  .ah-pic{fill:#8bbcff}
+  .pic-lbl{fill:#8bbcff}
+  .muted{fill:#a4b4c6}
+}
+  </style>
+
+  <!-- Column headers -->
+  <text class="head" x="91" y="26" text-anchor="middle">光学功能</text>
+  <text class="head" x="378" y="26" text-anchor="middle">常见器件与技术分支</text>
+  <text class="head" x="683" y="26" text-anchor="middle">实现形态</text>
+  <text class="head" x="929" y="26" text-anchor="middle">典型产品与应用</text>
+
+  <!-- Channel 1: Left -> Middle (clean non-overlapping forks) -->
+  <path class="line" d="M166 84H188 M188 66V110 M188 66H210 M188 110H210"/>
+  <path class="line" d="M166 182H188 M188 164V208 M188 164H210 M188 208H210"/>
+  <path class="line" d="M166 308H188 M188 266V354 M188 266H210 M188 310H210 M188 354H210"/>
+
+  <!-- Left column -->
+  <rect class="fn-a" x="16" y="52" width="150" height="64" rx="8"/>
+  <text class="bold" x="91" y="80" text-anchor="middle">产生光</text>
+  <text class="muted" x="91" y="100" text-anchor="middle">电转光 / 泵浦发光</text>
+
+  <rect class="fn-b" x="16" y="146" width="150" height="72" rx="8"/>
+  <text class="bold" x="91" y="178" text-anchor="middle">传输与处理光</text>
+  <text class="muted" x="91" y="198" text-anchor="middle">导光 · 分合波 · 调制</text>
+
+  <rect class="fn-t" x="16" y="260" width="150" height="96" rx="8"/>
+  <text class="bold" x="91" y="303" text-anchor="middle">探测光</text>
+  <text class="muted" x="91" y="323" text-anchor="middle">光转电 / 热转电</text>
+
+  <!-- Middle column -->
+  <rect class="tech" x="210" y="48" width="336" height="36" rx="6"/>
+  <text x="226" y="71"><tspan class="bold">半导体激光器</tspan>（面发射 / 边发射）</text>
+
+  <rect class="tech" x="210" y="92" width="336" height="36" rx="6"/>
+  <text x="226" y="115"><tspan class="bold">其他光源</tspan>（发光二极管 / 光纤与固体激光）</text>
+
+  <rect class="tech" x="210" y="146" width="336" height="36" rx="6"/>
+  <text x="226" y="169"><tspan class="bold">无源光器件</tspan>（波导、分束器、滤波器、耦合器）</text>
+
+  <rect class="tech" x="210" y="190" width="336" height="36" rx="6"/>
+  <text x="226" y="213"><tspan class="bold">光调制与光放大</tspan>（电光调制器 / 光放大器）</text>
+
+  <rect class="tech" x="210" y="248" width="336" height="36" rx="6"/>
+  <text x="226" y="271"><tspan class="bold">高速与单光子探测</tspan>（光电二极管 / 雪崩探测）</text>
+
+  <rect class="tech" x="210" y="292" width="336" height="36" rx="6"/>
+  <text x="226" y="315"><tspan class="bold">红外成像探测</tspan>（光子型焦平面 / 热探测）</text>
+
+  <rect class="tech" x="210" y="336" width="336" height="36" rx="6"/>
+  <text x="226" y="359"><tspan class="bold">可见光与微光成像</tspan>（低照度传感 / 像增强）</text>
+
+  <!-- Channel 2: Middle -> Realization (straight parallel links, zero overlap) -->
+  <line class="line" x1="546" y1="66" x2="600" y2="66"/>
+  <polygon class="ah" points="600,62 608,66 600,70"/>
+  <line class="line" x1="546" y1="110" x2="600" y2="110"/>
+  <polygon class="ah" points="600,106 608,110 600,114"/>
+
+  <line class="line-pic" x1="546" y1="164" x2="600" y2="164"/>
+  <polygon class="ah-pic" points="600,160 608,164 600,168"/>
+  <line class="line-pic" x1="546" y1="208" x2="600" y2="208"/>
+  <polygon class="ah-pic" points="600,204 608,208 600,212"/>
+  <line class="line-pic" x1="546" y1="266" x2="600" y2="266"/>
+  <polygon class="ah-pic" points="600,262 608,266 600,270"/>
+
+  <line class="line" x1="546" y1="310" x2="600" y2="310"/>
+  <polygon class="ah" points="600,306 608,310 600,314"/>
+  <line class="line" x1="546" y1="354" x2="600" y2="354"/>
+  <polygon class="ah" points="600,350 608,354 600,358"/>
+
+  <!-- Realization paths column -->
+  <rect class="tech" x="608" y="48" width="150" height="80" rx="7"/>
+  <text class="bold" x="683" y="83" text-anchor="middle">分立 / 阵列器件</text>
+  <text class="muted" x="683" y="105" text-anchor="middle">直接装配进模组</text>
+
+  <!-- Optional coupling of laser/discrete chip into PIC -->
+  <line class="line-pic" x1="683" y1="128" x2="683" y2="140"/>
+  <polygon class="ah-pic" points="679,138 683,144 687,138"/>
+
+  <rect class="pic-box" x="608" y="144" width="150" height="140" rx="8"/>
+  <text class="pic-lbl" x="683" y="182" text-anchor="middle">光子集成（可选）</text>
+  <text class="muted" x="683" y="206" text-anchor="middle">将多种片上功能</text>
+  <text class="muted" x="683" y="226" text-anchor="middle">集成到同一芯片</text>
+  <text class="muted" x="683" y="254" text-anchor="middle">（硅光 / 氮化硅等）</text>
+
+  <rect class="tech" x="608" y="298" width="150" height="74" rx="7"/>
+  <text class="bold" x="683" y="330" text-anchor="middle">成像传感器芯片</text>
+  <text class="muted" x="683" y="352" text-anchor="middle">面阵像元 + 读出电路</text>
+
+  <!-- Channel 3: Realization -> Applications (distinct lanes: x=794 solid, x=776 dashed PIC, x=784 solid sensor) -->
+  <!-- Discrete -> High-speed optical module (y=72) & LiDAR (y=158) -->
+  <path class="line" d="M758 72H806 M794 72V158H806"/>
+  <polygon class="ah" points="806,68 814,72 806,76"/>
+  <polygon class="ah" points="806,154 814,158 806,162"/>
+
+  <!-- PIC (dashed) -> High-speed optical module (y=98) & LiDAR (y=184) -->
+  <path class="line-pic" d="M758 184H806 M776 184V98H806"/>
+  <polygon class="ah-pic" points="806,94 814,98 806,102"/>
+  <polygon class="ah-pic" points="806,180 814,184 806,188"/>
+
+  <!-- Imaging sensor -> Thermal imaging (y=256) & Night vision (y=342) -->
+  <path class="line" d="M758 335H784 M784 256V342 M784 256H806 M784 342H806"/>
+  <polygon class="ah" points="806,252 814,256 806,260"/>
+  <polygon class="ah" points="806,338 814,342 806,346"/>
+
+  <!-- Right column: applications -->
+  <rect class="app" x="814" y="52" width="230" height="64" rx="8"/>
+  <text class="bold" x="929" y="80" text-anchor="middle">高速光通信模块</text>
+  <text class="muted" x="929" y="101" text-anchor="middle">激光器 + 调制/波导 + 探测器</text>
+
+  <rect class="app" x="814" y="138" width="230" height="64" rx="8"/>
+  <text class="bold" x="929" y="166" text-anchor="middle">激光雷达与深度感测</text>
+  <text class="muted" x="929" y="187" text-anchor="middle">脉冲激光 + 扫描光学 + 高敏探测</text>
+
+  <rect class="app" x="814" y="224" width="230" height="64" rx="8"/>
+  <text class="bold" x="929" y="252" text-anchor="middle">红外热成像与测温</text>
+  <text class="muted" x="929" y="273" text-anchor="middle">红外光学镜头 + 焦平面阵列</text>
+
+  <rect class="app" x="814" y="310" width="230" height="64" rx="8"/>
+  <text class="bold" x="929" y="338" text-anchor="middle">夜间监控与机器视觉</text>
+  <text class="muted" x="929" y="359" text-anchor="middle">可见光 / 微光 / 短波红外成像</text>
+
+  <text class="muted" x="530" y="402" text-anchor="middle">实线表示常见分立或成像传感器路径；虚线表示通过光子集成在芯片内组合多种功能。</text>
+</svg>
